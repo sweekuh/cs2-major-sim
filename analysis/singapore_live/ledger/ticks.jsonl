@@ -8305,3 +8305,14 @@
 {"at": "2026-11-28T14:49:21.672115+00:00", "key": "s2-15", "a": "FlyQuest", "b": "PVISION", "p_a": 0.995, "kalshi_a": null, "score": [0, 0], "maps": [["de_inferno", 0, 0]]}
 {"at": "2026-11-28T14:49:39.295801+00:00", "key": "s2-15", "a": "FlyQuest", "b": "PVISION", "p_a": 0.995, "kalshi_a": null, "score": [0, 0], "maps": [["de_inferno", 0, 0]]}
 {"at": "2026-11-29T06:02:39.015517+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.425, "kalshi_a": 0.425, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:03:17.463863+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.545, "kalshi_a": 0.495, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:03:38.076601+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.545, "kalshi_a": 0.545, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:03:57.584511+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.555, "kalshi_a": 0.545, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:04:26.120603+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.565, "kalshi_a": 0.56, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:04:44.250488+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.565, "kalshi_a": 0.555, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:05:01.729501+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.565, "kalshi_a": 0.565, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:05:19.505592+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.565, "kalshi_a": null, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:06:00.172423+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.625, "kalshi_a": 0.615, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:06:17.914502+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.635, "kalshi_a": 0.635, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:06:42.480111+00:00", "key": "s2-16", "a": "100 Thieves", "b": "Nemiga", "p_a": 0.645, "kalshi_a": 0.635, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
+{"at": "2026-11-29T06:06:42.480111+00:00", "key": "s2-17", "a": "NIP", "b": "MIBR", "p_a": 0.535, "kalshi_a": 0.545, "score": [0, 0], "maps": [["de_nuke", 0, 0]]}
