@@ -798,3 +798,5 @@
 {"at": "2026-11-29T08:41:06.987766+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Stage 1 is complete; no new entries", "new_entries": 0}
 {"at": "2026-11-29T08:44:25.846081+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Stage 1 is complete; no new entries", "new_entries": 0}
 {"at": "2026-11-29T08:47:38.457467+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Stage 1 is complete; no new entries", "new_entries": 0}
+{"at": "2026-11-29T08:50:46.493192+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Stage 1 is complete; no new entries", "new_entries": 0}
+{"at": "2026-11-29T08:53:16.759540+00:00", "reason": "map_end", "ok": true, "entry_hold": "Stage 1 is complete; no new entries", "new_entries": 0}
