@@ -24,6 +24,13 @@ once.
 | `result_corrected` | PGL changes the winner of a finished match. The event carries the old and new winners and series scores. |
 | `fixture_set`, `maps_set`, `round_update` | a later round is drawn, the veto is published, a map's round score changes |
 
+PGL fills a map row one field at a time and has shown finished-looking scores (10-0, an unnamed
+13-0, Mirage 13-0) for a poll before the real one. A map counts as finished only when it is named
+and on a score a CS2 map can end on (13 to at most 11, or an overtime win such as 16-14), and a
+changed result (series score, final status or a finished map's rounds) is reported once two
+consecutive polls agree, or after eight polls. Map ends and finishes therefore arrive one poll
+(about 15 seconds) after the feed shows them.
+
 The watcher appends events to `state/events.jsonl`. Use `--price-on` to reprice and
 `--wake-on` to wake a supervisor. Both include winner corrections by default.
 With `--post URL`, the watcher saves pending notifications in the feed checkpoint and

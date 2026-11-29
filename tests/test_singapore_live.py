@@ -401,6 +401,41 @@ def test_pgl_rows_caught_mid_edit_on_november_28_wait_for_the_finished_map():
     assert (liquid.a, liquid.status, liquid.score) == ("Liquid", "live", (0, 0))
 
 
+def test_a_changed_result_waits_for_a_second_matching_poll():
+    """PGL showed FUT Esports v Astralis ended 2-0 with Mirage at 13-0 for a poll before 13-9."""
+    from analysis.singapore_live.watch import confirm_results
+
+    maps = (("de_dust2", 13, 11), ("de_mirage", 0, 0), ("de_ancient", 0, 0))
+    live = fx(key="s2-22", status="live", score=(1, 0), maps=maps, a="FUT Esports", b="Astralis")
+    torn = replace(live, status="end", score=(2, 0), maps=(maps[0], ("de_mirage", 13, 0), maps[2]))
+    final = replace(torn, maps=(maps[0], ("de_mirage", 13, 9), maps[2]))
+    held, seen, prev = {}, [], {"s2-22": live}
+    for cur in (torn, final, final):
+        out = confirm_results(prev, {"s2-22": cur}, held)
+        seen += [e for e in diff(prev, out, at="2026-11-29T12:23:00+00:00") if e["type"] in ("map_end", "match_finish")]
+        prev = out
+    assert [(e["type"], e.get("rounds")) for e in seen] == [("map_end", [13, 9]), ("match_finish", None)]
+    assert held == {}
+
+
+def test_starts_pass_through_and_unsettled_results_go_through_after_the_hold():
+    from analysis.singapore_live.watch import HOLD_POLLS, confirm_results
+
+    up = fx()
+    live = fx(status="live", maps=(("de_nuke", 3, 2), ("de_inferno", 0, 0), ("", 0, 0)))
+    held = {}
+    assert confirm_results({"s1-20": up}, {"s1-20": live}, held)["s1-20"] == live and held == {}
+    done = fx(status="live", score=(1, 0), maps=(("de_nuke", 13, 9), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+    assert confirm_results({"s1-20": live}, {"s1-20": done}, held)["s1-20"] == live and held["s1-20"]["polls"] == 1
+    assert confirm_results({"s1-20": live}, {"s1-20": done}, held)["s1-20"] == done and held == {}
+    for i in range(HOLD_POLLS):  # a reading that never settles is held at most HOLD_POLLS polls
+        moving = replace(done, maps=(("de_nuke", 13, i), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+        assert confirm_results({"s1-20": live}, {"s1-20": moving}, held)["s1-20"] == live
+    last = replace(done, maps=(("de_nuke", 13, 11), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+    assert confirm_results({"s1-20": live}, {"s1-20": last}, held)["s1-20"] == last and held == {}
+    assert confirm_results(None, {"s1-20": last}, {"x": 1}) == {"s1-20": last}
+
+
 def test_a_draw_made_before_a_live_match_ends_holds_entries():
     from analysis.singapore_live.price import premature_draw
 
