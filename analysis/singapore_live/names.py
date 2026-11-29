@@ -53,6 +53,7 @@ ALIASES = {
     "astralis": "Astralis",
     "the mongolz": "The MongolZ",
     "mongolz": "The MongolZ",
+    "themongolz": "The MongolZ",
     "mibr": "MIBR",
 }
 

@@ -28,7 +28,8 @@ DERIVATIVES = {
     "pgl-major-singapore-2026-teams-to-go-0-3-in-stage-1": "0-3",
     "pgl-major-singapore-2026-qualify-to-stage-2": "qualify",
 }
-KALSHI_S2 = "KXCS2QUALIFIERS-26PGLSGS2"
+KALSHI_S2 = "KXCS2QUALIFIERS-26PGLSGS2"  # reach Stage 2 (Stage 1 qualification)
+KALSHI_S3 = "KXCS2QUALIFIERS-26PGLSGS3"  # reach Stage 3 (Stage 2 qualification)
 POLY_SPORTS_FEE = 0.05  # docs.polymarket.com/trading/fees: fee = C x feeRate x p x (1 - p), takers only
 
 
@@ -154,12 +155,17 @@ def poly_mid(book: dict | None) -> float | None:
 
 
 # ---------------------------------------------------------------- Kalshi
-def kalshi_s2(client) -> tuple[list[dict], Decimal]:
-    series = _json(client, "GET", f"{KALSHI}/series/{KALSHI_S2.split('-')[0]}")["series"]
+def kalshi_qualify(client, event: str = KALSHI_S2) -> tuple[list[dict], Decimal]:
+    """One Kalshi "reach the next stage" event: a binary market per team, plus the fee multiplier.
+
+    The reach-Stage-3 event also lists the Stage 1 teams, settled when they went out, so callers
+    keep only their stage's teams.
+    """
+    series = _json(client, "GET", f"{KALSHI}/series/{event.split('-')[0]}")["series"]
     if series["fee_type"] not in ("quadratic", "quadratic_with_maker_fees"):
         raise ValueError(f"Review Kalshi fee type {series['fee_type']}")
     markets = []
-    for m in _json(client, "GET", f"{KALSHI}/events/{KALSHI_S2}")["markets"]:
+    for m in _json(client, "GET", f"{KALSHI}/events/{event}")["markets"]:
         markets.append({
             "venue": "kalshi", "family": "qualify", "team": canon(m["yes_sub_title"]),
             "market": m["ticker"], "status": m["status"], "rules": m.get("rules_primary", ""),

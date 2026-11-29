@@ -143,6 +143,28 @@ fixed during the stage, and the entry rules changed during the stage (PR #22). O
 match has ended the pricer records no more entries: Kalshi keeps trading decided contracts until
 settlement, and an entry then is not a forecast.
 
+## Stage 2 (from November 30, round 4)
+
+The pricer follows the latest drawn Swiss stage that has a fixture in `price.STAGES`. From Stage 2
+round 4 that is Stage 2 (`data/singapore2026/stage2.json`): Polymarket's Stage 2 match prices
+feed the simulator, strengths are fitted to Stage 2's pre-match and current prices around the
+November 2 points, and paper entries come only from Kalshi's reach-Stage-3 futures
+(`KXCS2QUALIFIERS-26PGLSGS3`, filtered to the sixteen Stage 2 teams; the event also lists the
+Stage 1 teams it settled). The Stage 1 entry rules carry over unchanged: 10 contracts, a 2-cent
+edge after fees against the least favorable scenario, the same recheck, and the first entry per
+market side frozen. Map-score markets and Polymarket derivatives are not traded in Stage 2. The
+Pick'Em line in pushes is the Stage 2 card's chance of five or more correct.
+
+Registered before Stage 2 round 4 (November 29): Stage 2 Kalshi qualify entries tagged `in_play`
+are the hypothesis and the other Stage 2 Kalshi qualify entries the control, graded apart from
+Stage 1 (`stage2_*` groups in `ledger/graded.json`). Each entry records its stage, and a team's
+record settles only that stage's entries (NIP went 3-0 in Stage 1 and plays Stage 2 again).
+
+The books are thin. On November 29 most reach-Stage-3 markets showed spreads of 30 to 90 cents
+(Nemiga 6/94, The One with no bid), so entries need a book that tightens or a stale quote, most
+likely while a team's match is live. The stage model scored worse than a coin flip in Singapore
+Stage 1's later rounds, so a Stage 2 entry is a test of the method, not evidence of an edge.
+
 ## Live configuration (November 24)
 
 - **Kalshi only.** Paper entries come only from Kalshi markets (`PAPER_VENUES` in `price.py`).
