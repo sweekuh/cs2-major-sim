@@ -9873,3 +9873,4 @@
 {"at": "2026-11-29T12:23:09.220400+00:00", "key": "s2-22", "a": "FUT Esports", "b": "Astralis", "p_a": 0.9995, "kalshi_a": null, "score": [1, 0], "maps": [["de_dust2", 13, 11], ["de_mirage", 0, 0], ["de_ancient", 0, 0]]}
 {"at": "2026-11-29T12:23:09.220400+00:00", "key": "s2-23", "a": "Imperial", "b": "PVISION", "p_a": 0.375, "kalshi_a": 0.395, "score": [1, 1], "maps": [["de_dust2", 13, 7], ["de_cache", 7, 13], ["de_inferno", 0, 0]]}
 {"at": "2026-11-29T12:23:27.096795+00:00", "key": "s2-23", "a": "Imperial", "b": "PVISION", "p_a": 0.375, "kalshi_a": 0.375, "score": [1, 1], "maps": [["de_dust2", 13, 7], ["de_cache", 7, 13], ["de_inferno", 0, 0]]}
+{"at": "2026-11-29T12:24:55.755573+00:00", "key": "s2-23", "a": "Imperial", "b": "PVISION", "p_a": 0.445, "kalshi_a": 0.4, "score": [1, 1], "maps": [["de_dust2", 13, 7], ["de_cache", 7, 13], ["de_inferno", 0, 0]]}
