@@ -11358,3 +11358,5 @@
 {"at": "2026-11-30T10:21:43.645760+00:00", "key": "s2-27", "a": "FlyQuest", "b": "Eternal Fire", "p_a": 0.425, "kalshi_a": 0.425, "score": [1, 0], "maps": [["de_ancient", 13, 8], ["de_inferno", 0, 0], ["de_anubis", 0, 0]]}
 {"at": "2026-11-30T10:22:02.085711+00:00", "key": "s2-26", "a": "Astralis", "b": "The MongolZ", "p_a": 0.715, "kalshi_a": 0.715, "score": [1, 0], "maps": [["de_inferno", 13, 10], ["de_ancient", 0, 0], ["de_cache", 0, 0]]}
 {"at": "2026-11-30T10:22:02.085711+00:00", "key": "s2-27", "a": "FlyQuest", "b": "Eternal Fire", "p_a": 0.425, "kalshi_a": 0.425, "score": [1, 1], "maps": [["de_ancient", 13, 8], ["de_inferno", 9, 13], ["de_anubis", 0, 0]]}
+{"at": "2026-11-30T10:22:29.001109+00:00", "key": "s2-26", "a": "Astralis", "b": "The MongolZ", "p_a": 0.715, "kalshi_a": 0.715, "score": [1, 0], "maps": [["de_inferno", 13, 10], ["de_ancient", 0, 0], ["de_cache", 0, 0]]}
+{"at": "2026-11-30T10:22:29.001109+00:00", "key": "s2-27", "a": "FlyQuest", "b": "Eternal Fire", "p_a": 0.425, "kalshi_a": 0.425, "score": [1, 1], "maps": [["de_ancient", 13, 8], ["de_inferno", 9, 13], ["de_anubis", 0, 0]]}

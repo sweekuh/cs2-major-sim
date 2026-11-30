@@ -1,4 +1,4 @@
-# Singapore live pricing · 2026-11-30T10:22:05Z · map_end
+# Singapore live pricing · 2026-11-30T10:22:32Z · live_tick
 
 Pick'Em card: P(5+ correct) 98.1%, expected 6.08, best case 7/10
 
