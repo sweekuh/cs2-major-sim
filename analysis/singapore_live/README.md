@@ -160,6 +160,15 @@ are the hypothesis and the other Stage 2 Kalshi qualify entries the control, gra
 Stage 1 (`stage2_*` groups in `ledger/graded.json`). Each entry records its stage, and a team's
 record settles only that stage's entries (NIP went 3-0 in Stage 1 and plays Stage 2 again).
 
+Two rules added on November 30, after round 4 and before any entry they would have changed:
+
+- **A stage is complete when every team has three wins or three losses.** After round 4 every
+  drawn match had ended but round 5 was not drawn yet, and the pricer held as if Stage 2 were over.
+- **No entry on a team whose stage result is known** (three wins or three losses). Its quote stays
+  in the snapshot, marked `decided`. Kalshi kept quoting decided teams that evening (45-cent YES
+  asks on three eliminated teams). No earlier entry was on a decided team: the highest fair value
+  at entry was 0.991.
+
 The books are thin. On November 29 most reach-Stage-3 markets showed spreads of 30 to 90 cents
 (Nemiga 6/94, The One with no bid), so entries need a book that tightens or a stale quote, most
 likely while a team's match is live. The stage model scored worse than a coin flip in Singapore

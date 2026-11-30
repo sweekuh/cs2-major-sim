@@ -233,6 +233,29 @@ def in_play(f):
     )
 
 
+def decided_teams(fixtures) -> set[str]:
+    """Teams with three wins or three losses in the ended matches: their stage result is known."""
+    wins: dict[str, int] = {}
+    losses: dict[str, int] = {}
+    for f in fixtures:
+        for team in (f.a, f.b):
+            wins.setdefault(team, 0)
+            losses.setdefault(team, 0)
+        if f.winner:
+            wins[f.winner] += 1
+            losses[f.b if f.winner == f.a else f.a] += 1
+    return {t for t in wins if wins[t] >= 3 or losses[t] >= 3}
+
+
+def stage_decided(fixtures) -> bool:
+    """Every team in the drawn matches is decided, so no Swiss round is left.
+
+    All drawn matches ending is not enough: between rounds the next round is not drawn yet.
+    """
+    teams = {t for f in fixtures for t in (f.a, f.b)}
+    return bool(teams) and decided_teams(fixtures) == teams
+
+
 def premature_draw(fixtures) -> str | None:
     """A drawn match that includes a team still playing an earlier match, or None.
 
@@ -477,7 +500,8 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
         early = premature_draw(fixtures)
         # Once every match of the stage has ended the outcomes are known, but Kalshi keeps trading
         # the contracts until settlement; an entry then is not a forecast, so the experiment stops.
-        over = f"Stage {stage} is complete; no new entries" if fixtures and not open_fx else None
+        decided = fixtures and not open_fx and stage_decided(fixtures)
+        over = f"Stage {stage} is complete; no new entries" if decided else None
         if missing or early or over:
             hold = over or early or "Waiting for live series odds: " + ", ".join(missing)
             snap = {"at": at.isoformat(), "reason": reason, "stage": stage, "feed_updated": updated.get(stage), "matches": match_rows,
@@ -536,13 +560,17 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
                                         "unit_cost": round(cost["unit"], 4), "fair": round(p if side == "yes" else 1 - p, 4),
                                         "worst_fair": worst, "edge": round(edge, 4)})
             quotes.append(row)
+        # A team with three wins or three losses has a known result. Kalshi can still show a stale
+        # quote on it, and an entry there is not a forecast, so its quote is kept but never entered.
+        known = decided_teams(fixtures)
         for m in k_markets:
             if m["market"] not in k_books:
                 continue
             p, lo, hi = band(m["team"], "qualify")
             book = k_books[m["market"]]
             row = {"venue": "kalshi", "family": "qualify", "team": m["team"], "market": m["market"],
-                   "fair": round(p, 4), "fair_lo": round(lo, 4), "fair_hi": round(hi, 4)}
+                   "fair": round(p, 4), "fair_lo": round(lo, 4), "fair_hi": round(hi, 4),
+                   "decided": m["team"] in known}
             yb, nb = book.get("yes_dollars") or [], book.get("no_dollars") or []
             row["bid"] = max((float(x[0]) for x in yb), default=None)
             row["ask"] = round(1 - max((float(x[0]) for x in nb), default=1.0), 4) if nb else None
@@ -553,7 +581,7 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
                     edge = worst - unit
                     row[f"{side}_unit"] = round(unit, 4)
                     row[f"{side}_edge"] = round(edge, 4)
-                    if edge >= EDGE_MIN:
+                    if edge >= EDGE_MIN and not row["decided"]:
                         signals.append({"at": at.isoformat(), "reason": reason, "venue": "kalshi", "in_play": m["team"] in playing,
                                         "market": m["market"], "family": "qualify", "team": m["team"],
                                         "side": side, "shares": KALSHI_SIZE, "avg": round(cost["avg"], 4),

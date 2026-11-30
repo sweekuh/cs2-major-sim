@@ -253,6 +253,67 @@ def test_the_pricer_follows_the_latest_drawn_stage(monkeypatch, tmp_path):
     assert snap["pickem"]["max_possible"] <= sum(map(len, card.values()))
 
 
+def played_rounds(path, stage, rounds):
+    """Every match of the first ``rounds`` Swiss rounds, ended; the lower team id wins each."""
+    teams, _ = load_stage(path)
+    by_id = {t.id: t for t in teams}
+    fixtures, locks = {}, {}
+    for rnd in range(1, rounds + 1):
+        pairings = []
+        fresh = [Team(t.id, t.name, t.seed, t.rating) for t in teams]
+        simulate_stage(fresh, None, price.S, np.random.default_rng(0), locks, pairings_out=pairings)
+        for pair in pairings[rnd - 1]:
+            a, b = sorted(pair)
+            locks[pair] = a
+            key = f"r{rnd}-{a}-{b}"
+            fixtures[key] = feed.Fixture(key, stage, f"round {rnd}", rnd, 1, "2026-11-28T00:00:00+00:00", "end",
+                                         by_id[a].name, by_id[b].name, (1, 0), ())
+    return fixtures
+
+
+def test_a_stage_is_decided_only_when_every_team_has_three_wins_or_losses():
+    """After round 4 on November 30 every drawn match had ended, but round 5 was not drawn yet."""
+    path = price.STAGES[2]["fixture"]
+    for rounds, known in ((3, 4), (4, 10)):
+        fixtures = played_rounds(path, 2, rounds).values()
+        assert len(price.decided_teams(fixtures)) == known
+        assert not price.stage_decided(fixtures)
+    done = played_rounds(path, 2, 5).values()
+    assert len(done) == 33 and len(price.decided_teams(done)) == 16 and price.stage_decided(done)
+
+
+def test_between_rounds_the_pricer_enters_only_teams_still_playing_for_a_place(monkeypatch, tmp_path):
+    """A stale YES ask on a qualified team is not a forecast; a 2-2 team's is."""
+    fixtures = played_rounds(price.STAGES[2]["fixture"], 2, 4)
+    wins = {}
+    for f in fixtures.values():
+        wins[f.winner] = wins.get(f.winner, 0) + 1
+    teams = {t for f in fixtures.values() for t in (f.a, f.b)}
+    qualified = sorted(t for t in teams if wins.get(t, 0) == 3)[0]
+    open_team = sorted(teams - price.decided_teams(fixtures.values()))[0]
+    monkeypatch.setattr(price, "STATE", tmp_path)
+    monkeypatch.setattr(watch, "STATE", tmp_path)
+    monkeypatch.setattr(price, "N_SIMS", 1600)
+    monkeypatch.setattr(price, "SCENARIOS", {"base": (1.0, 0.3)})
+    monkeypatch.setattr(feed, "fetch", lambda *_: (fixtures, {2: "t2"}))
+    monkeypatch.setattr(price.mk, "poly_events", lambda *_: [])
+    monkeypatch.setattr(price.mk, "poly_matches", lambda *_: {})
+    monkeypatch.setattr(price.mk, "kalshi_matches", lambda *_: {})
+    rows = [{"venue": "kalshi", "family": "qualify", "team": t, "market": f"S3-{i}", "status": "active",
+             "rules": "reach Stage 3"} for i, t in enumerate((qualified, open_team))]
+    monkeypatch.setattr(price.mk, "kalshi_qualify", lambda *_: ([dict(r) for r in rows], Decimal("1")))
+    # Both books offer YES at 5 cents.
+    monkeypatch.setattr(price.mk, "kalshi_book", lambda client, ticker: {"no_dollars": [[0.95, 100]],
+                                                                         "yes_dollars": [[0.01, 100]]})
+    snap = price.snapshot("match_finish", quiet=True)
+    assert snap["entry_hold"] is None
+    quotes = {q["team"]: q for q in snap["quotes"]}
+    assert quotes[qualified]["decided"] and quotes[qualified]["fair"] == 1.0
+    assert quotes[qualified]["yes_edge"] > price.EDGE_MIN and not quotes[open_team]["decided"]
+    entries = [json.loads(x) for x in (tmp_path / "entries.jsonl").read_text().splitlines()]
+    assert [(e["stage"], e["team"], e["side"]) for e in entries] == [(2, open_team, "yes")]
+
+
 def test_grade_settles_each_entry_by_its_own_stage(monkeypatch, tmp_path):
     """NIP went 3-0 in Stage 1; that record must not settle a Stage 2 NIP entry."""
     def match(key, stage, rnd, a, b, winner):
