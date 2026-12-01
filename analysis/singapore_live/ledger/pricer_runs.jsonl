@@ -1280,3 +1280,4 @@
 {"at": "2026-12-01T15:00:24.474054+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Waiting for live series odds: s2-32", "new_entries": 0}
 {"at": "2026-12-01T15:03:34.537227+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Stage 2 is complete; no new entries", "new_entries": 0}
 {"at": "2026-12-01T15:04:12.983978+00:00", "reason": "map_end,match_finish", "ok": true, "entry_hold": "Stage 2 is complete; no new entries", "new_entries": 0}
+{"at": "2026-12-01T15:16:46.134782+00:00", "reason": "fixture_set", "ok": true, "entry_hold": "Stage 2 is complete; no new entries", "new_entries": 0}

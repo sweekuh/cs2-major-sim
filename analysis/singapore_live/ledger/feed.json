@@ -1,10 +1,10 @@
 {
- "at": "2026-12-01T15:04:11.638226+00:00",
+ "at": "2026-12-01T15:16:42.267281+00:00",
  "updated": {
-  "1": "2026-12-01T15:03:38.304Z",
-  "2": "2026-12-01T15:03:38.310Z",
-  "3": "2026-12-01T15:03:38.285Z",
-  "4": "2026-12-01T15:03:38.288Z"
+  "1": "2026-12-01T15:16:08.315Z",
+  "2": "2026-12-01T15:16:08.342Z",
+  "3": "2026-12-01T15:16:08.359Z",
+  "4": "2026-12-01T15:16:08.319Z"
  },
  "fixtures": {
   "s1-00": {
@@ -1793,8 +1793,8 @@
    "bo": 3,
    "start": "2026-12-02T04:00:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "Team Falcons",
+   "b": "100 Thieves",
    "score": [
     0,
     0
@@ -1826,8 +1826,8 @@
    "bo": 3,
    "start": "2026-12-02T04:00:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "BB TEAM",
+   "b": "Nemiga",
    "score": [
     0,
     0
@@ -1859,8 +1859,8 @@
    "bo": 3,
    "start": "2026-12-02T06:30:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "Team Spirit",
+   "b": "Astralis",
    "score": [
     0,
     0
@@ -1892,8 +1892,8 @@
    "bo": 3,
    "start": "2026-12-02T06:30:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "MOUZ",
+   "b": "FUT Esports",
    "score": [
     0,
     0
@@ -1925,8 +1925,8 @@
    "bo": 3,
    "start": "2026-12-02T09:00:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "Team Vitality",
+   "b": "G2",
    "score": [
     0,
     0
@@ -1958,8 +1958,8 @@
    "bo": 3,
    "start": "2026-12-02T09:00:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "Legacy",
+   "b": "Natus Vincere",
    "score": [
     0,
     0
@@ -1991,8 +1991,8 @@
    "bo": 3,
    "start": "2026-12-02T11:30:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "FURIA",
+   "b": "NIP",
    "score": [
     0,
     0
@@ -2024,8 +2024,8 @@
    "bo": 3,
    "start": "2026-12-02T11:30:00+00:00",
    "status": "upcoming",
-   "a": null,
-   "b": null,
+   "a": "Aurora Gaming",
+   "b": "The One",
    "score": [
     0,
     0
