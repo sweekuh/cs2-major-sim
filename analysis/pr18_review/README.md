@@ -82,3 +82,23 @@ base rates, and it shows no skill either. The two correct picks were Liquid and 
 1-3, Lynn Vision 3-2). The teams that went 3-0 (NIP, FlyQuest) and 0-3 (DENDELE, GOSH) were all
 off those buckets.
 
+## Stage 2 result (scored December 1)
+
+Final records come from PGL's results feed, frozen in
+[`data/singapore2026/evidence/singapore-stage2-results.json`](../../data/singapore2026/evidence/singapore-stage2-results.json).
+Scored with the same rule:
+
+| Forecast | Card | Stated P(≥5) | Per-team log loss | Qualify Brier |
+|---|---|---|---|---|
+| Published, Full carry (`forecast_stage2.json`) | 7/10, pass | 30.8% | 1.0050 | 0.1655 |
+| Opener only (`forecast_stage2_opener_only.json`) | 7/10, pass | 26.0% | 1.0438 | 0.1795 |
+| Base rates (2, 6, 2, 6 of 16) | | | 1.2555 | |
+
+Both forecasts beat base rates by more than the 0.05 the rule treats as noise; the published one
+by 0.25. Full carry beat Opener only by 0.039, under the bar, so the head-to-head settles nothing,
+and the forecast fit to the opening match prices alone already has most of the gain. The seven
+correct picks were FUT Esports at 3-0; The One, Astralis and NIP at 3-1; Nemiga and Natus Vincere
+at 3-2; and Lynn Vision at 0-3. The MongolZ (3-0 pick) went 2-3, G2 (advance pick) went 3-0, and
+FlyQuest (0-3 pick) went 2-3. Across the two stages the published cards hit 2 and 7 against stated
+chances of 40.9% and 30.8% of five or more; two stages say nothing about calibration.
+

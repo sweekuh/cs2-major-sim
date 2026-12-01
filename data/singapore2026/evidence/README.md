@@ -57,6 +57,13 @@ than the 1.2555 of base rates; the rule treats a gap under about 0.05 as noise, 
 skill without showing the forecast was worse than base rates. The correct picks were Liquid and
 Eternal Fire at 3-1. [Stage 1 results](singapore-stage1-results.json) · [Scoring details](../../../analysis/pr18_review/README.md#stage-1-result-scored-november-27)
 
+## Stage 2 scored (added December 1, after play)
+
+The same rule scored the published Stage 2 card at **7 of 10, a pass**, against a stated 30.8%
+chance of five or more. Its per-team log loss was 1.0050 against 1.2555 for base rates, a gain past
+the rule's 0.05 noise bar. The Opener only forecast scored 1.0438 with the same seven hits, so the
+two models do not separate (0.039). [Stage 2 results](singapore-stage2-results.json) · [Scoring details](../../../analysis/pr18_review/README.md#stage-2-result-scored-december-1)
+
 ## What was known before play
 
 Valve's rules seed the eight invited teams 1 to 8 by pre-event global VRS and the eight Stage 1

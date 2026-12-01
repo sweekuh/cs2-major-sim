@@ -174,6 +174,17 @@ The books are thin. On November 29 most reach-Stage-3 markets showed spreads of 
 likely while a team's match is live. The stage model scored worse than a coin flip in Singapore
 Stage 1's later rounds, so a Stage 2 entry is a test of the method, not evidence of an edge.
 
+Stage 2 paper results (graded December 1, `ledger/graded.json`, `stage2_*` groups):
+
+| Group | Entry | P&L | Per share |
+|---|---|---|---|
+| Kalshi qualify, team's match live (hypothesis) | Nemiga YES, 10 @0.859 | +$1.41 | +14.1¢ |
+| Kalshi qualify, otherwise (control) | 100 Thieves YES, 10 @0.517 | +$4.83 | +48.3¢ |
+
+Both teams reached Stage 3 at 3-2 in round 5 (Nemiga 2-0 over MIBR, 100 Thieves 2-1 over
+FlyQuest). One entry per group separates nothing; the thin books kept Stage 2 to two entries.
+Grading Stage 2 left every Stage 1 group and row unchanged.
+
 ## Live configuration (November 24)
 
 - **Kalshi only.** Paper entries come only from Kalshi markets (`PAPER_VENUES` in `price.py`).
