@@ -12800,3 +12800,4 @@
 {"at": "2026-11-30T15:32:34.510939+00:00", "key": "s2-28", "a": "NIP", "b": "Natus Vincere", "p_a": 0.9995, "kalshi_a": null, "score": [1, 1], "maps": [["de_inferno", 2, 13], ["de_mirage", 13, 11], ["de_ancient", 0, 0]]}
 {"at": "2026-11-30T15:32:52.539638+00:00", "key": "s2-28", "a": "NIP", "b": "Natus Vincere", "p_a": 0.9995, "kalshi_a": null, "score": [1, 1], "maps": [["de_inferno", 2, 13], ["de_mirage", 13, 11], ["de_ancient", 0, 0]]}
 {"at": "2026-11-30T15:33:11.118767+00:00", "key": "s2-28", "a": "NIP", "b": "Natus Vincere", "p_a": 0.9995, "kalshi_a": null, "score": [1, 1], "maps": [["de_inferno", 2, 13], ["de_mirage", 13, 11], ["de_ancient", 0, 0]]}
+{"at": "2026-12-01T06:03:49.849410+00:00", "key": "s2-30", "a": "Nemiga", "b": "MIBR", "p_a": 0.545, "kalshi_a": 0.545, "score": [0, 0], "maps": [["de_anubis", 0, 0], ["de_ancient", 0, 0], ["de_cache", 0, 0]]}
