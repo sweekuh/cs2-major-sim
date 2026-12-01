@@ -1,10 +1,10 @@
-# Singapore live pricing · 2026-12-01T11:27:26Z · match_start
+# Singapore live pricing · 2026-12-01T11:53:40Z · live_tick
 
-Pick'Em card: P(5+ correct) 100.0%, expected 6.67, best case 7/10
+Pick'Em card: P(5+ correct) 100.0%, expected 6.57, best case 7/10
 
 | Match | Status | Price (first team) | Source |
 |---|---|---|---|
-| The MongolZ vs Natus Vincere | live [0, 0] | 0.335 | polymarket |
+| The MongolZ vs Natus Vincere | live [0, 0] | 0.435 | polymarket |
 
 | Venue | Market | Team | Fair (range) | Bid / Ask | YES edge | NO edge |
 |---|---|---|---|---|---|---|
@@ -14,12 +14,12 @@ Pick'Em card: P(5+ correct) 100.0%, expected 6.67, best case 7/10
 | kalshi | qualify | FUT Esports | 1.000 (1.000-1.000) | 0.99 / None |  | -0.011 |
 | kalshi | qualify | G2 | 1.000 (1.000-1.000) | 0.99 / None |  | -0.011 |
 | kalshi | qualify | Astralis | 1.000 (1.000-1.000) | 0.99 / None |  | -0.011 |
-| kalshi | qualify | The MongolZ | 0.329 (0.329-0.329) | 0.31 / 0.87 | -0.565 | -0.0492 |
+| kalshi | qualify | FlyQuest | 0.000 (0.000-0.000) | None / 0.1 | -0.107 |  |
 | kalshi | qualify | Nemiga | 1.000 (1.000-1.000) | 0.9 / None |  | -0.107 |
-| kalshi | qualify | Natus Vincere | 0.671 (0.671-0.671) | 0.64 / 0.81 | -0.1652 | -0.528 |
+| kalshi | qualify | The MongolZ | 0.429 (0.429-0.429) | 0.33 / 0.89 | -0.4835 | -0.1315 |
+| kalshi | qualify | Natus Vincere | 0.571 (0.571-0.571) | 0.26 / 0.81 | -0.2655 | -0.4455 |
 | kalshi | qualify | The One | 1.000 (1.000-1.000) | 0.66 / None |  | -0.356 |
 | kalshi | qualify | MIBR | 0.000 (0.000-0.000) | None / 0.42 | -0.438 |  |
-| kalshi | qualify | FlyQuest | 0.000 (0.000-0.000) | None / 0.43 | -0.448 |  |
 | kalshi | qualify | PVISION | 0.000 (0.000-0.000) | None / 0.45 | -0.468 |  |
 | kalshi | qualify | Eternal Fire | 0.000 (0.000-0.000) | None / 0.45 | -0.468 |  |
 | kalshi | qualify | Liquid | 0.000 (0.000-0.000) | None / 0.45 | -0.468 |  |
