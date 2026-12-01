@@ -13480,3 +13480,4 @@
 {"at": "2026-12-01T10:17:39.449909+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.615, "kalshi_a": 0.605, "score": [1, 0], "maps": [["de_cache", 13, 5], ["de_dust2", 0, 0], ["de_ancient", 0, 0]]}
 {"at": "2026-12-01T10:18:10.288613+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.605, "kalshi_a": 0.605, "score": [1, 0], "maps": [["de_cache", 13, 5], ["de_dust2", 0, 0], ["de_ancient", 0, 0]]}
 {"at": "2026-12-01T10:18:28.132160+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.605, "kalshi_a": 0.605, "score": [1, 1], "maps": [["de_cache", 13, 5], ["de_dust2", 10, 13], ["de_ancient", 0, 0]]}
+{"at": "2026-12-01T10:18:57.948297+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.595, "kalshi_a": 0.605, "score": [1, 1], "maps": [["de_cache", 13, 5], ["de_dust2", 10, 13], ["de_ancient", 0, 0]]}
