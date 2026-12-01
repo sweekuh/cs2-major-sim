@@ -13621,3 +13621,4 @@
 {"at": "2026-12-01T11:06:07.822242+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.9995, "kalshi_a": null, "score": [1, 1], "maps": [["de_cache", 13, 5], ["de_dust2", 10, 13], ["de_ancient", 0, 0]]}
 {"at": "2026-12-01T11:06:25.638382+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.9995, "kalshi_a": null, "score": [1, 1], "maps": [["de_cache", 13, 5], ["de_dust2", 10, 13], ["de_ancient", 0, 0]]}
 {"at": "2026-12-01T11:06:43.588751+00:00", "key": "s2-31", "a": "100 Thieves", "b": "FlyQuest", "p_a": 0.9995, "kalshi_a": null, "score": [1, 1], "maps": [["de_cache", 13, 5], ["de_dust2", 10, 13], ["de_ancient", 0, 0]]}
+{"at": "2026-12-01T11:27:22.020162+00:00", "key": "s2-32", "a": "The MongolZ", "b": "Natus Vincere", "p_a": 0.335, "kalshi_a": 0.325, "score": [0, 0], "maps": [["de_cache", 0, 0], ["de_nuke", 0, 0], ["de_inferno", 0, 0]]}
