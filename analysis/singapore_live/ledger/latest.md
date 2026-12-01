@@ -1,3 +1,3 @@
 # Singapore live pricing
 
-Waiting for live series odds: s2-32
+Stage 2 is complete; no new entries

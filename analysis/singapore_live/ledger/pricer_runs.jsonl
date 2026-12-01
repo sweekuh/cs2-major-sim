@@ -1278,3 +1278,5 @@
 {"at": "2026-12-01T14:54:18.741508+00:00", "reason": "live_tick", "ok": true, "stage": 2, "pickem_p_ge5": 1.0, "entry_hold": null, "live_teams": ["Natus Vincere", "The MongolZ"], "new_in_play": 0, "pickem_max": 7, "signals": 0, "new_entries": 0, "new": [], "top": []}
 {"at": "2026-12-01T14:57:23.674688+00:00", "reason": "live_tick", "ok": true, "stage": 2, "pickem_p_ge5": 1.0, "entry_hold": null, "live_teams": ["Natus Vincere", "The MongolZ"], "new_in_play": 0, "pickem_max": 7, "signals": 0, "new_entries": 0, "new": [], "top": []}
 {"at": "2026-12-01T15:00:24.474054+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Waiting for live series odds: s2-32", "new_entries": 0}
+{"at": "2026-12-01T15:03:34.537227+00:00", "reason": "live_tick", "ok": true, "entry_hold": "Stage 2 is complete; no new entries", "new_entries": 0}
+{"at": "2026-12-01T15:04:12.983978+00:00", "reason": "map_end,match_finish", "ok": true, "entry_hold": "Stage 2 is complete; no new entries", "new_entries": 0}
