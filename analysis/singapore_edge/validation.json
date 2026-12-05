@@ -1,0 +1,3149 @@
+{
+ "gate": "veto log loss < close log loss over all test matches",
+ "hyperparameters": {
+  "half_life_days": 30.0,
+  "window_days": 60.0,
+  "lambda_team": 1.0,
+  "lambda_map": 2.0
+ },
+ "pools": {
+  "cologne": [
+   "ancient",
+   "anubis",
+   "dust2",
+   "inferno",
+   "mirage",
+   "nuke",
+   "overpass"
+  ],
+  "singapore": [
+   "ancient",
+   "anubis",
+   "cache",
+   "dust2",
+   "inferno",
+   "mirage",
+   "nuke"
+  ]
+ },
+ "summary": {
+  "all": {
+   "n": 131,
+   "log_loss": {
+    "close": 0.61,
+    "veto": 0.6888,
+    "flat": 0.6873,
+    "coin": 0.6931
+   },
+   "veto_minus_close": {
+    "mean": 0.0788,
+    "ci95": [
+     0.0151,
+     0.1427
+    ]
+   },
+   "flat_minus_close": {
+    "mean": 0.0772,
+    "ci95": [
+     0.0134,
+     0.1411
+    ]
+   },
+   "best_blend_weight_on_model": {
+    "w": -0.024999999999999967,
+    "ci95": [
+     -0.5,
+     0.42500000000000004
+    ]
+   },
+   "favorite_won": {
+    "close": 0.679,
+    "veto": 0.542
+   }
+  },
+  "cologne": {
+   "n": 65,
+   "log_loss": {
+    "close": 0.5663,
+    "veto": 0.6685,
+    "flat": 0.6665,
+    "coin": 0.6931
+   },
+   "veto_minus_close": {
+    "mean": 0.1022,
+    "ci95": [
+     0.0319,
+     0.1682
+    ]
+   },
+   "flat_minus_close": {
+    "mean": 0.1002,
+    "ci95": [
+     0.0309,
+     0.1657
+    ]
+   },
+   "best_blend_weight_on_model": {
+    "w": -0.5,
+    "ci95": [
+     -0.5,
+     0.20000000000000007
+    ]
+   },
+   "favorite_won": {
+    "close": 0.708,
+    "veto": 0.538
+   }
+  },
+  "singapore": {
+   "n": 66,
+   "log_loss": {
+    "close": 0.6531,
+    "veto": 0.7088,
+    "flat": 0.7077,
+    "coin": 0.6931
+   },
+   "veto_minus_close": {
+    "mean": 0.0557,
+    "ci95": [
+     -0.0518,
+     0.1628
+    ]
+   },
+   "flat_minus_close": {
+    "mean": 0.0546,
+    "ci95": [
+     -0.0533,
+     0.1619
+    ]
+   },
+   "best_blend_weight_on_model": {
+    "w": 0.2250000000000001,
+    "ci95": [
+     -0.375,
+     0.75
+    ]
+   },
+   "favorite_won": {
+    "close": 0.652,
+    "veto": 0.545
+   }
+  }
+ },
+ "rows": [
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-gl1-nrg-2026-06-02",
+   "teams": [
+    "GamerLegion",
+    "NRG"
+   ],
+   "ids": [
+    594,
+    751
+   ],
+   "start": 1780401600.0,
+   "bo": 1,
+   "close": 0.675,
+   "y": 1,
+   "veto": 0.6621737167299457,
+   "flat": 0.663660576111072,
+   "maps_seen": [
+    31,
+    23
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-b8-tyloo-2026-06-02",
+   "teams": [
+    "B8",
+    "TYLOO"
+   ],
+   "ids": [
+    1539,
+    757
+   ],
+   "start": 1780401600.0,
+   "bo": 1,
+   "close": 0.595,
+   "y": 1,
+   "veto": 0.3847773899888479,
+   "flat": 0.3814907114664717,
+   "maps_seen": [
+    39,
+    48
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-bb3-gg5-2026-06-02",
+   "teams": [
+    "BetBoom Team",
+    "Gaimin Gladiators"
+   ],
+   "ids": [
+    7498,
+    2698
+   ],
+   "start": 1780401600.0,
+   "bo": 1,
+   "close": 0.745,
+   "y": 1,
+   "veto": 0.6501823886746687,
+   "flat": 0.6470595541071161,
+   "maps_seen": [
+    24,
+    6
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-big5-tl1-2026-06-02",
+   "teams": [
+    "BIG",
+    "Liquid"
+   ],
+   "ids": [
+    756,
+    790
+   ],
+   "start": 1780396200.0,
+   "bo": 1,
+   "close": 0.535,
+   "y": 0,
+   "veto": 0.6785460296782706,
+   "flat": 0.679792267692554,
+   "maps_seen": [
+    39,
+    18
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-m80-lvg-2026-06-02",
+   "teams": [
+    "M80",
+    "Lynn Vision"
+   ],
+   "ids": [
+    7430,
+    476
+   ],
+   "start": 1780396200.0,
+   "bo": 1,
+   "close": 0.57,
+   "y": 1,
+   "veto": 0.4775452231515859,
+   "flat": 0.478914403144746,
+   "maps_seen": [
+    26,
+    20
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-sin2-fly-2026-06-02",
+   "teams": [
+    "Sinners",
+    "FlyQuest"
+   ],
+   "ids": [
+    200,
+    10398
+   ],
+   "start": 1780396200.0,
+   "bo": 1,
+   "close": 0.575,
+   "y": 0,
+   "veto": 0.4632087776739975,
+   "flat": 0.4776942320380015,
+   "maps_seen": [
+    24,
+    13
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-mibr-thunde-2026-06-02",
+   "teams": [
+    "MIBR",
+    "THUNDER dOWNUNDER"
+   ],
+   "ids": [
+    755,
+    22032
+   ],
+   "start": 1780396200.0,
+   "bo": 1,
+   "close": 0.785,
+   "y": 0,
+   "veto": 0.48742941598057954,
+   "flat": 0.4862517557147377,
+   "maps_seen": [
+    22,
+    26
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-hero-shk-2026-06-02",
+   "teams": [
+    "Heroic",
+    "Sharks"
+   ],
+   "ids": [
+    759,
+    747
+   ],
+   "start": 1780396200.0,
+   "bo": 1,
+   "close": 0.625,
+   "y": 0,
+   "veto": 0.40438890236628217,
+   "flat": 0.4061865749229138,
+   "maps_seen": [
+    28,
+    32
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-b8-thunde-2026-06-02",
+   "teams": [
+    "B8",
+    "THUNDER dOWNUNDER"
+   ],
+   "ids": [
+    1539,
+    22032
+   ],
+   "start": 1780414800.0,
+   "bo": 1,
+   "close": 0.76,
+   "y": 1,
+   "veto": 0.4924530461965221,
+   "flat": 0.4855773049154813,
+   "maps_seen": [
+    40,
+    27
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-mibr-tyloo-2026-06-02",
+   "teams": [
+    "MIBR",
+    "TYLOO"
+   ],
+   "ids": [
+    755,
+    757
+   ],
+   "start": 1780419000.0,
+   "bo": 1,
+   "close": 0.61,
+   "y": 1,
+   "veto": 0.36268214472585614,
+   "flat": 0.3865385761853474,
+   "maps_seen": [
+    23,
+    49
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-sin2-nrg-2026-06-02",
+   "teams": [
+    "Sinners",
+    "NRG"
+   ],
+   "ids": [
+    200,
+    751
+   ],
+   "start": 1780418700.0,
+   "bo": 1,
+   "close": 0.555,
+   "y": 0,
+   "veto": 0.5732978343431936,
+   "flat": 0.5780401976737805,
+   "maps_seen": [
+    25,
+    24
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-m80-shk-2026-06-02",
+   "teams": [
+    "M80",
+    "Sharks"
+   ],
+   "ids": [
+    7430,
+    747
+   ],
+   "start": 1780422300.0,
+   "bo": 1,
+   "close": 0.565,
+   "y": 1,
+   "veto": 0.5274560759000231,
+   "flat": 0.537805090164108,
+   "maps_seen": [
+    27,
+    33
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-gl1-fly-2026-06-02",
+   "teams": [
+    "GamerLegion",
+    "FlyQuest"
+   ],
+   "ids": [
+    594,
+    10398
+   ],
+   "start": 1780423800.0,
+   "bo": 1,
+   "close": 0.695,
+   "y": 1,
+   "veto": 0.5558004661136066,
+   "flat": 0.5631677143933586,
+   "maps_seen": [
+    30,
+    14
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-bb3-tl1-2026-06-02",
+   "teams": [
+    "BetBoom Team",
+    "Liquid"
+   ],
+   "ids": [
+    7498,
+    790
+   ],
+   "start": 1780428600.0,
+   "bo": 1,
+   "close": 0.585,
+   "y": 1,
+   "veto": 0.5832837096449783,
+   "flat": 0.6004250750286274,
+   "maps_seen": [
+    25,
+    19
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-big5-gg5-2026-06-02",
+   "teams": [
+    "BIG",
+    "Gaimin Gladiators"
+   ],
+   "ids": [
+    756,
+    2698
+   ],
+   "start": 1780426200.0,
+   "bo": 1,
+   "close": 0.735,
+   "y": 1,
+   "veto": 0.6984318395818055,
+   "flat": 0.6965515996593005,
+   "maps_seen": [
+    40,
+    7
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-nrg-fly-2026-06-03",
+   "teams": [
+    "NRG",
+    "FlyQuest"
+   ],
+   "ids": [
+    751,
+    10398
+   ],
+   "start": 1780489800.0,
+   "bo": 1,
+   "close": 0.515,
+   "y": 1,
+   "veto": 0.3934726275170564,
+   "flat": 0.4056269530250841,
+   "maps_seen": [
+    23,
+    13
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-shk-lvg-2026-06-03",
+   "teams": [
+    "Sharks",
+    "Lynn Vision"
+   ],
+   "ids": [
+    747,
+    476
+   ],
+   "start": 1780489800.0,
+   "bo": 1,
+   "close": 0.505,
+   "y": 0,
+   "veto": 0.44571273297551733,
+   "flat": 0.4608406004057942,
+   "maps_seen": [
+    34,
+    22
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-tl1-mibr-2026-06-03",
+   "teams": [
+    "Liquid",
+    "MIBR"
+   ],
+   "ids": [
+    790,
+    755
+   ],
+   "start": 1780494000.0,
+   "bo": 1,
+   "close": 0.505,
+   "y": 0,
+   "veto": 0.37333010338056044,
+   "flat": 0.38670631054709265,
+   "maps_seen": [
+    20,
+    24
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-thunde-big5-2026-06-03",
+   "teams": [
+    "THUNDER dOWNUNDER",
+    "BIG"
+   ],
+   "ids": [
+    22032,
+    756
+   ],
+   "start": 1780493400.0,
+   "bo": 1,
+   "close": 0.255,
+   "y": 0,
+   "veto": 0.46215511880556764,
+   "flat": 0.4793123953751356,
+   "maps_seen": [
+    28,
+    41
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-gl1-bb3-2026-06-03",
+   "teams": [
+    "GamerLegion",
+    "BetBoom Team"
+   ],
+   "ids": [
+    594,
+    7498
+   ],
+   "start": 1780498200.0,
+   "bo": 3,
+   "close": 0.465,
+   "y": 0,
+   "veto": 0.6279898385204168,
+   "flat": 0.62977275342058,
+   "maps_seen": [
+    29,
+    21
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-tyloo-sin2-2026-06-03",
+   "teams": [
+    "TYLOO",
+    "Sinners"
+   ],
+   "ids": [
+    757,
+    200
+   ],
+   "start": 1780497600.0,
+   "bo": 3,
+   "close": 0.535,
+   "y": 1,
+   "veto": 0.6934783033269682,
+   "flat": 0.704801227450503,
+   "maps_seen": [
+    44,
+    26
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-m80-b8-2026-06-03",
+   "teams": [
+    "M80",
+    "B8"
+   ],
+   "ids": [
+    7430,
+    1539
+   ],
+   "start": 1780506000.0,
+   "bo": 3,
+   "close": 0.395,
+   "y": 0,
+   "veto": 0.5961208133215978,
+   "flat": 0.5873549718519258,
+   "maps_seen": [
+    28,
+    39
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-gg5-hero-2026-06-03",
+   "teams": [
+    "Gaimin Gladiators",
+    "Heroic"
+   ],
+   "ids": [
+    2698,
+    759
+   ],
+   "start": 1780506000.0,
+   "bo": 3,
+   "close": 0.155,
+   "y": 0,
+   "veto": 0.3853001069922715,
+   "flat": 0.37500776902558103,
+   "maps_seen": [
+    8,
+    25
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-tyloo-shk-2026-06-04",
+   "teams": [
+    "TYLOO",
+    "Sharks"
+   ],
+   "ids": [
+    757,
+    747
+   ],
+   "start": 1780574400.0,
+   "bo": 3,
+   "close": 0.605,
+   "y": 1,
+   "veto": 0.5996989835799696,
+   "flat": 0.6025121598653954,
+   "maps_seen": [
+    41,
+    35
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-thunde-fly-2026-06-04",
+   "teams": [
+    "THUNDER dOWNUNDER",
+    "FlyQuest"
+   ],
+   "ids": [
+    22032,
+    10398
+   ],
+   "start": 1780574400.0,
+   "bo": 3,
+   "close": 0.255,
+   "y": 0,
+   "veto": 0.5855798610988934,
+   "flat": 0.5851332043933499,
+   "maps_seen": [
+    29,
+    11
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-gl1-big5-2026-06-04",
+   "teams": [
+    "GamerLegion",
+    "BIG"
+   ],
+   "ids": [
+    594,
+    756
+   ],
+   "start": 1780583400.0,
+   "bo": 3,
+   "close": 0.535,
+   "y": 1,
+   "veto": 0.5252086286352153,
+   "flat": 0.5177555528710565,
+   "maps_seen": [
+    31,
+    34
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-mibr-lvg-2026-06-04",
+   "teams": [
+    "MIBR",
+    "Lynn Vision"
+   ],
+   "ids": [
+    755,
+    476
+   ],
+   "start": 1780585200.0,
+   "bo": 3,
+   "close": 0.625,
+   "y": 1,
+   "veto": 0.4538757590687634,
+   "flat": 0.45793052788460364,
+   "maps_seen": [
+    20,
+    23
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-tl1-hero-2026-06-04",
+   "teams": [
+    "Liquid",
+    "Heroic"
+   ],
+   "ids": [
+    790,
+    759
+   ],
+   "start": 1780592700.0,
+   "bo": 3,
+   "close": 0.485,
+   "y": 1,
+   "veto": 0.4421277387014366,
+   "flat": 0.442812255752822,
+   "maps_seen": [
+    21,
+    27
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-m80-nrg-2026-06-04",
+   "teams": [
+    "M80",
+    "NRG"
+   ],
+   "ids": [
+    7430,
+    751
+   ],
+   "start": 1780592400.0,
+   "bo": 3,
+   "close": 0.595,
+   "y": 1,
+   "veto": 0.7028866744239972,
+   "flat": 0.6903380165742337,
+   "maps_seen": [
+    30,
+    22
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-tyloo-lvg-2026-06-05",
+   "teams": [
+    "TYLOO",
+    "Lynn Vision"
+   ],
+   "ids": [
+    757,
+    476
+   ],
+   "start": 1780660800.0,
+   "bo": 3,
+   "close": 0.635,
+   "y": 1,
+   "veto": 0.5692535415192496,
+   "flat": 0.5811117763846144,
+   "maps_seen": [
+    44,
+    25
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-tl1-fly-2026-06-05",
+   "teams": [
+    "Liquid",
+    "FlyQuest"
+   ],
+   "ids": [
+    790,
+    10398
+   ],
+   "start": 1780669800.0,
+   "bo": 3,
+   "close": 0.605,
+   "y": 0,
+   "veto": 0.36508943861233223,
+   "flat": 0.3586129481263453,
+   "maps_seen": [
+    23,
+    13
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 1,
+   "slug": "cs2-nrg-big5-2026-06-05",
+   "teams": [
+    "NRG",
+    "BIG"
+   ],
+   "ids": [
+    751,
+    756
+   ],
+   "start": 1780679400.0,
+   "bo": 3,
+   "close": 0.335,
+   "y": 0,
+   "veto": 0.37661613353174145,
+   "flat": 0.36649978000902267,
+   "maps_seen": [
+    22,
+    31
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ts7-bb3-2026-06-06",
+   "teams": [
+    "Spirit",
+    "BetBoom Team"
+   ],
+   "ids": [
+    654,
+    7498
+   ],
+   "start": 1780753800.0,
+   "bo": 1,
+   "close": 0.745,
+   "y": 1,
+   "veto": 0.6337429113560477,
+   "flat": 0.642396597613163,
+   "maps_seen": [
+    30,
+    20
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-fut-b8-2026-06-06",
+   "teams": [
+    "FUT Esports",
+    "B8"
+   ],
+   "ids": [
+    20832,
+    1539
+   ],
+   "start": 1780745400.0,
+   "bo": 1,
+   "close": 0.61,
+   "y": 1,
+   "veto": 0.39726703794345897,
+   "flat": 0.39046191622381354,
+   "maps_seen": [
+    19,
+    33
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ast10-gl1-2026-06-06",
+   "teams": [
+    "Astralis",
+    "GamerLegion"
+   ],
+   "ids": [
+    794,
+    594
+   ],
+   "start": 1780741800.0,
+   "bo": 1,
+   "close": 0.545,
+   "y": 1,
+   "veto": 0.3688708198551858,
+   "flat": 0.36919529786604827,
+   "maps_seen": [
+    23,
+    33
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-g2-m80-2026-06-06",
+   "teams": [
+    "G2",
+    "M80"
+   ],
+   "ids": [
+    793,
+    7430
+   ],
+   "start": 1780749900.0,
+   "bo": 1,
+   "close": 0.78,
+   "y": 1,
+   "veto": 0.4384657259908968,
+   "flat": 0.447111820954755,
+   "maps_seen": [
+    32,
+    32
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-lgc-mibr-2026-06-06",
+   "teams": [
+    "Legacy",
+    "MIBR"
+   ],
+   "ids": [
+    8118,
+    755
+   ],
+   "start": 1780754400.0,
+   "bo": 1,
+   "close": 0.565,
+   "y": 0,
+   "veto": 0.6440589921349789,
+   "flat": 0.6318036215920676,
+   "maps_seen": [
+    43,
+    17
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-9z-fly-2026-06-06",
+   "teams": [
+    "9z",
+    "FlyQuest"
+   ],
+   "ids": [
+    324,
+    10398
+   ],
+   "start": 1780741800.0,
+   "bo": 1,
+   "close": 0.555,
+   "y": 1,
+   "veto": 0.5156867042976621,
+   "flat": 0.5139375128598668,
+   "maps_seen": [
+    31,
+    15
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-pain-tyloo-2026-06-06",
+   "teams": [
+    "paiN",
+    "TYLOO"
+   ],
+   "ids": [
+    637,
+    757
+   ],
+   "start": 1780746000.0,
+   "bo": 1,
+   "close": 0.535,
+   "y": 0,
+   "veto": 0.4336281233066065,
+   "flat": 0.42339453310457137,
+   "maps_seen": [
+    18,
+    46
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-mnte-big5-2026-06-06",
+   "teams": [
+    "Monte",
+    "BIG"
+   ],
+   "ids": [
+    3581,
+    756
+   ],
+   "start": 1780749900.0,
+   "bo": 1,
+   "close": 0.45,
+   "y": 1,
+   "veto": 0.4916043406772554,
+   "flat": 0.4788037983824792,
+   "maps_seen": [
+    26,
+    34
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-fut-tyloo-2026-06-06",
+   "teams": [
+    "FUT Esports",
+    "TYLOO"
+   ],
+   "ids": [
+    20832,
+    757
+   ],
+   "start": 1780759800.0,
+   "bo": 1,
+   "close": 0.705,
+   "y": 1,
+   "veto": 0.37373988549697046,
+   "flat": 0.3782826274262135,
+   "maps_seen": [
+    20,
+    47
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ast10-9z-2026-06-06",
+   "teams": [
+    "Astralis",
+    "9z"
+   ],
+   "ids": [
+    794,
+    324
+   ],
+   "start": 1780761000.0,
+   "bo": 1,
+   "close": 0.575,
+   "y": 0,
+   "veto": 0.40811941697311643,
+   "flat": 0.41068936728265354,
+   "maps_seen": [
+    24,
+    32
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-g2-mnte-2026-06-06",
+   "teams": [
+    "G2",
+    "Monte"
+   ],
+   "ids": [
+    793,
+    3581
+   ],
+   "start": 1780764000.0,
+   "bo": 1,
+   "close": 0.715,
+   "y": 1,
+   "veto": 0.5433681355659566,
+   "flat": 0.5477180366662967,
+   "maps_seen": [
+    33,
+    27
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-pain-big5-2026-06-06",
+   "teams": [
+    "paiN",
+    "BIG"
+   ],
+   "ids": [
+    637,
+    756
+   ],
+   "start": 1780764900.0,
+   "bo": 1,
+   "close": 0.505,
+   "y": 0,
+   "veto": 0.5379364766021202,
+   "flat": 0.5365579191645109,
+   "maps_seen": [
+    19,
+    35
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-lgc-fly-2026-06-06",
+   "teams": [
+    "Legacy",
+    "FlyQuest"
+   ],
+   "ids": [
+    8118,
+    10398
+   ],
+   "start": 1780769400.0,
+   "bo": 1,
+   "close": 0.71,
+   "y": 1,
+   "veto": 0.6550236022351147,
+   "flat": 0.6484628200930322,
+   "maps_seen": [
+    44,
+    16
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-bb3-gl1-2026-06-06",
+   "teams": [
+    "BetBoom Team",
+    "GamerLegion"
+   ],
+   "ids": [
+    7498,
+    594
+   ],
+   "start": 1780770600.0,
+   "bo": 1,
+   "close": 0.605,
+   "y": 1,
+   "veto": 0.4927021071781853,
+   "flat": 0.4866628786187782,
+   "maps_seen": [
+    21,
+    34
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-b8-m80-2026-06-06",
+   "teams": [
+    "B8",
+    "M80"
+   ],
+   "ids": [
+    1539,
+    7430
+   ],
+   "start": 1780773300.0,
+   "bo": 1,
+   "close": 0.58,
+   "y": 0,
+   "veto": 0.5099921626867595,
+   "flat": 0.5035237476563688,
+   "maps_seen": [
+    34,
+    33
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ts7-mibr-2026-06-06",
+   "teams": [
+    "Spirit",
+    "MIBR"
+   ],
+   "ids": [
+    654,
+    755
+   ],
+   "start": 1780774800.0,
+   "bo": 1,
+   "close": 0.84,
+   "y": 1,
+   "veto": 0.6327565441482554,
+   "flat": 0.6369978441165525,
+   "maps_seen": [
+    31,
+    18
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-mnte-lgc-2026-06-07",
+   "teams": [
+    "Monte",
+    "Legacy"
+   ],
+   "ids": [
+    3581,
+    8118
+   ],
+   "start": 1780835400.0,
+   "bo": 1,
+   "close": 0.355,
+   "y": 1,
+   "veto": 0.29185888969780155,
+   "flat": 0.30080642546705805,
+   "maps_seen": [
+    28,
+    43
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ast10-tyloo-2026-06-07",
+   "teams": [
+    "Astralis",
+    "TYLOO"
+   ],
+   "ids": [
+    794,
+    757
+   ],
+   "start": 1780835400.0,
+   "bo": 1,
+   "close": 0.605,
+   "y": 0,
+   "veto": 0.3741264684404719,
+   "flat": 0.3747503084400754,
+   "maps_seen": [
+    25,
+    48
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-bb3-m80-2026-06-07",
+   "teams": [
+    "BetBoom Team",
+    "M80"
+   ],
+   "ids": [
+    7498,
+    7430
+   ],
+   "start": 1780842000.0,
+   "bo": 1,
+   "close": 0.675,
+   "y": 1,
+   "veto": 0.4972899795960316,
+   "flat": 0.49418492709719614,
+   "maps_seen": [
+    22,
+    34
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-mibr-big5-2026-06-07",
+   "teams": [
+    "MIBR",
+    "BIG"
+   ],
+   "ids": [
+    755,
+    756
+   ],
+   "start": 1780839000.0,
+   "bo": 1,
+   "close": 0.495,
+   "y": 0,
+   "veto": 0.5688605146787021,
+   "flat": 0.5802552053709669,
+   "maps_seen": [
+    19,
+    36
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-fly-pain-2026-06-07",
+   "teams": [
+    "FlyQuest",
+    "paiN"
+   ],
+   "ids": [
+    10398,
+    637
+   ],
+   "start": 1780843500.0,
+   "bo": 3,
+   "close": 0.395,
+   "y": 0,
+   "veto": 0.5237521852210913,
+   "flat": 0.5309977090004291,
+   "maps_seen": [
+    17,
+    20
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ts7-9z-2026-06-07",
+   "teams": [
+    "Spirit",
+    "9z"
+   ],
+   "ids": [
+    654,
+    324
+   ],
+   "start": 1780851600.0,
+   "bo": 3,
+   "close": 0.905,
+   "y": 1,
+   "veto": 0.7110414037248888,
+   "flat": 0.7179160591774799,
+   "maps_seen": [
+    32,
+    33
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-b8-gl1-2026-06-07",
+   "teams": [
+    "B8",
+    "GamerLegion"
+   ],
+   "ids": [
+    1539,
+    594
+   ],
+   "start": 1780845600.0,
+   "bo": 3,
+   "close": 0.525,
+   "y": 1,
+   "veto": 0.4658209729354649,
+   "flat": 0.4718001443272802,
+   "maps_seen": [
+    33,
+    35
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-g2-fut-2026-06-07",
+   "teams": [
+    "G2",
+    "FUT Esports"
+   ],
+   "ids": [
+    793,
+    20832
+   ],
+   "start": 1780858200.0,
+   "bo": 3,
+   "close": 0.515,
+   "y": 0,
+   "veto": 0.5778353261911656,
+   "flat": 0.5759394687052827,
+   "maps_seen": [
+    34,
+    21
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-mnte-bb3-2026-06-08",
+   "teams": [
+    "Monte",
+    "BetBoom Team"
+   ],
+   "ids": [
+    3581,
+    7498
+   ],
+   "start": 1780929000.0,
+   "bo": 3,
+   "close": 0.325,
+   "y": 0,
+   "veto": 0.37986612597861646,
+   "flat": 0.3844358331890849,
+   "maps_seen": [
+    29,
+    23
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-tyloo-9z-2026-06-08",
+   "teams": [
+    "TYLOO",
+    "9z"
+   ],
+   "ids": [
+    757,
+    324
+   ],
+   "start": 1780930800.0,
+   "bo": 3,
+   "close": 0.435,
+   "y": 0,
+   "veto": 0.561495552236597,
+   "flat": 0.5628866044290282,
+   "maps_seen": [
+    49,
+    35
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-ast10-pain-2026-06-08",
+   "teams": [
+    "Astralis",
+    "paiN"
+   ],
+   "ids": [
+    794,
+    637
+   ],
+   "start": 1780920000.0,
+   "bo": 3,
+   "close": 0.605,
+   "y": 0,
+   "veto": 0.4051543797742874,
+   "flat": 0.4095060849651547,
+   "maps_seen": [
+    26,
+    21
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-mibr-b8-2026-06-08",
+   "teams": [
+    "MIBR",
+    "B8"
+   ],
+   "ids": [
+    755,
+    1539
+   ],
+   "start": 1780920000.0,
+   "bo": 3,
+   "close": 0.44,
+   "y": 0,
+   "veto": 0.5062262447820844,
+   "flat": 0.5023438782705868,
+   "maps_seen": [
+    18,
+    36
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-g2-big5-2026-06-08",
+   "teams": [
+    "G2",
+    "BIG"
+   ],
+   "ids": [
+    793,
+    756
+   ],
+   "start": 1780939500.0,
+   "bo": 3,
+   "close": 0.745,
+   "y": 1,
+   "veto": 0.5696336491090473,
+   "flat": 0.5648410184531132,
+   "maps_seen": [
+    37,
+    32
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-m80-lgc-2026-06-08",
+   "teams": [
+    "M80",
+    "Legacy"
+   ],
+   "ids": [
+    7430,
+    8118
+   ],
+   "start": 1780938900.0,
+   "bo": 3,
+   "close": 0.265,
+   "y": 0,
+   "veto": 0.3391327256178727,
+   "flat": 0.3383957470599665,
+   "maps_seen": [
+    35,
+    44
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-mnte-pain-2026-06-09",
+   "teams": [
+    "Monte",
+    "paiN"
+   ],
+   "ids": [
+    3581,
+    637
+   ],
+   "start": 1781006400.0,
+   "bo": 3,
+   "close": 0.545,
+   "y": 1,
+   "veto": 0.4509295405766498,
+   "flat": 0.45001216950812756,
+   "maps_seen": [
+    32,
+    23
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-tyloo-lgc-2026-06-09",
+   "teams": [
+    "TYLOO",
+    "Legacy"
+   ],
+   "ids": [
+    757,
+    8118
+   ],
+   "start": 1781015400.0,
+   "bo": 3,
+   "close": 0.265,
+   "y": 0,
+   "veto": 0.3328407771654911,
+   "flat": 0.33516472201665615,
+   "maps_seen": [
+    51,
+    46
+   ]
+  },
+  {
+   "event": "cologne",
+   "stage": 2,
+   "slug": "cs2-big5-b8-2026-06-09",
+   "teams": [
+    "BIG",
+    "B8"
+   ],
+   "ids": [
+    756,
+    1539
+   ],
+   "start": 1781024400.0,
+   "bo": 3,
+   "close": 0.435,
+   "y": 0,
+   "veto": 0.3332120268410443,
+   "flat": 0.3304643590858761,
+   "maps_seen": [
+    32,
+    37
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-hero-imp11-2026-11-24",
+   "teams": [
+    "HEROIC",
+    "Imperial"
+   ],
+   "ids": [
+    759,
+    1430
+   ],
+   "start": 1795492800.0,
+   "bo": 1,
+   "close": 0.655,
+   "y": 0,
+   "veto": 0.48210724334548033,
+   "flat": 0.4724744220914281,
+   "maps_seen": [
+    47,
+    37
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-9z-lvg-2026-11-24",
+   "teams": [
+    "9z",
+    "Lynn Vision"
+   ],
+   "ids": [
+    324,
+    476
+   ],
+   "start": 1795492800.0,
+   "bo": 1,
+   "close": 0.595,
+   "y": 0,
+   "veto": 0.2261046077904677,
+   "flat": 0.22735159863590834,
+   "maps_seen": [
+    29,
+    26
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-nip-m80-2026-11-24",
+   "teams": [
+    "NIP",
+    "M80"
+   ],
+   "ids": [
+    785,
+    7430
+   ],
+   "start": 1795496400.0,
+   "bo": 1,
+   "close": 0.575,
+   "y": 1,
+   "veto": 0.6536620700877147,
+   "flat": 0.6474600185964448,
+   "maps_seen": [
+    51,
+    23
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-100t-cw-2026-11-24",
+   "teams": [
+    "100 Thieves",
+    "Chinggis Warriors"
+   ],
+   "ids": [
+    464,
+    9974
+   ],
+   "start": 1795496400.0,
+   "bo": 1,
+   "close": 0.835,
+   "y": 1,
+   "veto": 0.6263556322454489,
+   "flat": 0.6315607571554188,
+   "maps_seen": [
+    49,
+    43
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-tl1-gosh-2026-11-24",
+   "teams": [
+    "Liquid",
+    "GOSH"
+   ],
+   "ids": [
+    790,
+    10844
+   ],
+   "start": 1795500000.0,
+   "bo": 1,
+   "close": 0.555,
+   "y": 1,
+   "veto": 0.5017936516789036,
+   "flat": 0.49925805926672223,
+   "maps_seen": [
+    44,
+    36
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-pv-dendel-2026-11-24",
+   "teams": [
+    "PVISION",
+    "DENDELE"
+   ],
+   "ids": [
+    8171,
+    24956
+   ],
+   "start": 1795500000.0,
+   "bo": 1,
+   "close": 0.635,
+   "y": 1,
+   "veto": 0.412207339552342,
+   "flat": 0.42424130198982485,
+   "maps_seen": [
+    50,
+    36
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-faze-wc1-2026-11-24",
+   "teams": [
+    "FaZe",
+    "Wildcard"
+   ],
+   "ids": [
+    791,
+    6062
+   ],
+   "start": 1795503600.0,
+   "bo": 1,
+   "close": 0.705,
+   "y": 0,
+   "veto": 0.4520056255194762,
+   "flat": 0.45514057656791135,
+   "maps_seen": [
+    49,
+    41
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-ef1-fly-2026-11-24",
+   "teams": [
+    "Eternal Fire",
+    "FlyQuest"
+   ],
+   "ids": [
+    1527,
+    10398
+   ],
+   "start": 1795503600.0,
+   "bo": 1,
+   "close": 0.585,
+   "y": 0,
+   "veto": 0.3352015847467068,
+   "flat": 0.3594657846228263,
+   "maps_seen": [
+    68,
+    38
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-nip-lvg-2026-11-24",
+   "teams": [
+    "NIP",
+    "Lynn Vision"
+   ],
+   "ids": [
+    785,
+    476
+   ],
+   "start": 1795507200.0,
+   "bo": 1,
+   "close": 0.695,
+   "y": 1,
+   "veto": 0.4616420236335067,
+   "flat": 0.4501234411627925,
+   "maps_seen": [
+    52,
+    27
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-hero-cw-2026-11-24",
+   "teams": [
+    "HEROIC",
+    "Chinggis Warriors"
+   ],
+   "ids": [
+    759,
+    9974
+   ],
+   "start": 1795507200.0,
+   "bo": 1,
+   "close": 0.815,
+   "y": 1,
+   "veto": 0.5297766082144736,
+   "flat": 0.5243485533991511,
+   "maps_seen": [
+    48,
+    44
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-100t-imp11-2026-11-24",
+   "teams": [
+    "100 Thieves",
+    "Imperial"
+   ],
+   "ids": [
+    464,
+    1430
+   ],
+   "start": 1795510800.0,
+   "bo": 1,
+   "close": 0.615,
+   "y": 0,
+   "veto": 0.55920038338059,
+   "flat": 0.567924996685633,
+   "maps_seen": [
+    50,
+    38
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-9z-m80-2026-11-24",
+   "teams": [
+    "9z",
+    "M80"
+   ],
+   "ids": [
+    324,
+    7430
+   ],
+   "start": 1795510800.0,
+   "bo": 1,
+   "close": 0.485,
+   "y": 0,
+   "veto": 0.41275306999196426,
+   "flat": 0.4111739766809653,
+   "maps_seen": [
+    30,
+    24
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-pv-fly-2026-11-24",
+   "teams": [
+    "PVISION",
+    "FlyQuest"
+   ],
+   "ids": [
+    8171,
+    10398
+   ],
+   "start": 1795514400.0,
+   "bo": 1,
+   "close": 0.675,
+   "y": 0,
+   "veto": 0.2561438244078647,
+   "flat": 0.25516750541628946,
+   "maps_seen": [
+    51,
+    39
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-ef1-dendel-2026-11-24",
+   "teams": [
+    "Eternal Fire",
+    "DENDELE"
+   ],
+   "ids": [
+    1527,
+    24956
+   ],
+   "start": 1795514400.0,
+   "bo": 1,
+   "close": 0.525,
+   "y": 1,
+   "veto": 0.5591448483044448,
+   "flat": 0.5602727065683706,
+   "maps_seen": [
+    69,
+    37
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-faze-gosh-2026-11-24",
+   "teams": [
+    "FaZe",
+    "GOSH"
+   ],
+   "ids": [
+    791,
+    10844
+   ],
+   "start": 1795518000.0,
+   "bo": 1,
+   "close": 0.595,
+   "y": 1,
+   "veto": 0.5137844089795783,
+   "flat": 0.5125372573604406,
+   "maps_seen": [
+    50,
+    37
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-tl1-wc1-2026-11-24",
+   "teams": [
+    "Liquid",
+    "Wildcard"
+   ],
+   "ids": [
+    790,
+    6062
+   ],
+   "start": 1795518000.0,
+   "bo": 1,
+   "close": 0.77,
+   "y": 1,
+   "veto": 0.46047288460652813,
+   "flat": 0.4597409034732944,
+   "maps_seen": [
+    45,
+    42
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-hero-m80-2026-11-25",
+   "teams": [
+    "HEROIC",
+    "M80"
+   ],
+   "ids": [
+    759,
+    7430
+   ],
+   "start": 1795586400.0,
+   "bo": 1,
+   "close": 0.595,
+   "y": 0,
+   "veto": 0.6457037155198849,
+   "flat": 0.6324619022477467,
+   "maps_seen": [
+    46,
+    21
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-ef1-100t-2026-11-25",
+   "teams": [
+    "Eternal Fire",
+    "100 Thieves"
+   ],
+   "ids": [
+    1527,
+    464
+   ],
+   "start": 1795586400.0,
+   "bo": 1,
+   "close": 0.425,
+   "y": 1,
+   "veto": 0.45297930915184476,
+   "flat": 0.43867298939950256,
+   "maps_seen": [
+    68,
+    49
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-pv-faze-2026-11-25",
+   "teams": [
+    "PVISION",
+    "FaZe"
+   ],
+   "ids": [
+    8171,
+    791
+   ],
+   "start": 1795590000.0,
+   "bo": 1,
+   "close": 0.545,
+   "y": 1,
+   "veto": 0.45853279657318097,
+   "flat": 0.4723864192667241,
+   "maps_seen": [
+    52,
+    51
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-wc1-lvg-2026-11-25",
+   "teams": [
+    "Wildcard",
+    "Lynn Vision"
+   ],
+   "ids": [
+    6062,
+    476
+   ],
+   "start": 1795590000.0,
+   "bo": 1,
+   "close": 0.485,
+   "y": 0,
+   "veto": 0.43688238777312693,
+   "flat": 0.4474983388066054,
+   "maps_seen": [
+    39,
+    26
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-9z-dendel-2026-11-25",
+   "teams": [
+    "9z",
+    "DENDELE"
+   ],
+   "ids": [
+    324,
+    24956
+   ],
+   "start": 1795593600.0,
+   "bo": 3,
+   "close": 0.495,
+   "y": 1,
+   "veto": 0.24841171606070428,
+   "flat": 0.24449310030888602,
+   "maps_seen": [
+    31,
+    34
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-imp11-fly-2026-11-25",
+   "teams": [
+    "Imperial",
+    "FlyQuest"
+   ],
+   "ids": [
+    1430,
+    10398
+   ],
+   "start": 1795593600.0,
+   "bo": 3,
+   "close": 0.535,
+   "y": 0,
+   "veto": 0.3069514646248327,
+   "flat": 0.3128493841008601,
+   "maps_seen": [
+    39,
+    38
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-gosh-cw-2026-11-25",
+   "teams": [
+    "GOSH",
+    "Chinggis Warriors"
+   ],
+   "ids": [
+    10844,
+    9974
+   ],
+   "start": 1795601400.0,
+   "bo": 3,
+   "close": 0.815,
+   "y": 0,
+   "veto": 0.44193100596077906,
+   "flat": 0.4388107684295274,
+   "maps_seen": [
+    38,
+    45
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-nip-tl1-2026-11-25",
+   "teams": [
+    "NIP",
+    "Liquid"
+   ],
+   "ids": [
+    785,
+    790
+   ],
+   "start": 1795602600.0,
+   "bo": 3,
+   "close": 0.485,
+   "y": 1,
+   "veto": 0.6187192303011015,
+   "flat": 0.6223347826965065,
+   "maps_seen": [
+    51,
+    42
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-hero-faze-2026-11-26",
+   "teams": [
+    "HEROIC",
+    "FaZe"
+   ],
+   "ids": [
+    759,
+    791
+   ],
+   "start": 1795672800.0,
+   "bo": 3,
+   "close": 0.535,
+   "y": 1,
+   "veto": 0.56385451628222,
+   "flat": 0.5570029535671296,
+   "maps_seen": [
+    41,
+    52
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-m80-ef1-2026-11-26",
+   "teams": [
+    "M80",
+    "Eternal Fire"
+   ],
+   "ids": [
+    7430,
+    1527
+   ],
+   "start": 1795672800.0,
+   "bo": 3,
+   "close": 0.455,
+   "y": 0,
+   "veto": 0.2951864743831374,
+   "flat": 0.29696755890893745,
+   "maps_seen": [
+    18,
+    66
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-lvg-pv-2026-11-26",
+   "teams": [
+    "Lynn Vision",
+    "PVISION"
+   ],
+   "ids": [
+    476,
+    8171
+   ],
+   "start": 1795681800.0,
+   "bo": 3,
+   "close": 0.19,
+   "y": 0,
+   "veto": 0.6872799859267459,
+   "flat": 0.69084047711987,
+   "maps_seen": [
+    27,
+    53
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-100t-9z-2026-11-26",
+   "teams": [
+    "100 Thieves",
+    "9z"
+   ],
+   "ids": [
+    464,
+    324
+   ],
+   "start": 1795681800.0,
+   "bo": 3,
+   "close": 0.565,
+   "y": 1,
+   "veto": 0.8343258135764913,
+   "flat": 0.8440847259019337,
+   "maps_seen": [
+    44,
+    33
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-imp11-tl1-2026-11-26",
+   "teams": [
+    "Imperial",
+    "Liquid"
+   ],
+   "ids": [
+    1430,
+    790
+   ],
+   "start": 1795690800.0,
+   "bo": 3,
+   "close": 0.345,
+   "y": 0,
+   "veto": 0.646353835874452,
+   "flat": 0.645651637067377,
+   "maps_seen": [
+    39,
+    42
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-wc1-cw-2026-11-26",
+   "teams": [
+    "Wildcard",
+    "Chinggis Warriors"
+   ],
+   "ids": [
+    6062,
+    9974
+   ],
+   "start": 1795690800.0,
+   "bo": 3,
+   "close": 0.675,
+   "y": 1,
+   "veto": 0.4720036890894213,
+   "flat": 0.4875633366146372,
+   "maps_seen": [
+    35,
+    48
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-lvg-hero-2026-11-27",
+   "teams": [
+    "Lynn Vision",
+    "HEROIC"
+   ],
+   "ids": [
+    476,
+    759
+   ],
+   "start": 1795759200.0,
+   "bo": 3,
+   "close": 0.225,
+   "y": 1,
+   "veto": 0.5247317846011318,
+   "flat": 0.5230541700967325,
+   "maps_seen": [
+    27,
+    44
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-imp11-wc1-2026-11-27",
+   "teams": [
+    "Imperial",
+    "Wildcard"
+   ],
+   "ids": [
+    1430,
+    6062
+   ],
+   "start": 1795768200.0,
+   "bo": 3,
+   "close": 0.615,
+   "y": 1,
+   "veto": 0.4984792509392942,
+   "flat": 0.49858537569657607,
+   "maps_seen": [
+    38,
+    36
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 1,
+   "slug": "cs2-m80-100t-2026-11-27",
+   "teams": [
+    "M80",
+    "100 Thieves"
+   ],
+   "ids": [
+    7430,
+    464
+   ],
+   "start": 1795777200.0,
+   "bo": 3,
+   "close": 0.325,
+   "y": 0,
+   "veto": 0.27256876977528544,
+   "flat": 0.2600248715469848,
+   "maps_seen": [
+    18,
+    47
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-fut-fly-2026-11-27",
+   "teams": [
+    "FUT Esports",
+    "FlyQuest"
+   ],
+   "ids": [
+    20832,
+    10398
+   ],
+   "start": 1795838400.0,
+   "bo": 1,
+   "close": 0.745,
+   "y": 1,
+   "veto": 0.25853418952032453,
+   "flat": 0.2512175969580754,
+   "maps_seen": [
+    15,
+    38
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-mglz-lvg-2026-11-28",
+   "teams": [
+    "The MongolZ",
+    "Lynn Vision"
+   ],
+   "ids": [
+    736,
+    476
+   ],
+   "start": 1795838400.0,
+   "bo": 1,
+   "close": 0.695,
+   "y": 1,
+   "veto": 0.5005129536987784,
+   "flat": 0.5088193230659448,
+   "maps_seen": [
+    38,
+    29
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-ast10-imp11-2026-11-28",
+   "teams": [
+    "Astralis",
+    "Imperial"
+   ],
+   "ids": [
+    794,
+    1430
+   ],
+   "start": 1795842000.0,
+   "bo": 1,
+   "close": 0.575,
+   "y": 1,
+   "veto": 0.5159190145826178,
+   "flat": 0.5115956875173361,
+   "maps_seen": [
+    37,
+    41
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-nemi1-nip-2026-11-27",
+   "teams": [
+    "Nemiga",
+    "NIP"
+   ],
+   "ids": [
+    655,
+    785
+   ],
+   "start": 1795842000.0,
+   "bo": 1,
+   "close": 0.53,
+   "y": 0,
+   "veto": 0.4671122382127364,
+   "flat": 0.4805226181282298,
+   "maps_seen": [
+    34,
+    43
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-g2-tl1-2026-11-28",
+   "teams": [
+    "G2",
+    "Liquid"
+   ],
+   "ids": [
+    793,
+    790
+   ],
+   "start": 1795845600.0,
+   "bo": 1,
+   "close": 0.545,
+   "y": 1,
+   "veto": 0.3668053903162699,
+   "flat": 0.37889854274807316,
+   "maps_seen": [
+    32,
+    42
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-one6-ef1-2026-11-28",
+   "teams": [
+    "The One",
+    "Eternal Fire"
+   ],
+   "ids": [
+    238,
+    1527
+   ],
+   "start": 1795845600.0,
+   "bo": 1,
+   "close": 0.525,
+   "y": 1,
+   "veto": 0.37506446513246666,
+   "flat": 0.3675169497531086,
+   "maps_seen": [
+    11,
+    67
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-navi-prv-2026-11-28",
+   "teams": [
+    "Natus Vincere",
+    "PVISION"
+   ],
+   "ids": [
+    787,
+    8171
+   ],
+   "start": 1795849200.0,
+   "bo": 1,
+   "close": 0.595,
+   "y": 1,
+   "veto": 0.5539514476038713,
+   "flat": 0.5525577886626809,
+   "maps_seen": [
+    46,
+    55
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-mibr-100t-2026-11-28",
+   "teams": [
+    "MIBR",
+    "100 Thieves"
+   ],
+   "ids": [
+    755,
+    464
+   ],
+   "start": 1795849200.0,
+   "bo": 1,
+   "close": 0.525,
+   "y": 0,
+   "veto": 0.43204204181116784,
+   "flat": 0.40844552360775876,
+   "maps_seen": [
+    25,
+    50
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-g2-nip-2026-11-28",
+   "teams": [
+    "G2",
+    "NIP"
+   ],
+   "ids": [
+    793,
+    785
+   ],
+   "start": 1795852800.0,
+   "bo": 1,
+   "close": 0.565,
+   "y": 1,
+   "veto": 0.3223411406091115,
+   "flat": 0.3068996839561687,
+   "maps_seen": [
+    33,
+    44
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-nemi1-lvg-2026-11-28",
+   "teams": [
+    "Nemiga",
+    "Lynn Vision"
+   ],
+   "ids": [
+    655,
+    476
+   ],
+   "start": 1795852800.0,
+   "bo": 1,
+   "close": 0.715,
+   "y": 1,
+   "veto": 0.5005451561205675,
+   "flat": 0.5103495781469857,
+   "maps_seen": [
+    35,
+    30
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-one6-mglz-2026-11-28",
+   "teams": [
+    "The One",
+    "The MongolZ"
+   ],
+   "ids": [
+    238,
+    736
+   ],
+   "start": 1795856400.0,
+   "bo": 1,
+   "close": 0.435,
+   "y": 1,
+   "veto": 0.3988622772447154,
+   "flat": 0.40718900466041275,
+   "maps_seen": [
+    12,
+    39
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-tl1-ef1-2026-11-28",
+   "teams": [
+    "Liquid",
+    "Eternal Fire"
+   ],
+   "ids": [
+    790,
+    1527
+   ],
+   "start": 1795856400.0,
+   "bo": 1,
+   "close": 0.555,
+   "y": 1,
+   "veto": 0.43098241450107544,
+   "flat": 0.4141801806556509,
+   "maps_seen": [
+    43,
+    68
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-fut-100t-2026-11-28",
+   "teams": [
+    "FUT Esports",
+    "100 Thieves"
+   ],
+   "ids": [
+    20832,
+    464
+   ],
+   "start": 1795860000.0,
+   "bo": 1,
+   "close": 0.665,
+   "y": 1,
+   "veto": 0.4382951166173462,
+   "flat": 0.41710171279041397,
+   "maps_seen": [
+    16,
+    51
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-mibr-imp11-2026-11-28",
+   "teams": [
+    "MIBR",
+    "Imperial"
+   ],
+   "ids": [
+    755,
+    1430
+   ],
+   "start": 1795860000.0,
+   "bo": 1,
+   "close": 0.625,
+   "y": 1,
+   "veto": 0.47953272937052777,
+   "flat": 0.4809828283584013,
+   "maps_seen": [
+    26,
+    42
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-navi-ast10-2026-11-28",
+   "teams": [
+    "Natus Vincere",
+    "Astralis"
+   ],
+   "ids": [
+    787,
+    794
+   ],
+   "start": 1795863600.0,
+   "bo": 1,
+   "close": 0.705,
+   "y": 0,
+   "veto": 0.5098535721033253,
+   "flat": 0.5214469471790328,
+   "maps_seen": [
+    47,
+    38
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-fly-pv-2026-11-28",
+   "teams": [
+    "FlyQuest",
+    "PVISION"
+   ],
+   "ids": [
+    10398,
+    8171
+   ],
+   "start": 1795863600.0,
+   "bo": 1,
+   "close": 0.355,
+   "y": 1,
+   "veto": 0.698179238048505,
+   "flat": 0.7038538946998957,
+   "maps_seen": [
+    37,
+    56
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-100t-nemi1-2026-11-29",
+   "teams": [
+    "100 Thieves",
+    "Nemiga"
+   ],
+   "ids": [
+    464,
+    655
+   ],
+   "start": 1795932000.0,
+   "bo": 1,
+   "close": 0.435,
+   "y": 0,
+   "veto": 0.5093660379208521,
+   "flat": 0.5186573560935511,
+   "maps_seen": [
+    52,
+    36
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-nip-mibr-2026-11-29",
+   "teams": [
+    "NIP",
+    "MIBR"
+   ],
+   "ids": [
+    785,
+    755
+   ],
+   "start": 1795932000.0,
+   "bo": 1,
+   "close": 0.535,
+   "y": 1,
+   "veto": 0.58704855303877,
+   "flat": 0.5813627080368471,
+   "maps_seen": [
+    45,
+    27
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-navi-tl1-2026-11-29",
+   "teams": [
+    "Natus Vincere",
+    "Liquid"
+   ],
+   "ids": [
+    787,
+    790
+   ],
+   "start": 1795935600.0,
+   "bo": 1,
+   "close": 0.675,
+   "y": 1,
+   "veto": 0.5489937771094282,
+   "flat": 0.557557495909073,
+   "maps_seen": [
+    48,
+    44
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-mglz-fly-2026-11-29",
+   "teams": [
+    "The MongolZ",
+    "FlyQuest"
+   ],
+   "ids": [
+    736,
+    10398
+   ],
+   "start": 1795935600.0,
+   "bo": 1,
+   "close": 0.665,
+   "y": 1,
+   "veto": 0.3596398614169984,
+   "flat": 0.3554573526062964,
+   "maps_seen": [
+    40,
+    38
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-g2-one6-2026-11-29",
+   "teams": [
+    "G2",
+    "The One"
+   ],
+   "ids": [
+    793,
+    238
+   ],
+   "start": 1795939200.0,
+   "bo": 3,
+   "close": 0.625,
+   "y": 1,
+   "veto": 0.3299343874818651,
+   "flat": 0.3367291712376754,
+   "maps_seen": [
+    34,
+    13
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-ef1-lvg-2026-11-29",
+   "teams": [
+    "Eternal Fire",
+    "Lynn Vision"
+   ],
+   "ids": [
+    1527,
+    476
+   ],
+   "start": 1795939200.0,
+   "bo": 3,
+   "close": 0.705,
+   "y": 1,
+   "veto": 0.5123397304267643,
+   "flat": 0.5252672480255886,
+   "maps_seen": [
+    69,
+    28
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-fut-ast10-2026-11-29",
+   "teams": [
+    "FUT Esports",
+    "Astralis"
+   ],
+   "ids": [
+    20832,
+    794
+   ],
+   "start": 1795947900.0,
+   "bo": 3,
+   "close": 0.705,
+   "y": 1,
+   "veto": 0.4560703028734657,
+   "flat": 0.46648321320329156,
+   "maps_seen": [
+    17,
+    39
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-imp11-pv-2026-11-29",
+   "teams": [
+    "Imperial",
+    "PVISION"
+   ],
+   "ids": [
+    1430,
+    8171
+   ],
+   "start": 1795946700.0,
+   "bo": 3,
+   "close": 0.305,
+   "y": 0,
+   "veto": 0.4993995191673206,
+   "flat": 0.5027758586426844,
+   "maps_seen": [
+    43,
+    57
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-one6-nemi1-2026-11-30",
+   "teams": [
+    "The One",
+    "Nemiga"
+   ],
+   "ids": [
+    238,
+    655
+   ],
+   "start": 1796018400.0,
+   "bo": 3,
+   "close": 0.385,
+   "y": 1,
+   "veto": 0.3117465284497743,
+   "flat": 0.33019116801746395,
+   "maps_seen": [
+    15,
+    37
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-tl1-mibr-2026-11-30",
+   "teams": [
+    "Liquid",
+    "MIBR"
+   ],
+   "ids": [
+    790,
+    755
+   ],
+   "start": 1796018400.0,
+   "bo": 3,
+   "close": 0.465,
+   "y": 0,
+   "veto": 0.5104604325110366,
+   "flat": 0.5058084716146288,
+   "maps_seen": [
+    45,
+    28
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-fly-ef1-2026-11-30",
+   "teams": [
+    "FlyQuest",
+    "Eternal Fire"
+   ],
+   "ids": [
+    10398,
+    1527
+   ],
+   "start": 1796026800.0,
+   "bo": 3,
+   "close": 0.345,
+   "y": 1,
+   "veto": 0.6823969292248855,
+   "flat": 0.6902835176474281,
+   "maps_seen": [
+    39,
+    71
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-ast10-mglz-2026-11-30",
+   "teams": [
+    "Astralis",
+    "The MongolZ"
+   ],
+   "ids": [
+    794,
+    736
+   ],
+   "start": 1796027400.0,
+   "bo": 3,
+   "close": 0.415,
+   "y": 1,
+   "veto": 0.41848260903560186,
+   "flat": 0.41234917307850427,
+   "maps_seen": [
+    41,
+    41
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-100t-pv-2026-11-30",
+   "teams": [
+    "100 Thieves",
+    "PVISION"
+   ],
+   "ids": [
+    464,
+    8171
+   ],
+   "start": 1796036400.0,
+   "bo": 3,
+   "close": 0.465,
+   "y": 1,
+   "veto": 0.5789781667597437,
+   "flat": 0.6180206962313547,
+   "maps_seen": [
+    53,
+    60
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-nip-navi-2026-11-30",
+   "teams": [
+    "NIP",
+    "Natus Vincere"
+   ],
+   "ids": [
+    785,
+    787
+   ],
+   "start": 1796036400.0,
+   "bo": 3,
+   "close": 0.275,
+   "y": 1,
+   "veto": 0.5321512974780036,
+   "flat": 0.5357616097675771,
+   "maps_seen": [
+    46,
+    49
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-nemi1-mibr-2026-12-01",
+   "teams": [
+    "Nemiga",
+    "MIBR"
+   ],
+   "ids": [
+    655,
+    755
+   ],
+   "start": 1796104800.0,
+   "bo": 3,
+   "close": 0.555,
+   "y": 1,
+   "veto": 0.5323221258061063,
+   "flat": 0.5366066474936664,
+   "maps_seen": [
+    38,
+    30
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-100t-fly-2026-12-01",
+   "teams": [
+    "100 Thieves",
+    "FlyQuest"
+   ],
+   "ids": [
+    464,
+    10398
+   ],
+   "start": 1796113500.0,
+   "bo": 3,
+   "close": 0.695,
+   "y": 1,
+   "veto": 0.33703605547445087,
+   "flat": 0.343417174995762,
+   "maps_seen": [
+    55,
+    42
+   ]
+  },
+  {
+   "event": "singapore",
+   "stage": 2,
+   "slug": "cs2-mglz-navi-2026-12-01",
+   "teams": [
+    "The MongolZ",
+    "Natus Vincere"
+   ],
+   "ids": [
+    736,
+    787
+   ],
+   "start": 1796122800.0,
+   "bo": 3,
+   "close": 0.335,
+   "y": 0,
+   "veto": 0.5260915582650141,
+   "flat": 0.5249145296236539,
+   "maps_seen": [
+    44,
+    52
+   ]
+  }
+ ],
+ "gate_passed": false
+}
