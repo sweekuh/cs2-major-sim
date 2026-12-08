@@ -253,6 +253,16 @@ def test_the_pricer_follows_the_latest_drawn_stage(monkeypatch, tmp_path):
     assert snap["pickem"]["max_possible"] <= sum(map(len, card.values()))
 
 
+def test_stage_markets_raise_only_when_a_stage_team_is_lost_to_an_unknown_name():
+    """kalshi_qualify passes unknown names through; the stage filter is where strictness belongs."""
+    stage = {"Nemiga": 1, "G2": 2}
+    rows = [{"team": "Nemiga", "market": "A"}, {"team": "G2", "market": "B"}, {"team": "Some Invitee", "market": "C"}]
+    assert [m["market"] for m in price.stage_markets(rows, stage, "EV")] == ["A", "B"]  # other-stage name: fine
+    assert price.stage_markets(rows[:1], stage, "EV") == rows[:1]  # a team the event does not list: fine
+    with pytest.raises(KeyError, match="G2"):  # G2 lost to a spelling names.py does not know
+        price.stage_markets([rows[0], {"team": "G2 Esports Club", "market": "B"}], stage, "EV")
+
+
 def played_rounds(path, stage, rounds):
     """Every match of the first ``rounds`` Swiss rounds, ended; the lower team id wins each."""
     teams, _ = load_stage(path)

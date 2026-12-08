@@ -38,6 +38,7 @@ from engine.swiss import simulate_stage
 from engine.teams import Team, build_round1_pairs, load_stage
 
 from . import feed, markets as mk
+from .names import ALIASES
 from .watch import STATE, append
 from analysis.singapore_kalshi.model import SIZE as KALSHI_SIZE, walk as kalshi_walk
 
@@ -256,6 +257,23 @@ def stage_decided(fixtures) -> bool:
     return bool(teams) and decided_teams(fixtures) == teams
 
 
+def stage_markets(markets: list[dict], stage_teams, event: str) -> list[dict]:
+    """The event's markets for this stage's teams, strict where a name gap would cost one.
+
+    ``markets.kalshi_qualify`` passes unknown names through, because an event can list teams
+    from other stages. A stage team left without a market while the event lists a name that
+    ``names.py`` does not know is most likely a missing alias, so that raises instead of
+    silently dropping the team.
+    """
+    known = set(ALIASES.values())
+    kept = [m for m in markets if m["team"] in stage_teams]
+    missing = sorted(set(stage_teams) - {m["team"] for m in kept})
+    unknown = sorted({m["team"] for m in markets if m["team"] and m["team"] not in known})
+    if missing and unknown:
+        raise KeyError(f"{event}: no market for {missing} but unknown names {unknown}; add aliases to names.py")
+    return kept
+
+
 def premature_draw(fixtures) -> str | None:
     """A drawn match that includes a team still playing an earlier match, or None.
 
@@ -443,7 +461,7 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
         tokens += [t for d in derivs for t in d["tokens"]]
         books = mk.poly_books(client, tokens)
         k_markets, k_mult = mk.kalshi_qualify(client, cfg["kalshi"])
-        k_markets = [m for m in k_markets if m["team"] in by_name]
+        k_markets = stage_markets(k_markets, by_name, cfg["kalshi"])
         k_books = {}
         for m in k_markets:
             if m["status"] == "active":
