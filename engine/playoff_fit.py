@@ -27,9 +27,7 @@ from __future__ import annotations
 
 import math
 
-import numpy as np
-
-from engine.bracket import DEFAULT_BO, simulate_bracket
+from engine.bracket import DEFAULT_BO, exact_bracket_distribution, exact_marginals
 from engine.teams import Team
 
 # Champion probs structurally sum to 1.0 (exactly one champion per sim). Futures carry vig/noise,
@@ -41,27 +39,22 @@ _TARGET_SUM_HI = 1.20
 _TARGET_EPS = 1e-4
 
 
-def _simulate_champion_probs(
+def _exact_champion_probs(
     teams: list[Team],
     ratings: dict[int, float],
     S: float,
     bo: dict[str, int],
     *,
-    n: int,
-    seed: int,
+    market_overrides: dict[str, float] | None = None,
+    locked: dict | None = None,
 ) -> dict[int, float]:
-    """One K=1 bracket Monte-Carlo pass: P(champion) per team over ``n`` sims.
-
-    The rng is rebuilt from the SAME ``seed`` on every call (common random numbers — see the
-    module docstring): identical (ratings, inputs) -> identical counts, and across iterations only
-    the ratings move, so the stepper sees a smooth p_champ(r) surface. ``simulate_bracket`` does
-    not mutate teams, so no per-sim fresh copy is needed (unlike the Swiss sim)."""
-    rng = np.random.default_rng(np.random.SeedSequence(seed))
-    counts = {t.id: 0 for t in teams}
-    for _ in range(n):
-        winners = simulate_bracket(teams, ratings, S, rng, bo=bo)
-        counts[winners["GF"]] += 1
-    return {tid: c / n for tid, c in counts.items()}
+    """Exact P(champion) per team over all 128 outcomes of the 8-team single-elim bracket."""
+    ids = [t.id for t in teams]
+    states = exact_bracket_distribution(
+        teams, ratings, S, locked=locked, bo=bo, market_overrides=market_overrides
+    )
+    _, _, p_ch = exact_marginals(states, ids)
+    return p_ch
 
 
 def _validate_targets(champion_targets: dict, ids: list[int]) -> tuple[dict[int, float], float]:
@@ -113,33 +106,28 @@ def fit_champion_ratings(
     *,
     bo: dict[str, int] | None = None,
     base_ratings: dict[int, float] | None = None,
+    market_overrides: dict[str, float] | None = None,
+    locked: dict | None = None,
     n_per_iter: int = 30_000,
     max_iters: int = 40,
     tol: float = 0.01,
     eta: float = 0.18,
     seed: int = 20260528,
 ) -> tuple[dict[int, float], dict]:
-    """Fit the 8 playoff ratings so the simulated P(champion) matches the market's champion futures.
+    """Fit the 8 playoff ratings so exact P(champion) matches the market's champion futures.
 
     ``teams`` is the seed-1..8 bracket fixture; ``S`` the logistic spread; ``champion_targets`` is
     ``{team_id: P(win the title)}`` from the winner futures — validated FAIL-LOUD (exactly the 8
     ids, each p in (0, 1), sum within [0.80, 1.20] then renormalized to 1.0; see _validate_targets).
 
-    Iteration: a K=1 bracket MC of ``n_per_iter`` sims (fixed ``seed`` every iteration — common
-    random numbers, so the fit is DETERMINISTIC for identical inputs) yields p_i = P(champion) per
-    team; each rating then takes a damped logit step ``r_i += eta * S * (logit10(t_i) - logit10(p_i))``
-    (S is the decades-per-rating-point scale of engine.probs.p_map), with p_i clamped away from 0/1
-    by 1/(2*n_per_iter); ratings are re-centered so the top seed (min id) keeps its base rating (the
-    gauge anchor). Stops when max_i |p_i - t_i| <= tol or after ``max_iters`` evaluations.
+    Uses the exact 128-state analytical bracket distribution (zero Monte Carlo noise, <5 ms).
+    When ``market_overrides`` (e.g. live QF series lines) or ``locked`` results are supplied, they
+    are held FIXED inside the fit so the fitted ratings jointly respect both live match lines and
+    champion futures without post-hoc drift. ``n_per_iter`` and ``seed`` are retained for API
+    compatibility.
 
-    ``eta`` defaults LOW (0.18): winning the title is THREE series deep (4 for a Bo5 final), so the
-    logit of P(champion) is far steeper in rating than the per-map logit S describes — a high eta
-    oscillates. As a determinism-preserving guard the step HALVES whenever an iteration's max_err
-    got WORSE than the previous one (overshoot backoff — a pure function of the deterministic error
-    sequence, so the fit stays bit-stable). The returned ratings are the last EVALUATED iterate.
-
-    Returns ``(fitted_ratings, diagnostics)``: ``{team_id: rating}`` plus at least
-    ``{"iters", "max_err", "converged", "target_sum"}``.
+    Returns ``(fitted_ratings, diagnostics)``: ``{team_id: rating}`` plus
+    ``{"iters", "max_err", "converged", "target_sum", "achieved"}``.
     """
     ids = [t.id for t in teams]
     targets, raw_sum = _validate_targets(champion_targets, ids)
@@ -155,7 +143,7 @@ def fit_champion_ratings(
 
     anchor_id = min(ids)  # the top seed — the gauge-anchor convention
     gauge = base[anchor_id]
-    p_clamp = 1.0 / (2.0 * n_per_iter)
+    p_clamp = 1e-9
 
     ratings = dict(base)
     iters = 0
@@ -163,9 +151,12 @@ def fit_champion_ratings(
     prev_err = math.inf
     step = float(eta)
     converged = False
+    p: dict[int, float] = {tid: 0.0 for tid in ids}
     for it in range(1, max_iters + 1):
         iters = it
-        p = _simulate_champion_probs(teams, ratings, S, bo, n=n_per_iter, seed=seed)
+        p = _exact_champion_probs(
+            teams, ratings, S, bo, market_overrides=market_overrides, locked=locked
+        )
         max_err = max(abs(p[tid] - targets[tid]) for tid in ids)
         if max_err <= tol:
             converged = True
@@ -187,5 +178,6 @@ def fit_champion_ratings(
         "max_err": float(max_err),
         "converged": converged,
         "target_sum": float(raw_sum),
+        "achieved": {tid: float(p[tid]) for tid in ids},
     }
     return {tid: float(r) for tid, r in ratings.items()}, diagnostics

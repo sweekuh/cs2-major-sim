@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from itertools import product
 
 import numpy as np
 
@@ -126,6 +127,39 @@ def _n_maps(label: str, bo: dict[str, int]) -> int:
     return bo["gf"]  # "GF"
 
 
+def _match_win_prob(
+    a: Team,
+    b: Team,
+    ratings: dict[int, float] | None,
+    S: float,
+    locked: dict,
+    n_maps: int,
+    *,
+    market_overrides: dict[str, float] | None = None,
+) -> float:
+    """Exact P(team ``a`` wins the series vs ``b``), honoring ``locked`` then ``market_overrides``."""
+    key = frozenset((a.id, b.id))
+    if key in locked:
+        winner_id = locked[key]
+        if winner_id == a.id:
+            return 1.0
+        if winner_id == b.id:
+            return 0.0
+        raise ValueError(
+            f"locked winner {winner_id!r} for {key} is not one of the paired teams "
+            f"({a.id}, {b.id})"
+        )
+    if market_overrides:
+        bucket = f"{min(a.id, b.id)}-{max(a.id, b.id)}"
+        p = market_overrides.get(bucket)
+        if p is not None:
+            # `p` = P(lower-id wins the SERIES); orient to the FIRST arg `a` (PROB-02: no Bo re-apply).
+            return float(p) if a.id < b.id else (1.0 - float(p))
+    ra = ratings.get(a.id, a.rating) if ratings else a.rating
+    rb = ratings.get(b.id, b.rating) if ratings else b.rating
+    return series_best_of(p_map(ra, rb, S=S), n_maps)
+
+
 def _play_match(
     a: Team, b: Team, ratings, S, rng, locked, n_maps: int, *, market_overrides=None
 ) -> Team:
@@ -146,32 +180,114 @@ def _play_match(
     invert the favorite. The override prices the SERIES directly: the best-of closed form is NOT
     re-applied (PROB-02 — the market already prices the Bo3/Bo5), exactly like the Swiss seam.
     """
-    key = frozenset((a.id, b.id))
-    if key in locked:
-        winner_id = locked[key]
-        if winner_id == a.id:
-            return a
-        if winner_id == b.id:
-            return b
-        raise ValueError(
-            f"locked winner {winner_id!r} for {key} is not one of the paired teams "
-            f"({a.id}, {b.id})"
-        )
-    market_p_a = None
-    if market_overrides:
-        bucket = f"{min(a.id, b.id)}-{max(a.id, b.id)}"
-        p = market_overrides.get(bucket)
-        if p is not None:
-            # `p` = P(lower-id wins the SERIES); orient to the FIRST arg `a` (which may be the
-            # higher id — SF/GF feeders arrive in winner order, not id order).
-            market_p_a = p if a.id < b.id else (1.0 - p)
-    if market_p_a is not None:
-        p_a = market_p_a  # market prices the series DIRECTLY; do NOT re-apply best-of (PROB-02)
-    else:
-        ra = ratings.get(a.id, a.rating) if ratings else a.rating
-        rb = ratings.get(b.id, b.rating) if ratings else b.rating
-        p_a = series_best_of(p_map(ra, rb, S=S), n_maps)  # P(a wins the series), single draw
+    p_a = _match_win_prob(
+        a, b, ratings, S, locked, n_maps, market_overrides=market_overrides
+    )
+    if p_a == 1.0:
+        return a
+    if p_a == 0.0:
+        return b
     return a if rng.random() < p_a else b
+
+
+def exact_bracket_distribution(
+    teams: list[Team],
+    ratings: dict[int, float] | None,
+    S: float,
+    locked: dict | None = None,
+    *,
+    bo: dict[str, int] | None = None,
+    market_overrides: dict[str, float] | None = None,
+) -> list[tuple[float, dict[str, int]]]:
+    """Exact probability distribution over all 128 outcomes of the 8-team single-elim bracket.
+
+    Returns a list of ``(prob, winners_by_label)`` tuples (total probability == 1.0) using the
+    EXACT same bracket tree (``QF_SEEDS`` / ``SF_FEEDERS`` / ``GF_FEEDERS``), ``locked`` seam,
+    ``market_overrides`` seam, and per-round ``bo`` closed form as ``simulate_bracket`` — with
+    zero Monte Carlo noise in <1 ms.
+    """
+    bo = bo or DEFAULT_BO
+    locked = locked or {}
+    by_seed = {t.seed: t for t in teams}
+    if set(by_seed) != set(range(1, 9)):
+        raise ValueError(f"playoff bracket needs exactly seeds 1..8, got {sorted(by_seed)}")
+
+    qf_pairs = [(label, by_seed[sa], by_seed[sb]) for label, (sa, sb) in QF_SEEDS.items()]
+    qf_probs = [
+        _match_win_prob(a, b, ratings, S, locked, _n_maps(label, bo), market_overrides=market_overrides)
+        for label, a, b in qf_pairs
+    ]
+
+    sf_cache: dict[tuple[str, int, int], float] = {}
+    gf_cache: dict[tuple[int, int], float] = {}
+    sf1_f1, sf1_f2 = SF_FEEDERS["SF1"]
+    sf2_f1, sf2_f2 = SF_FEEDERS["SF2"]
+    gf_f1, gf_f2 = GF_FEEDERS
+
+    states: list[tuple[float, dict[str, int]]] = []
+    for bits in product((0, 1), repeat=7):
+        prob = 1.0
+        win_obj: dict[str, Team] = {}
+        for idx, (label, a, b) in enumerate(qf_pairs):
+            pa = qf_probs[idx]
+            if bits[idx] == 0:
+                win_obj[label] = a
+                prob *= pa
+            else:
+                win_obj[label] = b
+                prob *= 1.0 - pa
+
+        a1, b1 = win_obj[sf1_f1], win_obj[sf1_f2]
+        k1 = ("SF1", a1.id, b1.id)
+        if k1 not in sf_cache:
+            sf_cache[k1] = _match_win_prob(
+                a1, b1, ratings, S, locked, _n_maps("SF1", bo), market_overrides=market_overrides
+            )
+        p_sf1 = sf_cache[k1]
+        win_obj["SF1"] = a1 if bits[4] == 0 else b1
+        prob *= p_sf1 if bits[4] == 0 else (1.0 - p_sf1)
+
+        a2, b2 = win_obj[sf2_f1], win_obj[sf2_f2]
+        k2 = ("SF2", a2.id, b2.id)
+        if k2 not in sf_cache:
+            sf_cache[k2] = _match_win_prob(
+                a2, b2, ratings, S, locked, _n_maps("SF2", bo), market_overrides=market_overrides
+            )
+        p_sf2 = sf_cache[k2]
+        win_obj["SF2"] = a2 if bits[5] == 0 else b2
+        prob *= p_sf2 if bits[5] == 0 else (1.0 - p_sf2)
+
+        ag, bg = win_obj[gf_f1], win_obj[gf_f2]
+        kg = (ag.id, bg.id)
+        if kg not in gf_cache:
+            gf_cache[kg] = _match_win_prob(
+                ag, bg, ratings, S, locked, _n_maps("GF", bo), market_overrides=market_overrides
+            )
+        p_gf = gf_cache[kg]
+        win_obj["GF"] = ag if bits[6] == 0 else bg
+        prob *= p_gf if bits[6] == 0 else (1.0 - p_gf)
+
+        states.append((prob, {label: t.id for label, t in win_obj.items()}))
+    return states
+
+
+def exact_marginals(
+    states: list[tuple[float, dict[str, int]]],
+    ids: list[int] | tuple[int, ...],
+) -> tuple[dict[int, float], dict[int, float], dict[int, float]]:
+    """Aggregate an exact 128-state distribution into ``(p_sf, p_gf, p_champ)`` per team id."""
+    p_sf = {i: 0.0 for i in ids}
+    p_gf = {i: 0.0 for i in ids}
+    p_ch = {i: 0.0 for i in ids}
+    for prob, winners in states:
+        if prob == 0.0:
+            continue
+        for lbl in QF_LABELS:
+            p_sf[winners[lbl]] += prob
+        for lbl in SF_LABELS:
+            p_gf[winners[lbl]] += prob
+        p_ch[winners["GF"]] += prob
+    return p_sf, p_gf, p_ch
 
 
 def simulate_bracket(

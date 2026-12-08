@@ -46,3 +46,24 @@ def test_the_close_is_before_the_next_match_after_the_entry():
     assert clv.current_match(fixtures, starts, 1, "NIP", 1500)[1] == "s1-01"
     assert clv.next_match(fixtures, starts, 1, "NIP", 9500) is None
     assert clv.side_value(0.3, "no") == 0.7 and clv.side_value(0.3, "yes") == 0.3
+
+
+def test_maps_cluster_prefers_match_key_and_pair_over_latest_live_match():
+    """Over-2.5 maps entries have team=None; they must cluster by match_key, not max(live)."""
+    fixtures = {
+        "s1-20": {"stage": 1, "a": "Imperial", "b": "FlyQuest"},
+        "s1-21": {"stage": 1, "a": "9z", "b": "DENDELE"},
+    }
+    # s1-20 started AFTER s1-21, so naive max(live) mis-assigned DEN vs 9z to s1-20.
+    starts = {"s1-20": 2000, "s1-21": 1000}
+    entry_with_key = {
+        "family": "maps", "team": None, "match_key": "s1-21",
+        "a": "9z", "b": "DENDELE", "market": "KXCS2TOTALMAPS-26NOV250300DEN9Z-3",
+    }
+    assert clv.maps_cluster(entry_with_key, fixtures, starts, 1, 2500) == "s1-21"
+
+    entry_pair_only = {
+        "family": "maps", "team": None, "a": "DENDELE", "b": "9z",
+        "market": "KXCS2TOTALMAPS-26NOV250300DEN9Z-3",
+    }
+    assert clv.maps_cluster(entry_pair_only, fixtures, starts, 1, 2500) == "s1-21"

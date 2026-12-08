@@ -80,7 +80,7 @@ def confirm_results(prev: dict[str, feed.Fixture] | None, cur: dict[str, feed.Fi
         if p is None or (p.a, p.b) != (c.a, c.b) or result_view(c) == result_view(p):
             held.pop(key, None)
             continue
-        reading = result_view(c) + [[list(m) for m in c.maps]]
+        reading = result_view(c)
         seen = held.get(key)
         if seen and (seen["reading"] == reading or seen["polls"] >= HOLD_POLLS):
             held.pop(key, None)

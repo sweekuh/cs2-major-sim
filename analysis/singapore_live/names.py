@@ -48,6 +48,7 @@ ALIASES = {
     "g2 esports": "G2",
     "the one": "The One",
     "1win": "The One",
+    "the one (1win)": "The One",
     "natus vincere": "Natus Vincere",
     "navi": "Natus Vincere",
     "astralis": "Astralis",
@@ -55,6 +56,22 @@ ALIASES = {
     "mongolz": "The MongolZ",
     "themongolz": "The MongolZ",
     "mibr": "MIBR",
+    # Stage 3 invitees & playoff teams.
+    "furia": "FURIA",
+    "furia esports": "FURIA",
+    "vitality": "Vitality",
+    "team vitality": "Vitality",
+    "spirit": "Spirit",
+    "team spirit": "Spirit",
+    "falcons": "Falcons",
+    "team falcons": "Falcons",
+    "mouz": "MOUZ",
+    "aurora": "Aurora",
+    "aurora gaming": "Aurora",
+    "legacy": "Legacy",
+    "betboom": "BetBoom",
+    "betboom team": "BetBoom",
+    "bb team": "BetBoom",
 }
 
 

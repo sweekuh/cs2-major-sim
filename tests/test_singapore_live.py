@@ -21,9 +21,12 @@ def test_names_cover_every_venue_spelling():
                       ("DENDELE CS", "DENDELE"), ("9z Globant", "9z"), ("Lynn Vision Gaming", "Lynn Vision"),
                       ("Team Liquid", "Liquid"), ("FaZe Clan", "FaZe"), ("Imperial Esports", "Imperial")]:
         assert canon(raw) == want
+    for raw, want in [("Team Vitality", "Vitality"), ("FURIA Esports", "FURIA"),
+                      ("Team Spirit", "Spirit"), ("THE ONE (1win)", "The One")]:
+        assert canon(raw) == want
     with pytest.raises(KeyError):
-        canon("Vitality")
-    assert canon("Vitality", strict=False) == "Vitality"
+        canon("Not A Major Team")
+    assert canon("Not A Major Team", strict=False) == "Not A Major Team"
 
 
 def test_stage2_spellings_from_pgl_and_bo3_reach_one_name():
@@ -445,3 +448,76 @@ def test_a_draw_made_before_a_live_match_ends_holds_entries():
     assert premature_draw([decider, later]) == "PGL drew Imperial v Wildcard before Wildcard's live match ended"
     assert premature_draw([replace(decider, status="end", score=(2, 1)), later]) is None
     assert premature_draw([decider, replace(later, b="NIP")]) is None
+
+
+def test_confirm_results_does_not_stall_while_next_map_rounds_advance():
+    """Once map 1 is settled (13-9, score 1-0), live map 2 rounds must not delay map_end confirmation."""
+    from analysis.singapore_live.watch import confirm_results
+
+    live_m1 = fx(status="live", score=(0, 0), maps=(("de_nuke", 12, 9), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+    m2_r1 = fx(status="live", score=(1, 0), maps=(("de_nuke", 13, 9), ("de_inferno", 1, 0), ("de_ancient", 0, 0)))
+    m2_r2 = fx(status="live", score=(1, 0), maps=(("de_nuke", 13, 9), ("de_inferno", 2, 1), ("de_ancient", 0, 0)))
+    held = {}
+    # First poll holds the new map_end reading; second poll confirms immediately despite map 2 ticking.
+    assert confirm_results({"s1-20": live_m1}, {"s1-20": m2_r1}, held)["s1-20"] == live_m1
+    assert held["s1-20"]["polls"] == 1
+    assert confirm_results({"s1-20": live_m1}, {"s1-20": m2_r2}, held)["s1-20"] == m2_r2
+    assert held == {}
+
+
+def test_kalshi_qualify_does_not_crash_on_unknown_stage_teams(monkeypatch):
+    from analysis.singapore_live import markets as mk
+
+    def fake_json(_client, _method, url, **_kw):
+        if "/series/" in url:
+            return {"series": {"fee_type": "quadratic", "fee_multiplier": "0.07"}}
+        return {"markets": [
+            {"yes_sub_title": "FURIA", "ticker": "KX-FUR", "status": "active", "rules_primary": ""},
+            {"yes_sub_title": "Brand New Invite", "ticker": "KX-NEW", "status": "active", "rules_primary": ""},
+        ]}
+
+    monkeypatch.setattr(mk, "_json", fake_json)
+    rows, mult = mk.kalshi_qualify(None, "KXCS2QUALIFIERS-26PGLSGS3")
+    assert [r["team"] for r in rows] == ["FURIA", "Brand New Invite"]
+    assert str(mult) == "0.07"
+
+
+def test_poly_matches_discovers_playoffs_and_champion_futures():
+    import json
+    from analysis.singapore_live import markets as mk
+
+    events = [
+        {
+            "slug": "cs2-g2-nip-2026-12-10",
+            "title": "Counter-Strike: G2 vs NIP (BO3) - PGL Major Singapore Playoffs",
+            "markets": [{
+                "slug": "cs2-g2-nip-2026-12-10",
+                "sportsMarketType": "moneyline",
+                "outcomes": json.dumps(["G2", "NIP"]),
+                "outcomePrices": json.dumps(["0.575", "0.425"]),
+                "clobTokenIds": json.dumps(["t1", "t2"]),
+                "closed": False, "acceptingOrders": True, "volumeNum": 75000,
+                "bestBid": 0.57, "bestAsk": 0.58,
+            }],
+        },
+        {
+            "slug": "pgl-major-singapore-2026-winner-1793811600000",
+            "title": "PGL Major Singapore 2026: Winner",
+            "markets": [
+                {"groupItemTitle": "THE ONE (1win)", "slug": "m1", "closed": False,
+                 "outcomePrices": json.dumps(["0.016", "0.984"]), "clobTokenIds": json.dumps(["w1", "w2"]),
+                 "bestBid": 0.014, "bestAsk": 0.018, "volumeNum": 190000},
+                {"groupItemTitle": "Other", "slug": "m2", "closed": False,
+                 "outcomePrices": json.dumps(["0.5", "0.5"]), "clobTokenIds": json.dumps(["o1", "o2"]),
+                 "bestBid": 0.0, "bestAsk": 1.0, "volumeNum": 0},
+            ],
+        },
+    ]
+    matches = mk.poly_matches(events)
+    assert (4, frozenset(("G2", "NIP"))) in matches
+    info = matches[(4, frozenset(("G2", "NIP")))]
+    assert info["bo"] == 3 and info["prices"] == [0.575, 0.425]
+
+    champs = mk.poly_champion_futures(events)
+    assert list(champs.keys()) == ["The One"]
+    assert champs["The One"]["mid"] == 0.016

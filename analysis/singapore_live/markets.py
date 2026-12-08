@@ -62,25 +62,74 @@ def poly_fee(price: float, shares: float, rate: float = POLY_SPORTS_FEE) -> floa
 
 
 def poly_matches(events: list[dict]) -> dict[tuple[int, frozenset], dict]:
-    """Match-winner markets keyed by (stage, {team, team})."""
+    """Match-winner markets keyed by (stage, {team, team}). Stage 4 is Playoffs."""
     out = {}
     for e in events:
-        found = re.search(r"\(BO(\d)\) - PGL Major Singapore Stage (\d)", e.get("title", ""))
+        found = re.search(r"\(BO(\d)\) - PGL Major Singapore (?:Stage (\d)|(Playoffs))\b", e.get("title", ""))
         if not found:
             continue
-        bo, stage = int(found[1]), int(found[2])
+        bo = int(found[1])
+        stage = 4 if found[3] else int(found[2])
         for m in e["markets"]:
             if m.get("sportsMarketType") != "moneyline" or m.get("slug") != e["slug"]:
                 continue
             teams = [canon(t, strict=False) for t in json.loads(m["outcomes"])]
+            prices = [float(x) for x in json.loads(m["outcomePrices"])] if m.get("outcomePrices") else None
             out[(stage, frozenset(teams))] = {
                 "slug": e["slug"], "stage": stage, "bo": bo, "outcomes": teams,
                 "tokens": json.loads(m["clobTokenIds"]), "start": m.get("gameStartTime"),
                 "closed": bool(m.get("closed")), "accepting": bool(m.get("acceptingOrders")),
                 "volume": float(m.get("volumeNum") or 0), "fee_rate": poly_rate(m),
                 "delay_s": m.get("secondsDelay"),
+                "prices": prices,
+                "best_bid": float(m["bestBid"]) if m.get("bestBid") is not None else None,
+                "best_ask": float(m["bestAsk"]) if m.get("bestAsk") is not None else None,
             }
     return out
+
+
+_PLACEHOLDER_OUTCOMES = frozenset({"a", "b", "c", "d", "e", "other"})
+
+
+def _poly_event_team_mids(events: list[dict], slug_prefix: str) -> dict[str, dict]:
+    """Extract active per-team YES midpoints from a multi-outcome Polymarket futures event."""
+    out: dict[str, dict] = {}
+    for e in events:
+        if not (e.get("slug") or "").startswith(slug_prefix):
+            continue
+        for m in e.get("markets", []):
+            if m.get("closed"):
+                continue
+            raw_name = (m.get("groupItemTitle") or "").strip()
+            if not raw_name or raw_name.casefold() in _PLACEHOLDER_OUTCOMES:
+                continue
+            prices = json.loads(m["outcomePrices"]) if m.get("outcomePrices") else None
+            if not prices:
+                continue
+            mid = float(prices[0])
+            bid = float(m["bestBid"]) if m.get("bestBid") is not None else None
+            ask = float(m["bestAsk"]) if m.get("bestAsk") is not None else None
+            vol = float(m.get("volumeNum") or 0.0)
+            if vol == 0.0 and bid == 0.0 and ask == 1.0:
+                continue
+            team = canon(raw_name, strict=False)
+            if not team:
+                continue
+            out[team] = {
+                "mid": mid, "bid": bid, "ask": ask, "volume": vol,
+                "slug": m.get("slug"), "tokens": json.loads(m["clobTokenIds"]),
+            }
+    return out
+
+
+def poly_champion_futures(events: list[dict]) -> dict[str, dict]:
+    """Active PGL Major Singapore 2026 tournament-winner futures keyed by canonical team name."""
+    return _poly_event_team_mids(events, "pgl-major-singapore-2026-winner")
+
+
+def poly_reach_final(events: list[dict]) -> dict[str, dict]:
+    """Active PGL Major Singapore 2026 reach-the-grand-final markets keyed by canonical team name."""
+    return _poly_event_team_mids(events, "pgl-major-singapore-2026-reach-the-grand-final")
 
 
 def poly_derivatives(events: list[dict]) -> list[dict]:
@@ -167,7 +216,7 @@ def kalshi_qualify(client, event: str = KALSHI_S2) -> tuple[list[dict], Decimal]
     markets = []
     for m in _json(client, "GET", f"{KALSHI}/events/{event}")["markets"]:
         markets.append({
-            "venue": "kalshi", "family": "qualify", "team": canon(m["yes_sub_title"]),
+            "venue": "kalshi", "family": "qualify", "team": canon(m["yes_sub_title"], strict=False),
             "market": m["ticker"], "status": m["status"], "rules": m.get("rules_primary", ""),
         })
     return markets, Decimal(str(series["fee_multiplier"]))

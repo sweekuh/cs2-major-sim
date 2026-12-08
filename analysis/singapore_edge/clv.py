@@ -75,6 +75,29 @@ def current_match(fixtures: dict, starts: dict, stage: int, team: str, t: int):
     return max(rows, default=None, key=lambda r: r[0])
 
 
+def maps_cluster(entry: dict, fixtures: dict, starts: dict, stage: int, t: int) -> str:
+    """Resolve the match cluster key for a Kalshi map-score entry.
+
+    Prefer the entry's recorded ``match_key`` (present on every maps entry), then match on its
+    recorded team pair ``{a, b}``, then fall back to the named team's current match.
+    """
+    match_key = entry.get("match_key")
+    if match_key and match_key in fixtures:
+        return match_key
+    a, b = entry.get("a"), entry.get("b")
+    if a and b:
+        pair_rows = [(starts[k], k) for k, f in fixtures.items()
+                     if f["stage"] == stage and {f["a"], f["b"]} == {a, b} and starts[k] <= t]
+        if pair_rows:
+            return max(pair_rows)[1]
+    team = entry.get("team")
+    cur = current_match(fixtures, starts, stage, team, t) if team else None
+    if cur is None:
+        live = [(starts[k], k) for k, f in fixtures.items() if f["stage"] == stage and starts[k] <= t]
+        cur = max(live) if live else None
+    return cur[1] if cur else entry["market"]
+
+
 class Prices:
     def __init__(self, client: httpx.Client):
         self.c = client
@@ -166,11 +189,7 @@ def audit() -> dict:
             else:
                 token, as_side = None, side  # Kalshi map-score markets: no Polymarket twin
             if e["family"] == "maps":
-                cur = current_match(fixtures, starts, stage, team, t) if team else None
-                if cur is None:  # "over" rows name no team: match them by ticker teams via the live fixture
-                    live = [(starts[k], k) for k, f in fixtures.items() if f["stage"] == stage and starts[k] <= t]
-                    cur = max(live) if live else None
-                row["cluster"] = cur[1] if cur else e["market"]
+                row["cluster"] = maps_cluster(e, fixtures, starts, stage, t)
                 row["bug"] = e["unit_cost"] < BUG_COST or e["unit_cost"] > 1 - BUG_COST
             else:
                 nxt = next_match(fixtures, starts, stage, team, t) if team else None
