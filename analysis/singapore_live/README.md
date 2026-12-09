@@ -24,6 +24,13 @@ once.
 | `result_corrected` | PGL changes the winner of a finished match. The event carries the old and new winners and series scores. |
 | `fixture_set`, `maps_set`, `round_update` | a later round is drawn, the veto is published, a map's round score changes |
 
+PGL fills a map row one field at a time and has shown finished-looking scores (10-0, an unnamed
+13-0, Mirage 13-0) for a poll before the real one. A map counts as finished only when it is named
+and on a score a CS2 map can end on (13 to at most 11, or an overtime win such as 16-14), and a
+changed result (series score, final status or a finished map's rounds) is reported once two
+consecutive polls agree, or after eight polls. Map ends and finishes therefore arrive one poll
+(about 15 seconds) after the feed shows them.
+
 The watcher appends events to `state/events.jsonl`. Use `--price-on` to reprice and
 `--wake-on` to wake a supervisor. Both include winner corrections by default.
 With `--post URL`, the watcher saves pending notifications in the feed checkpoint and
@@ -114,6 +121,69 @@ Registered before Singapore round 3 (November 24): entries tagged `in_play` (the
 match was live) are the hypothesis, other entries the control, and `--grade` reports them
 separately. While a match is live the watcher reprices every 3 minutes so in-play gaps get
 observed.
+
+## Singapore Stage 1 paper results (November 24 to 27)
+
+All 24 paper entries settled against PGL's final records (`ledger/graded.json`). Each entry is 10
+Kalshi contracts or 20 Polymarket shares, costed at the executable price including fees.
+
+| Group | Entries | P&L | Mean per share (SE) |
+|---|---|---|---|
+| Kalshi qualify, team's match live (pre-registered hypothesis) | 4 | +$10.62 | +26.6¢ (14.8¢) |
+| Kalshi qualify, otherwise (control) | 9 | +$4.57 | +5.1¢ (15.0¢) |
+| Kalshi map score (exploratory) | 8 | +$0.18 | +0.2¢ (14.2¢) |
+| Polymarket (reference, logged before the Kalshi-only decision) | 3 | +$21.90 | +36.5¢ (2.9¢) |
+
+The in-play group beat the control by 21.5¢ per share with a standard error of about 21¢, so
+Stage 1 does not separate them. The standard errors treat entries as independent, but several
+settled on the same match: the control HEROIC YES and the in-play HEROIC NO offset each other,
+and Lynn Vision NO and HEROIC YES both lost when Lynn Vision beat HEROIC in round 5. The
+effective sample is smaller than the counts. Four of the map entries came from a pricing bug
+fixed during the stage, and the entry rules changed during the stage (PR #22). Once every Stage 1
+match has ended the pricer records no more entries: Kalshi keeps trading decided contracts until
+settlement, and an entry then is not a forecast.
+
+## Stage 2 (from November 30, round 4)
+
+The pricer follows the latest drawn Swiss stage that has a fixture in `price.STAGES`. From Stage 2
+round 4 that is Stage 2 (`data/singapore2026/stage2.json`): Polymarket's Stage 2 match prices
+feed the simulator, strengths are fitted to Stage 2's pre-match and current prices around the
+November 2 points, and paper entries come only from Kalshi's reach-Stage-3 futures
+(`KXCS2QUALIFIERS-26PGLSGS3`, filtered to the sixteen Stage 2 teams; the event also lists the
+Stage 1 teams it settled). The Stage 1 entry rules carry over unchanged: 10 contracts, a 2-cent
+edge after fees against the least favorable scenario, the same recheck, and the first entry per
+market side frozen. Map-score markets and Polymarket derivatives are not traded in Stage 2. The
+Pick'Em line in pushes is the Stage 2 card's chance of five or more correct.
+
+Registered before Stage 2 round 4 (November 29): Stage 2 Kalshi qualify entries tagged `in_play`
+are the hypothesis and the other Stage 2 Kalshi qualify entries the control, graded apart from
+Stage 1 (`stage2_*` groups in `ledger/graded.json`). Each entry records its stage, and a team's
+record settles only that stage's entries (NIP went 3-0 in Stage 1 and plays Stage 2 again).
+
+Two rules added on November 30, after round 4 and before any entry they would have changed:
+
+- **A stage is complete when every team has three wins or three losses.** After round 4 every
+  drawn match had ended but round 5 was not drawn yet, and the pricer held as if Stage 2 were over.
+- **No entry on a team whose stage result is known** (three wins or three losses). Its quote stays
+  in the snapshot, marked `decided`. Kalshi kept quoting decided teams that evening (45-cent YES
+  asks on three eliminated teams). No earlier entry was on a decided team: the highest fair value
+  at entry was 0.991.
+
+The books are thin. On November 29 most reach-Stage-3 markets showed spreads of 30 to 90 cents
+(Nemiga 6/94, The One with no bid), so entries need a book that tightens or a stale quote, most
+likely while a team's match is live. The stage model scored worse than a coin flip in Singapore
+Stage 1's later rounds, so a Stage 2 entry is a test of the method, not evidence of an edge.
+
+Stage 2 paper results (graded December 1, `ledger/graded.json`, `stage2_*` groups):
+
+| Group | Entry | P&L | Per share |
+|---|---|---|---|
+| Kalshi qualify, team's match live (hypothesis) | Nemiga YES, 10 @0.859 | +$1.41 | +14.1¢ |
+| Kalshi qualify, otherwise (control) | 100 Thieves YES, 10 @0.517 | +$4.83 | +48.3¢ |
+
+Both teams reached Stage 3 at 3-2 in round 5 (Nemiga 2-0 over MIBR, 100 Thieves 2-1 over
+FlyQuest). One entry per group separates nothing; the thin books kept Stage 2 to two entries.
+Grading Stage 2 left every Stage 1 group and row unchanged.
 
 ## Live configuration (November 24)
 

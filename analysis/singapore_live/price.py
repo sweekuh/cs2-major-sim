@@ -1,11 +1,13 @@
-"""Price Singapore Stage 1 derivative markets off the liquid match markets. Paper only.
+"""Price Singapore Swiss-stage derivative markets off the liquid match markets. Paper only.
 
-Liquid match-winner prices (Polymarket first, Kalshi as fallback) go straight into the
-Swiss simulator for every drawn match, including matches in progress. Team strengths for
-rounds not yet drawn are fitted to all observed match prices, so the only model input that
-is not a market price is the shape of later rounds. The simulator then values the thin
-markets that depend on several matches: Polymarket's 3-0 / 3-1 / 3-2 / 0-3 and "qualify to
-Stage 2" lists, and Kalshi's "reach Stage 2" futures.
+The pricer follows the latest drawn Swiss stage that has a fixture in ``STAGES``. Liquid
+match-winner prices (Polymarket first, Kalshi as fallback) go straight into the Swiss
+simulator for every drawn match, including matches in progress. Team strengths for rounds
+not yet drawn are fitted to all observed match prices, so the only model input that is not a
+market price is the shape of later rounds. The simulator then values the thin markets that
+depend on several matches: in Stage 1, Polymarket's 3-0 / 3-1 / 3-2 / 0-3 and "qualify to
+Stage 2" lists, Kalshi's "reach Stage 2" futures and Kalshi's map-score contracts; in Stage 2,
+Kalshi's "reach Stage 3" futures only.
 
 A paper entry is logged when buying one side at the displayed book, after the taker fee,
 beats the least favorable fair value across the strength scenarios by ``EDGE_MIN``. The first
@@ -36,12 +38,22 @@ from engine.swiss import simulate_stage
 from engine.teams import Team, build_round1_pairs, load_stage
 
 from . import feed, markets as mk
+from .names import ALIASES
 from .watch import STATE, append
 from analysis.singapore_kalshi.model import SIZE as KALSHI_SIZE, walk as kalshi_walk
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURE = ROOT / "data/singapore2026/stage1.json"
-CARD = ROOT / "data/singapore2026/forecast.json"
+DATA = ROOT / "data/singapore2026"
+# Swiss stages the pricer can follow, with the fixture, the Pick'Em card and Kalshi's
+# qualification event for each. Stage 2 (from November 30) trades the reach-Stage-3 futures
+# under the Stage 1 entry rules; Polymarket derivatives and map-score markets stay Stage 1 only.
+STAGES = {
+    1: {"fixture": DATA / "stage1.json", "card": DATA / "forecast.json", "kalshi": mk.KALSHI_S2,
+        "poly_derivatives": True, "maps": True},
+    2: {"fixture": DATA / "stage2.json", "card": DATA / "forecast_stage2.json", "kalshi": mk.KALSHI_S3,
+        "poly_derivatives": False, "maps": False},
+}
+FIXTURE, CARD = STAGES[1]["fixture"], STAGES[1]["card"]
 S = 60.0  # engine rating units are 10 Valve points; strengths are fitted on this scale
 N_SIMS = 20_000
 SEED = 20261125
@@ -67,7 +79,7 @@ def plausible_map_entry(avg: float, edge: float) -> bool:
 # raises the required edge by the most that move can shift the entry's fair value.
 LIVE_PRICE_TOLERANCE = 0.05
 PAPER_VENUES = {"kalshi"}  # the user trades on Kalshi only; Polymarket is a read-only price input
-# (prior scale, ridge weight): how far undrawn-round strengths lean on Nov 19 points.
+# (prior scale, ridge weight): how far undrawn-round strengths lean on the stage fixture's points.
 SCENARIOS = {"base": (1.0, 0.3), "flat_prior": (0.5, 0.3), "sticky": (1.0, 2.0), "flat_sticky": (0.5, 2.0)}
 RECORDS = {"3-0": [(3, 0)], "3-1": [(3, 1)], "3-2": [(3, 2)], "0-3": [(0, 3)],
            "qualify": [(3, 0), (3, 1), (3, 2)]}
@@ -75,6 +87,12 @@ RECORDS = {"3-0": [(3, 0)], "3-1": [(3, 1)], "3-2": [(3, 2)], "0-3": [(0, 3)],
 
 def now():
     return datetime.now(timezone.utc)
+
+
+def current_stage(fixtures: dict) -> int:
+    """The latest Swiss stage in ``STAGES`` with a drawn match; earlier stages are settled history."""
+    drawn = {f.stage for f in fixtures.values() if f.a and f.b and f.stage in STAGES}
+    return max(drawn, default=min(STAGES))
 
 
 def bo3_to_map(p: float) -> float:
@@ -90,8 +108,8 @@ def fit_strengths(teams, observations, scale, lam):
     """Ridge fit of map strengths (engine units) to observed series prices.
 
     observations: list of (id_a, id_b, P(a wins series), best_of). Each price becomes a
-    target strength gap S * log10(odds) at map level; the prior is Nov 19 Valve points,
-    shrunk toward the field mean by ``scale``, with weight ``lam`` per team.
+    target strength gap S * log10(odds) at map level; the prior is the stage fixture's Valve
+    points, shrunk toward the field mean by ``scale``, with weight ``lam`` per team.
     """
     ids = [t.id for t in teams]
     pos = {i: k for k, i in enumerate(ids)}
@@ -216,6 +234,46 @@ def in_play(f):
     )
 
 
+def decided_teams(fixtures) -> set[str]:
+    """Teams with three wins or three losses in the ended matches: their stage result is known."""
+    wins: dict[str, int] = {}
+    losses: dict[str, int] = {}
+    for f in fixtures:
+        for team in (f.a, f.b):
+            wins.setdefault(team, 0)
+            losses.setdefault(team, 0)
+        if f.winner:
+            wins[f.winner] += 1
+            losses[f.b if f.winner == f.a else f.a] += 1
+    return {t for t in wins if wins[t] >= 3 or losses[t] >= 3}
+
+
+def stage_decided(fixtures) -> bool:
+    """Every team in the drawn matches is decided, so no Swiss round is left.
+
+    All drawn matches ending is not enough: between rounds the next round is not drawn yet.
+    """
+    teams = {t for f in fixtures for t in (f.a, f.b)}
+    return bool(teams) and decided_teams(fixtures) == teams
+
+
+def stage_markets(markets: list[dict], stage_teams, event: str) -> list[dict]:
+    """The event's markets for this stage's teams, strict where a name gap would cost one.
+
+    ``markets.kalshi_qualify`` passes unknown names through, because an event can list teams
+    from other stages. A stage team left without a market while the event lists a name that
+    ``names.py`` does not know is most likely a missing alias, so that raises instead of
+    silently dropping the team.
+    """
+    known = set(ALIASES.values())
+    kept = [m for m in markets if m["team"] in stage_teams]
+    missing = sorted(set(stage_teams) - {m["team"] for m in kept})
+    unknown = sorted({m["team"] for m in markets if m["team"] and m["team"] not in known})
+    if missing and unknown:
+        raise KeyError(f"{event}: no market for {missing} but unknown names {unknown}; add aliases to names.py")
+    return kept
+
+
 def premature_draw(fixtures) -> str | None:
     """A drawn match that includes a team still playing an earlier match, or None.
 
@@ -276,7 +334,7 @@ def kalshi_cost(book, side, multiplier):
     return None
 
 
-def confirm_signals(client, candidates, fx, live_probs, initial_terms):
+def confirm_signals(client, candidates, fx, live_probs, initial_terms, stage: int = 1):
     """Refresh the candidate books and confirm the simulated stage state still applies."""
     if not candidates:
         return [], None
@@ -290,7 +348,7 @@ def confirm_signals(client, candidates, fx, live_probs, initial_terms):
                       if not m["closed"] and m["accepting"]})
     multiplier = None
     if wants_kalshi:
-        kalshi, multiplier = mk.kalshi_s2(client)
+        kalshi, multiplier = mk.kalshi_qualify(client, STAGES[stage]["kalshi"])
         terms.update({("kalshi", m["market"]): m for m in kalshi if m["status"] == "active"})
     maps_multiplier = None
     if wants_maps:
@@ -360,7 +418,8 @@ def confirm_signals(client, candidates, fx, live_probs, initial_terms):
                               "edge": round(signal["worst_fair"] - cost["unit"], 4), "quote_observed_at": quote_at})
     # Read the official state *after* every book. Stage-wide Swiss derivatives depend
     # on other teams' matches as well as the contract team's own score.
-    checked, _ = feed.fetch(client, (1,))
+    checked, _ = feed.fetch(client, (stage,))
+    checked = {k: f for k, f in checked.items() if f.stage == stage}
     checked, _ = feed.with_live(client, checked)
     state_at = now().isoformat()
     if checked != fx:
@@ -370,26 +429,29 @@ def confirm_signals(client, candidates, fx, live_probs, initial_terms):
 
 
 def snapshot(reason: str, quiet: bool = False) -> dict:
-    teams, _ = load_stage(FIXTURE)
-    by_name = {t.name: t for t in teams}
-    ids = [t.id for t in teams]
     at = now()
     STATE.mkdir(exist_ok=True)
     cache_path = STATE / "closing.json"
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     with httpx.Client(timeout=25) as client:
-        fx, updated = feed.fetch(client, (1,))
+        fx, updated = feed.fetch(client, tuple(STAGES))
+        stage = current_stage(fx)
+        cfg = STAGES[stage]
+        teams, _ = load_stage(cfg["fixture"])
+        by_name = {t.name: t for t in teams}
+        ids = [t.id for t in teams]
+        fx = {k: f for k, f in fx.items() if f.stage == stage}
         fx, _ = feed.with_live(client, fx)
         fixtures = [f for f in fx.values() if f.a and f.b]
         for f in fixtures:
             if f.a not in by_name or f.b not in by_name:
-                raise KeyError(f"Stage 1 fixture has an unknown team: {f.a} vs {f.b}")
+                raise KeyError(f"Stage {stage} fixture has an unknown team: {f.a} vs {f.b}")
         r1 = {frozenset((x.name, y.name)) for x, y in build_round1_pairs(teams)}
         if {frozenset((f.a, f.b)) for f in fixtures if f.round == 1} != r1:
             raise ValueError("PGL round 1 differs from the seeded fixture")
         events = mk.poly_events(client)
-        pm = {k[1]: v for k, v in mk.poly_matches(events).items() if k[0] == 1}
-        derivs = [d for d in mk.poly_derivatives(events) if not d["closed"]]
+        pm = {k[1]: v for k, v in mk.poly_matches(events).items() if k[0] == stage}
+        derivs = [d for d in mk.poly_derivatives(events) if not d["closed"]] if cfg["poly_derivatives"] else []
         open_fx = [f for f in fixtures if f.status != "end"]
         try:
             km = mk.kalshi_matches(client, open_fx)
@@ -398,18 +460,21 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
         tokens = [m["tokens"][0] for m in pm.values() if not m["closed"] and m["accepting"]]
         tokens += [t for d in derivs for t in d["tokens"]]
         books = mk.poly_books(client, tokens)
-        k_markets, k_mult = mk.kalshi_s2(client)
+        k_markets, k_mult = mk.kalshi_qualify(client, cfg["kalshi"])
+        k_markets = stage_markets(k_markets, by_name, cfg["kalshi"])
         k_books = {}
         for m in k_markets:
             if m["status"] == "active":
                 k_books[m["market"]] = mk.kalshi_book(client, m["market"])
-        try:
-            k_maps = mk.kalshi_bo3_markets(client)
-            map_mult = mk.kalshi_series_multiplier(client, "KXCS2TOTALMAPS")
-            if mk.kalshi_series_multiplier(client, "KXCS2SPREAD") != map_mult:
-                raise ValueError("Total-maps and spread fee multipliers differ")
-        except httpx.HTTPError:
-            k_maps, map_mult = {}, k_mult
+        k_maps, map_mult = {}, k_mult
+        if cfg["maps"]:
+            try:
+                k_maps = mk.kalshi_bo3_markets(client)
+                map_mult = mk.kalshi_series_multiplier(client, "KXCS2TOTALMAPS")
+                if mk.kalshi_series_multiplier(client, "KXCS2SPREAD") != map_mult:
+                    raise ValueError("Total-maps and spread fee multipliers differ")
+            except httpx.HTTPError:
+                k_maps, map_mult = {}, k_mult
         for rows in k_maps.values():
             for m in rows:
                 if m["status"] == "active":
@@ -451,9 +516,13 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
                                "score": list(f.score), "p_a": p_a, "source": src, "close_a": close})
         cache_path.write_text(json.dumps(cache, indent=1))
         early = premature_draw(fixtures)
-        if missing or early:
-            hold = early or "Waiting for live series odds: " + ", ".join(missing)
-            snap = {"at": at.isoformat(), "reason": reason, "feed_updated": updated.get(1), "matches": match_rows,
+        # Once every match of the stage has ended the outcomes are known, but Kalshi keeps trading
+        # the contracts until settlement; an entry then is not a forecast, so the experiment stops.
+        decided = fixtures and not open_fx and stage_decided(fixtures)
+        over = f"Stage {stage} is complete; no new entries" if decided else None
+        if missing or early or over:
+            hold = over or early or "Waiting for live series odds: " + ", ".join(missing)
+            snap = {"at": at.isoformat(), "reason": reason, "stage": stage, "feed_updated": updated.get(stage), "matches": match_rows,
                     "pickem": None, "entry_hold": hold, "quotes": [], "signals": [], "new_entries": 0}
             append("snapshots.jsonl", [snap])
             (STATE / "latest.md").write_text(f"# Singapore live pricing\n\n{hold}\n", encoding="utf-8")
@@ -509,13 +578,17 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
                                         "unit_cost": round(cost["unit"], 4), "fair": round(p if side == "yes" else 1 - p, 4),
                                         "worst_fair": worst, "edge": round(edge, 4)})
             quotes.append(row)
+        # A team with three wins or three losses has a known result. Kalshi can still show a stale
+        # quote on it, and an entry there is not a forecast, so its quote is kept but never entered.
+        known = decided_teams(fixtures)
         for m in k_markets:
             if m["market"] not in k_books:
                 continue
             p, lo, hi = band(m["team"], "qualify")
             book = k_books[m["market"]]
             row = {"venue": "kalshi", "family": "qualify", "team": m["team"], "market": m["market"],
-                   "fair": round(p, 4), "fair_lo": round(lo, 4), "fair_hi": round(hi, 4)}
+                   "fair": round(p, 4), "fair_lo": round(lo, 4), "fair_hi": round(hi, 4),
+                   "decided": m["team"] in known}
             yb, nb = book.get("yes_dollars") or [], book.get("no_dollars") or []
             row["bid"] = max((float(x[0]) for x in yb), default=None)
             row["ask"] = round(1 - max((float(x[0]) for x in nb), default=1.0), 4) if nb else None
@@ -526,7 +599,7 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
                     edge = worst - unit
                     row[f"{side}_unit"] = round(unit, 4)
                     row[f"{side}_edge"] = round(edge, 4)
-                    if edge >= EDGE_MIN:
+                    if edge >= EDGE_MIN and not row["decided"]:
                         signals.append({"at": at.isoformat(), "reason": reason, "venue": "kalshi", "in_play": m["team"] in playing,
                                         "market": m["market"], "family": "qualify", "team": m["team"],
                                         "side": side, "shares": KALSHI_SIZE, "avg": round(cost["avg"], 4),
@@ -577,13 +650,14 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
                 quotes.append(row)
 
         # Only venues the user can trade produce paper entries; the rest stay in the snapshot as reference.
+        signals = [{**s, "stage": stage} for s in signals]
         reference = [s for s in signals if s["venue"] not in PAPER_VENUES]
         signals = [s for s in signals if s["venue"] in PAPER_VENUES]
         terms = {(m["venue"], m["market"]): m for m in [*derivs, *k_markets, *map_rows]}
-        signals, hold = confirm_signals(client, signals, fx, live_probs, terms)
+        signals, hold = confirm_signals(client, signals, fx, live_probs, terms, stage=stage)
 
     # Pick'Em: chance the locked card still reaches five correct.
-    card = json.loads(CARD.read_text())["card"]
+    card = json.loads(cfg["card"].read_text())["card"]
     arr = samples["base"]
     pos = {i: k for k, i in enumerate(ids)}
     hits = np.zeros(arr.shape[0], dtype=np.int8)
@@ -601,13 +675,13 @@ def snapshot(reason: str, quiet: bool = False) -> dict:
     seen = {(e["venue"], e["market"], e["side"]) for e in map(json.loads, entries_path.read_text().splitlines())} if entries_path.exists() else set()
     new = [s for s in signals if (s["venue"], s["market"], s["side"]) not in seen]
     append("entries.jsonl", new)
-    snap = {"at": at.isoformat(), "reason": reason, "feed_updated": updated.get(1), "matches": match_rows,
+    snap = {"at": at.isoformat(), "reason": reason, "stage": stage, "feed_updated": updated.get(stage), "matches": match_rows,
             "locks": len(locks), "priced_matches": len(overrides), "observations": len(observations),
             "pickem": pickem, "quotes": quotes, "signals": signals, "reference_signals": reference,
             "new_entries": len(new), "entry_hold": hold}
     append("snapshots.jsonl", [snap])
     write_latest(snap)
-    summary = {"at": snap["at"], "reason": reason, "pickem_p_ge5": round(pickem["p_ge5"], 4),
+    summary = {"at": snap["at"], "reason": reason, "stage": stage, "pickem_p_ge5": round(pickem["p_ge5"], 4),
                "entry_hold": hold,
                "live_teams": sorted(playing), "new_in_play": sum(bool(s.get("in_play")) for s in new),
                "pickem_max": pickem["max_possible"], "signals": len(signals), "new_entries": len(new),
@@ -645,18 +719,22 @@ def write_latest(snap):
 
 
 def grade() -> dict:
-    """Settle frozen entries once Stage 1 records are final on PGL."""
+    """Settle frozen entries once their stage's records are final on PGL.
+
+    An entry belongs to the stage it was priced in (entries from before Stage 2 carry no stage
+    and are Stage 1). Teams play several stages, so a record only settles that stage's entries.
+    """
     STATE.mkdir(exist_ok=True)
     with httpx.Client(timeout=25) as client:
-        fx, _ = feed.fetch(client, (1,))
+        fx, _ = feed.fetch(client, tuple(STAGES))
     rec = {}
     for f in fx.values():
-        if f.status != "end":
+        if f.status != "end" or f.stage not in STAGES:
             continue
         for team, won in ((f.a, f.winner == f.a), (f.b, f.winner == f.b)):
-            w, l = rec.get(team, (0, 0))
-            rec[team] = (w + won, l + (not won))
-    final = {t: r for t, r in rec.items() if r[0] == 3 or r[1] == 3}
+            w, l = rec.get((f.stage, team), (0, 0))
+            rec[(f.stage, team)] = (w + won, l + (not won))
+    final = {k: r for k, r in rec.items() if r[0] == 3 or r[1] == 3}
     path = STATE / "entries.jsonl"
     rows = [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
     settled = []
@@ -674,23 +752,30 @@ def grade() -> dict:
             settled.append({**e, "final_maps": [a_maps, b_maps], "payoff": payoff,
                             "pnl": round(e["shares"] * (payoff - e["unit_cost"]), 4)})
             continue
-        if e["team"] not in final:
+        key = (e.get("stage", 1), e["team"])
+        if key not in final:
             continue
-        hit = final[e["team"]] in RECORDS[e["family"]]
+        hit = final[key] in RECORDS[e["family"]]
         payoff = float(hit if e["side"] == "yes" else not hit)
-        settled.append({**e, "record": final[e["team"]], "payoff": payoff,
+        settled.append({**e, "record": final[key], "payoff": payoff,
                         "pnl": round(e["shares"] * (payoff - e["unit_cost"]), 4)})
     out = {"entries": len(rows), "settled": len(settled),
            "pnl_usd": round(sum(s["pnl"] for s in settled), 2),
            "staked_usd": round(sum(s["shares"] * s["unit_cost"] for s in settled), 2), "rows": settled}
-    # Pre-registered split (Nov 24, before round 3): Kalshi qualify entries made in-play are the
-    # hypothesis and the other Kalshi qualify entries the control. Map-score markets are exploratory;
-    # Polymarket entries (logged before the Kalshi-only decision) are reference only.
+    # Pre-registered split (Nov 24, before Stage 1 round 3): Kalshi qualify entries made in-play are
+    # the hypothesis and the other Kalshi qualify entries the control. Map-score markets are
+    # exploratory; Polymarket entries (logged before the Kalshi-only decision) are reference only.
+    # Registered again before Stage 2 round 4 (Nov 29): the same split for Stage 2, graded apart.
+    first = lambda s: s.get("stage", 1) == 1
+    second = lambda s: s.get("stage", 1) == 2
+    qualify = lambda s: s["venue"] == "kalshi" and s["family"] == "qualify"
     groups = {
-        "hypothesis_kalshi_qualify_in_play": lambda s: s["venue"] == "kalshi" and s["family"] == "qualify" and s.get("in_play"),
-        "control_kalshi_qualify_not_in_play": lambda s: s["venue"] == "kalshi" and s["family"] == "qualify" and not s.get("in_play"),
-        "exploratory_kalshi_maps": lambda s: s["venue"] == "kalshi" and s["family"] == "maps",
-        "reference_polymarket": lambda s: s["venue"] != "kalshi",
+        "hypothesis_kalshi_qualify_in_play": lambda s: first(s) and qualify(s) and s.get("in_play"),
+        "control_kalshi_qualify_not_in_play": lambda s: first(s) and qualify(s) and not s.get("in_play"),
+        "exploratory_kalshi_maps": lambda s: first(s) and s["venue"] == "kalshi" and s["family"] == "maps",
+        "reference_polymarket": lambda s: first(s) and s["venue"] != "kalshi",
+        "stage2_hypothesis_kalshi_qualify_in_play": lambda s: second(s) and qualify(s) and s.get("in_play"),
+        "stage2_control_kalshi_qualify_not_in_play": lambda s: second(s) and qualify(s) and not s.get("in_play"),
     }
     for label, keep in groups.items():
         part = [s for s in settled if keep(s)]

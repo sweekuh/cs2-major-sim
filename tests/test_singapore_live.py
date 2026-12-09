@@ -21,9 +21,34 @@ def test_names_cover_every_venue_spelling():
                       ("DENDELE CS", "DENDELE"), ("9z Globant", "9z"), ("Lynn Vision Gaming", "Lynn Vision"),
                       ("Team Liquid", "Liquid"), ("FaZe Clan", "FaZe"), ("Imperial Esports", "Imperial")]:
         assert canon(raw) == want
+    for raw, want in [("Team Vitality", "Vitality"), ("FURIA Esports", "FURIA"),
+                      ("Team Spirit", "Spirit"), ("THE ONE (1win)", "The One")]:
+        assert canon(raw) == want
     with pytest.raises(KeyError):
-        canon("Vitality")
-    assert canon("Vitality", strict=False) == "Vitality"
+        canon("Not A Major Team")
+    assert canon("Not A Major Team", strict=False) == "Not A Major Team"
+
+
+def test_stage2_spellings_from_pgl_and_bo3_reach_one_name():
+    from pathlib import Path
+
+    for raw, want in [("FUT ESPORTS", "FUT Esports"), ("FUT", "FUT Esports"), ("Nemiga Gaming", "Nemiga"),
+                      ("G2 Esports", "G2"), ("1win", "The One"), ("The One", "The One"),
+                      ("NAVI", "Natus Vincere"), ("The MongolZ", "The MongolZ"), ("MIBR", "MIBR")]:
+        assert canon(raw) == want
+    for stage in ("stage1", "stage2"):
+        data = json.loads(Path(f"data/singapore2026/{stage}.json").read_text(encoding="utf-8"))
+        assert all(canon(t["name"]) == t["name"] for t in data["teams"])
+
+
+def test_bo3_overlay_matches_a_stage2_team_spelled_differently():
+    pgl = feed.Fixture("s2-00", 2, "Round 1", 1, 1, "2026-11-28T04:00:00+00:00", "upcoming",
+                       canon("FUT ESPORTS", strict=False), "FlyQuest", (0, 0), (("", 0, 0),))
+    bo3 = {2: [{"team1": {"id": 1, "name": "FUT"}, "team2": {"id": 2, "name": "FlyQuest"},
+                "start_date": "2026-11-28T04:00:00.000+00:00", "status": "current", "bo_type": 1,
+                "games": [{"number": 1, "status": "current", "map_name": "de_mirage"}]}]}
+    live = feed.overlay({"s2-00": pgl}, bo3)["s2-00"]
+    assert (live.status, live.underway, live.maps) == ("live", True, (("de_mirage", 0, 0),))
 
 
 def test_first_poll_is_silent_and_bo3_lifecycle_emits_each_event_once():
@@ -129,6 +154,8 @@ def test_push_text_is_one_short_line():
     assert "\n" not in text and len(text) <= 195
     assert text.startswith("Imperial 1-0 FlyQuest after map 1 Nuke 13-9") and "PickEm 10%" in text
     assert push_text([], None) is None
+    held = {"ok": True, "entry_hold": "Stage 1 is complete; no new entries", "new_entries": 0}
+    assert push_text(events[1:], held) == "LIVE NIP v Liquid (R3 Bo3)"
 
 
 def test_map_markets_bind_to_the_fixture_and_skip_unknown_contracts(monkeypatch):
@@ -347,6 +374,71 @@ def test_a_half_entered_pgl_map_score_is_not_a_finished_map():
         ("map_end", "de_dust2", [10, 13], "PVISION"), ("match_finish", None, None, None)]
 
 
+def test_final_score_accepts_only_scores_a_cs2_map_can_end_on():
+    for a, b in [(13, 0), (13, 11), (11, 13), (16, 12), (16, 14), (14, 16), (19, 15), (19, 17), (22, 20)]:
+        assert feed.final_score(a, b), (a, b)
+    for a, b in [(0, 0), (10, 0), (13, 12), (14, 0), (14, 12), (16, 15), (17, 15), (19, 0), (19, 14), (20, 18)]:
+        assert not feed.final_score(a, b), (a, b)
+
+
+def test_pgl_rows_caught_mid_edit_on_november_28_wait_for_the_finished_map():
+    """PGL showed Natus Vincere v PVISION ended 1-0 with an unnamed map at 13-0 (Ancient 13-10 a
+    poll later), and Liquid v Eternal Fire at 1-0 with an unnamed map at 19-0 (Anubis 19-17)."""
+    def row(status, score, name, rounds, left="Natus Vincere", right="PVISION"):
+        return {"status": status, "timeZone": "SGT", "date": "28.11.2026", "time": "15:00", "format": "BO1",
+                "round": "opening round m7", "leftTeam": left, "rightTeam": right,
+                "leftScore": score[0], "rightScore": score[1],
+                "maps": [{"map": name, "leftScore": rounds[0], "rightScore": rounds[1]}]}
+
+    before = feed.parse(2, [row("live", (0, 0), "de_ancient", (0, 0))])["s2-00"]
+    torn = feed.parse(2, [row("end", (1, 0), "de_", (13, 0))])["s2-00"]
+    final = feed.parse(2, [row("end", (1, 0), "de_ancient", (13, 10))])["s2-00"]
+    assert (torn.status, torn.score) == ("live", (0, 0))
+    assert (final.status, final.score) == ("end", (1, 0))
+    assert [e["type"] for e in diff({"s2-00": before}, {"s2-00": torn}, at="2026-11-28T08:19:54+00:00")
+            if e["type"] in ("map_end", "match_finish")] == []
+    ends = diff({"s2-00": torn}, {"s2-00": final}, at="2026-11-28T08:20:34+00:00")
+    assert [(e["type"], e.get("rounds")) for e in ends if e["type"] in ("map_end", "match_finish")] == [
+        ("map_end", [13, 10]), ("match_finish", None)]
+    liquid = feed.parse(2, [row("live", (1, 0), "", (19, 0), "Team Liquid", "Eternal Fire")])["s2-00"]
+    assert (liquid.a, liquid.status, liquid.score) == ("Liquid", "live", (0, 0))
+
+
+def test_a_changed_result_waits_for_a_second_matching_poll():
+    """PGL showed FUT Esports v Astralis ended 2-0 with Mirage at 13-0 for a poll before 13-9."""
+    from analysis.singapore_live.watch import confirm_results
+
+    maps = (("de_dust2", 13, 11), ("de_mirage", 0, 0), ("de_ancient", 0, 0))
+    live = fx(key="s2-22", status="live", score=(1, 0), maps=maps, a="FUT Esports", b="Astralis")
+    torn = replace(live, status="end", score=(2, 0), maps=(maps[0], ("de_mirage", 13, 0), maps[2]))
+    final = replace(torn, maps=(maps[0], ("de_mirage", 13, 9), maps[2]))
+    held, seen, prev = {}, [], {"s2-22": live}
+    for cur in (torn, final, final):
+        out = confirm_results(prev, {"s2-22": cur}, held)
+        seen += [e for e in diff(prev, out, at="2026-11-29T12:23:00+00:00") if e["type"] in ("map_end", "match_finish")]
+        prev = out
+    assert [(e["type"], e.get("rounds")) for e in seen] == [("map_end", [13, 9]), ("match_finish", None)]
+    assert held == {}
+
+
+def test_starts_pass_through_and_unsettled_results_go_through_after_the_hold():
+    from analysis.singapore_live.watch import HOLD_POLLS, confirm_results
+
+    up = fx()
+    live = fx(status="live", maps=(("de_nuke", 3, 2), ("de_inferno", 0, 0), ("", 0, 0)))
+    held = {}
+    assert confirm_results({"s1-20": up}, {"s1-20": live}, held)["s1-20"] == live and held == {}
+    done = fx(status="live", score=(1, 0), maps=(("de_nuke", 13, 9), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+    assert confirm_results({"s1-20": live}, {"s1-20": done}, held)["s1-20"] == live and held["s1-20"]["polls"] == 1
+    assert confirm_results({"s1-20": live}, {"s1-20": done}, held)["s1-20"] == done and held == {}
+    for i in range(HOLD_POLLS):  # a reading that never settles is held at most HOLD_POLLS polls
+        moving = replace(done, maps=(("de_nuke", 13, i), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+        assert confirm_results({"s1-20": live}, {"s1-20": moving}, held)["s1-20"] == live
+    last = replace(done, maps=(("de_nuke", 13, 11), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+    assert confirm_results({"s1-20": live}, {"s1-20": last}, held)["s1-20"] == last and held == {}
+    assert confirm_results(None, {"s1-20": last}, {"x": 1}) == {"s1-20": last}
+
+
 def test_a_draw_made_before_a_live_match_ends_holds_entries():
     from analysis.singapore_live.price import premature_draw
 
@@ -356,3 +448,76 @@ def test_a_draw_made_before_a_live_match_ends_holds_entries():
     assert premature_draw([decider, later]) == "PGL drew Imperial v Wildcard before Wildcard's live match ended"
     assert premature_draw([replace(decider, status="end", score=(2, 1)), later]) is None
     assert premature_draw([decider, replace(later, b="NIP")]) is None
+
+
+def test_confirm_results_does_not_stall_while_next_map_rounds_advance():
+    """Once map 1 is settled (13-9, score 1-0), live map 2 rounds must not delay map_end confirmation."""
+    from analysis.singapore_live.watch import confirm_results
+
+    live_m1 = fx(status="live", score=(0, 0), maps=(("de_nuke", 12, 9), ("de_inferno", 0, 0), ("de_ancient", 0, 0)))
+    m2_r1 = fx(status="live", score=(1, 0), maps=(("de_nuke", 13, 9), ("de_inferno", 1, 0), ("de_ancient", 0, 0)))
+    m2_r2 = fx(status="live", score=(1, 0), maps=(("de_nuke", 13, 9), ("de_inferno", 2, 1), ("de_ancient", 0, 0)))
+    held = {}
+    # First poll holds the new map_end reading; second poll confirms immediately despite map 2 ticking.
+    assert confirm_results({"s1-20": live_m1}, {"s1-20": m2_r1}, held)["s1-20"] == live_m1
+    assert held["s1-20"]["polls"] == 1
+    assert confirm_results({"s1-20": live_m1}, {"s1-20": m2_r2}, held)["s1-20"] == m2_r2
+    assert held == {}
+
+
+def test_kalshi_qualify_does_not_crash_on_unknown_stage_teams(monkeypatch):
+    from analysis.singapore_live import markets as mk
+
+    def fake_json(_client, _method, url, **_kw):
+        if "/series/" in url:
+            return {"series": {"fee_type": "quadratic", "fee_multiplier": "0.07"}}
+        return {"markets": [
+            {"yes_sub_title": "FURIA", "ticker": "KX-FUR", "status": "active", "rules_primary": ""},
+            {"yes_sub_title": "Brand New Invite", "ticker": "KX-NEW", "status": "active", "rules_primary": ""},
+        ]}
+
+    monkeypatch.setattr(mk, "_json", fake_json)
+    rows, mult = mk.kalshi_qualify(None, "KXCS2QUALIFIERS-26PGLSGS3")
+    assert [r["team"] for r in rows] == ["FURIA", "Brand New Invite"]
+    assert str(mult) == "0.07"
+
+
+def test_poly_matches_discovers_playoffs_and_champion_futures():
+    import json
+    from analysis.singapore_live import markets as mk
+
+    events = [
+        {
+            "slug": "cs2-g2-nip-2026-12-10",
+            "title": "Counter-Strike: G2 vs NIP (BO3) - PGL Major Singapore Playoffs",
+            "markets": [{
+                "slug": "cs2-g2-nip-2026-12-10",
+                "sportsMarketType": "moneyline",
+                "outcomes": json.dumps(["G2", "NIP"]),
+                "outcomePrices": json.dumps(["0.575", "0.425"]),
+                "clobTokenIds": json.dumps(["t1", "t2"]),
+                "closed": False, "acceptingOrders": True, "volumeNum": 75000,
+                "bestBid": 0.57, "bestAsk": 0.58,
+            }],
+        },
+        {
+            "slug": "pgl-major-singapore-2026-winner-1793811600000",
+            "title": "PGL Major Singapore 2026: Winner",
+            "markets": [
+                {"groupItemTitle": "THE ONE (1win)", "slug": "m1", "closed": False,
+                 "outcomePrices": json.dumps(["0.016", "0.984"]), "clobTokenIds": json.dumps(["w1", "w2"]),
+                 "bestBid": 0.014, "bestAsk": 0.018, "volumeNum": 190000},
+                {"groupItemTitle": "Other", "slug": "m2", "closed": False,
+                 "outcomePrices": json.dumps(["0.5", "0.5"]), "clobTokenIds": json.dumps(["o1", "o2"]),
+                 "bestBid": 0.0, "bestAsk": 1.0, "volumeNum": 0},
+            ],
+        },
+    ]
+    matches = mk.poly_matches(events)
+    assert (4, frozenset(("G2", "NIP"))) in matches
+    info = matches[(4, frozenset(("G2", "NIP")))]
+    assert info["bo"] == 3 and info["prices"] == [0.575, 0.425]
+
+    champs = mk.poly_champion_futures(events)
+    assert list(champs.keys()) == ["The One"]
+    assert champs["The One"]["mid"] == 0.016

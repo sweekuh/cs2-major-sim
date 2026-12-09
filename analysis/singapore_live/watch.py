@@ -51,8 +51,43 @@ def now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def map_named(name: str) -> bool:
-    return bool(name) and name not in ("de_", "tba", "tbd")
+map_named = feed.map_named
+HOLD_POLLS = 8  # a changed result waits at most this many polls for a matching second reading
+
+
+def result_view(f: feed.Fixture) -> list:
+    """What a result event depends on: the series score, whether it ended, its finished maps."""
+    return [list(f.score), f.status == "end",
+            [[m, a, b] for m, a, b in f.maps if feed.map_finished(m, a, b)]]
+
+
+def confirm_results(prev: dict[str, feed.Fixture] | None, cur: dict[str, feed.Fixture],
+                    held: dict) -> dict[str, feed.Fixture]:
+    """Keep a fixture at its last confirmed state until two polls agree on a changed result.
+
+    PGL fills a map row one field at a time. On November 29 it showed FUT Esports v Astralis
+    ended 2-0 with Mirage at 13-0, a score a map can end on, for a poll before 13-9. A fixture
+    whose result changed keeps its previous state while ``held`` (saved in the checkpoint)
+    records the new reading; it moves on when the next poll repeats that reading, or after
+    HOLD_POLLS polls. Starts, draws and round updates pass straight through.
+    """
+    if prev is None:
+        held.clear()
+        return cur
+    out = dict(cur)
+    for key, c in cur.items():
+        p = prev.get(key)
+        if p is None or (p.a, p.b) != (c.a, c.b) or result_view(c) == result_view(p):
+            held.pop(key, None)
+            continue
+        reading = result_view(c)
+        seen = held.get(key)
+        if seen and (seen["reading"] == reading or seen["polls"] >= HOLD_POLLS):
+            held.pop(key, None)
+            continue
+        held[key] = {"reading": reading, "polls": (seen["polls"] if seen else 0) + 1}
+        out[key] = p
+    return out
 
 
 def diff(prev: dict[str, feed.Fixture] | None, cur: dict[str, feed.Fixture], *, at: str,
@@ -160,7 +195,8 @@ def push_text(events: list[dict], pricing: dict | None) -> str | None:
     if pricing and pricing.get("ok"):
         if pricing.get("new"):
             parts.append(f"{len(pricing['new'])} new Kalshi paper: " + "; ".join(pricing["new"][:2]))
-        parts.append(f"PickEm {100 * pricing.get('pickem_p_ge5', 0):.0f}%")
+        if pricing.get("pickem_p_ge5") is not None:  # a held pricer reports no Pick'Em chance
+            parts.append(f"PickEm {100 * pricing['pickem_p_ge5']:.0f}%")
     elif pricing and not pricing.get("ok"):
         parts.append("pricer error, check log")
     if not parts:
@@ -325,6 +361,7 @@ def main(argv=None) -> int:
                     return 3
                 time.sleep(min(60, 5 * failures))
                 continue
+            cur = confirm_results(prev, cur, checkpoint.setdefault("held", {}))
             events = diff(prev, cur, at=at.isoformat(), updated=updated)
             # bo3.gg can mark a match current early, drop it back to upcoming, then start it
             # for real. Report each match's start once; later starts stay in the local log only.

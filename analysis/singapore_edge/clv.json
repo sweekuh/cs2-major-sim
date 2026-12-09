@@ -1,0 +1,673 @@
+{
+ "generated_at": "2026-12-05T06:35:15+00:00",
+ "reference": "Polymarket price history (CLOB /prices-history, 1-minute fidelity)",
+ "rows": [
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "polymarket",
+   "family": "qualify",
+   "team": "100 Thieves",
+   "side": "yes",
+   "market": "will-100-thieves-qualify-to-stage-2-at-pgl-major-singapore-2026",
+   "paid": 0.61,
+   "unit_cost": 0.6219,
+   "in_play": false,
+   "pnl_per_contract": 0.3781,
+   "close_at": "2026-11-25 06:00",
+   "close_match": "s1-17",
+   "cluster": "s1-17",
+   "poly_same_minute": 0.605,
+   "poly_close": 0.605,
+   "clv_same_minute": -0.005,
+   "clv_same_minute_net": -0.0169,
+   "clv_close": -0.005,
+   "clv_close_net": -0.0169
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "polymarket",
+   "family": "3-2",
+   "team": "M80",
+   "side": "no",
+   "market": "will-m80-go-3-2-in-stage-1-of-the-pgl-major-singapore-2026",
+   "paid": 0.58,
+   "unit_cost": 0.5922,
+   "in_play": false,
+   "pnl_per_contract": 0.4078,
+   "close_at": "2026-11-25 06:00",
+   "close_match": "s1-16",
+   "cluster": "s1-16",
+   "poly_same_minute": 0.56,
+   "poly_close": 0.55,
+   "clv_same_minute": -0.02,
+   "clv_same_minute_net": -0.0322,
+   "clv_close": -0.03,
+   "clv_close_net": -0.0422
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "polymarket",
+   "family": "3-2",
+   "team": "NIP",
+   "side": "no",
+   "market": "will-ninjas-in-pyjamas-go-3-2-in-stage-1-of-the-pgl-major-singapore-2026",
+   "paid": 0.68,
+   "unit_cost": 0.6909,
+   "in_play": false,
+   "pnl_per_contract": 0.3091,
+   "close_at": "2026-11-25 10:30",
+   "close_match": "s1-22",
+   "cluster": "s1-22",
+   "poly_same_minute": 0.375,
+   "poly_close": 0.415,
+   "clv_same_minute": -0.305,
+   "clv_same_minute_net": -0.3159,
+   "clv_close": -0.265,
+   "clv_close_net": -0.2759
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "PVISION",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-PV",
+   "paid": 0.63,
+   "unit_cost": 0.647,
+   "in_play": false,
+   "pnl_per_contract": 0.353,
+   "close_at": "2026-11-25 06:55",
+   "close_match": "s1-18",
+   "cluster": "s1-18",
+   "poly_same_minute": 0.66,
+   "poly_close": 0.44,
+   "kalshi_last_trade_before_close": 0.63,
+   "clv_same_minute": 0.03,
+   "clv_same_minute_net": 0.013,
+   "clv_close": -0.19,
+   "clv_close_net": -0.207
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "HEROIC",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-HERO",
+   "paid": 0.6,
+   "unit_cost": 0.617,
+   "in_play": false,
+   "pnl_per_contract": -0.617,
+   "close_at": "2026-11-25 06:00",
+   "close_match": "s1-16",
+   "cluster": "s1-16",
+   "poly_same_minute": 0.665,
+   "poly_close": 0.64,
+   "kalshi_last_trade_before_close": 0.61,
+   "clv_same_minute": 0.065,
+   "clv_same_minute_net": 0.048,
+   "clv_close": 0.04,
+   "clv_close_net": 0.023
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "DENDELE",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-DEN",
+   "paid": 0.84,
+   "unit_cost": 0.85,
+   "in_play": false,
+   "pnl_per_contract": 0.15,
+   "close_at": "2026-11-25 07:55",
+   "close_match": "s1-21",
+   "cluster": "s1-21",
+   "poly_same_minute": 0.8634999999999999,
+   "poly_close": 0.911,
+   "kalshi_last_trade_before_close": 0.86,
+   "clv_same_minute": 0.0235,
+   "clv_same_minute_net": 0.0135,
+   "clv_close": 0.071,
+   "clv_close_net": 0.061
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "Wildcard",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-WC",
+   "paid": 0.59,
+   "unit_cost": 0.607,
+   "in_play": false,
+   "pnl_per_contract": 0.393,
+   "close_at": "2026-11-25 06:55",
+   "close_match": "s1-19",
+   "cluster": "s1-19",
+   "poly_same_minute": 0.64,
+   "poly_close": 0.515,
+   "kalshi_last_trade_before_close": 0.5,
+   "clv_same_minute": 0.05,
+   "clv_same_minute_net": 0.033,
+   "clv_close": -0.075,
+   "clv_close_net": -0.092
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "GOSH",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-GOSH",
+   "paid": 0.124,
+   "unit_cost": 0.132,
+   "in_play": false,
+   "pnl_per_contract": -0.132,
+   "close_at": "2026-11-25 10:06",
+   "close_match": "s1-23",
+   "cluster": "s1-23",
+   "poly_same_minute": 0.185,
+   "poly_close": 0.095,
+   "kalshi_last_trade_before_close": 0.11,
+   "clv_same_minute": 0.061,
+   "clv_same_minute_net": 0.053,
+   "clv_close": -0.029,
+   "clv_close_net": -0.037
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "FlyQuest",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-FLY",
+   "paid": 0.1,
+   "unit_cost": 0.107,
+   "in_play": false,
+   "pnl_per_contract": -0.107,
+   "close_at": "2026-11-25 08:00",
+   "close_match": "s1-20",
+   "cluster": "s1-20",
+   "poly_same_minute": 0.14500000000000002,
+   "poly_close": 0.14,
+   "kalshi_last_trade_before_close": 0.10999999999999999,
+   "clv_same_minute": 0.045,
+   "clv_same_minute_net": 0.038,
+   "clv_close": 0.04,
+   "clv_close_net": 0.033
+  },
+  {
+   "at": "2026-11-24T20:04:18.561978+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "Lynn Vision",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-LVG",
+   "paid": 0.61,
+   "unit_cost": 0.627,
+   "in_play": false,
+   "pnl_per_contract": -0.627,
+   "close_at": "2026-11-25 06:55",
+   "close_match": "s1-19",
+   "cluster": "s1-19",
+   "poly_same_minute": 0.6799999999999999,
+   "poly_close": 0.515,
+   "kalshi_last_trade_before_close": 0.61,
+   "clv_same_minute": 0.07,
+   "clv_same_minute_net": 0.053,
+   "clv_close": -0.095,
+   "clv_close_net": -0.112
+  },
+  {
+   "at": "2026-11-24T22:10:53.270455+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "Eternal Fire",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-EF",
+   "paid": 0.43,
+   "unit_cost": 0.448,
+   "in_play": false,
+   "pnl_per_contract": 0.552,
+   "close_at": "2026-11-25 06:00",
+   "close_match": "s1-17",
+   "cluster": "s1-17",
+   "poly_same_minute": 0.415,
+   "poly_close": 0.415,
+   "kalshi_last_trade_before_close": 0.5,
+   "clv_same_minute": -0.015,
+   "clv_same_minute_net": -0.033,
+   "clv_close": -0.015,
+   "clv_close_net": -0.033
+  },
+  {
+   "at": "2026-11-24T22:10:53.270455+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "M80",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-M80",
+   "paid": 0.49,
+   "unit_cost": 0.508,
+   "in_play": false,
+   "pnl_per_contract": 0.492,
+   "close_at": "2026-11-25 06:00",
+   "close_match": "s1-16",
+   "cluster": "s1-16",
+   "poly_same_minute": 0.43000000000000005,
+   "poly_close": 0.49,
+   "kalshi_last_trade_before_close": 0.44999999999999996,
+   "clv_same_minute": -0.06,
+   "clv_same_minute_net": -0.078,
+   "clv_close": 0.0,
+   "clv_close_net": -0.018
+  },
+  {
+   "at": "2026-11-25T09:44:38.911225+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": null,
+   "side": "yes",
+   "market": "KXCS2TOTALMAPS-26NOV250300DEN9Z-3",
+   "paid": 0.01,
+   "unit_cost": 0.011,
+   "in_play": true,
+   "pnl_per_contract": -0.011,
+   "cluster": "s1-21",
+   "bug": true
+  },
+  {
+   "at": "2026-11-25T09:44:38.911225+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": "9z",
+   "side": "no",
+   "market": "KXCS2SPREAD-26NOV250300DEN9Z-9Z2",
+   "paid": 0.01,
+   "unit_cost": 0.011,
+   "in_play": true,
+   "pnl_per_contract": -0.011,
+   "cluster": "s1-21",
+   "bug": true
+  },
+  {
+   "at": "2026-11-25T10:04:37.791159+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": null,
+   "side": "yes",
+   "market": "KXCS2TOTALMAPS-26NOV250300FLYIMP-3",
+   "paid": 0.85,
+   "unit_cost": 0.859,
+   "in_play": true,
+   "pnl_per_contract": -0.859,
+   "cluster": "s1-20",
+   "bug": false
+  },
+  {
+   "at": "2026-11-25T10:30:03.063204+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "FlyQuest",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-FLY",
+   "paid": 0.9555,
+   "unit_cost": 0.959,
+   "in_play": true,
+   "pnl_per_contract": 0.041,
+   "close_at": null,
+   "close_match": null,
+   "cluster": "settled-KXCS2QUALIFIERS-26PGLSGS2-FLY",
+   "poly_same_minute": 0.88,
+   "clv_same_minute": -0.0755,
+   "clv_same_minute_net": -0.079
+  },
+  {
+   "at": "2026-11-25T10:36:24.014823+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": "FlyQuest",
+   "side": "no",
+   "market": "KXCS2SPREAD-26NOV250300FLYIMP-FLY2",
+   "paid": 0.01,
+   "unit_cost": 0.011,
+   "in_play": true,
+   "pnl_per_contract": -0.011,
+   "cluster": "s1-20",
+   "bug": true
+  },
+  {
+   "at": "2026-11-25T10:55:03.197271+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": "GOSH",
+   "side": "yes",
+   "market": "KXCS2SPREAD-26NOV250530CWGOSH-GOSH2",
+   "paid": 0.01,
+   "unit_cost": 0.011,
+   "in_play": true,
+   "pnl_per_contract": -0.011,
+   "cluster": "s1-23",
+   "bug": true
+  },
+  {
+   "at": "2026-11-25T11:19:15.822236+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "NIP",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-NIP",
+   "paid": 0.9,
+   "unit_cost": 0.907,
+   "in_play": true,
+   "pnl_per_contract": 0.093,
+   "close_at": null,
+   "close_match": null,
+   "cluster": "settled-KXCS2QUALIFIERS-26PGLSGS2-NIP",
+   "poly_same_minute": 0.856,
+   "clv_same_minute": -0.044,
+   "clv_same_minute_net": -0.051
+  },
+  {
+   "at": "2026-11-26T06:31:01.523574+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "FaZe",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-FAZE",
+   "paid": 0.75,
+   "unit_cost": 0.764,
+   "in_play": true,
+   "pnl_per_contract": 0.236,
+   "close_at": null,
+   "close_match": null,
+   "cluster": "settled-KXCS2QUALIFIERS-26PGLSGS2-FAZE",
+   "poly_same_minute": 0.515,
+   "clv_same_minute": -0.235,
+   "clv_same_minute_net": -0.249
+  },
+  {
+   "at": "2026-11-26T06:34:57.860056+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": "Eternal Fire",
+   "side": "no",
+   "market": "KXCS2SPREAD-26NOV260100EFM80-EF2",
+   "paid": 0.94,
+   "unit_cost": 0.944,
+   "in_play": true,
+   "pnl_per_contract": 0.056,
+   "cluster": "s1-24",
+   "bug": false
+  },
+  {
+   "at": "2026-11-26T09:12:42.683262+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": "PVISION",
+   "side": "yes",
+   "market": "KXCS2SPREAD-26NOV260330PVLVG-PV2",
+   "paid": 0.49,
+   "unit_cost": 0.508,
+   "in_play": true,
+   "pnl_per_contract": 0.492,
+   "cluster": "s1-26",
+   "bug": false
+  },
+  {
+   "at": "2026-11-27T06:18:55.411645+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "HEROIC",
+   "side": "no",
+   "market": "KXCS2QUALIFIERS-26PGLSGS2-HERO",
+   "paid": 0.2928,
+   "unit_cost": 0.308,
+   "in_play": true,
+   "pnl_per_contract": 0.692,
+   "close_at": null,
+   "close_match": null,
+   "cluster": "settled-KXCS2QUALIFIERS-26PGLSGS2-HERO",
+   "poly_same_minute": 0.495,
+   "clv_same_minute": 0.2022,
+   "clv_same_minute_net": 0.187
+  },
+  {
+   "at": "2026-11-27T13:50:07.652606+00:00",
+   "venue": "kalshi",
+   "family": "maps",
+   "team": null,
+   "side": "yes",
+   "market": "KXCS2TOTALMAPS-26NOV270600100TM80-3",
+   "paid": 0.61,
+   "unit_cost": 0.627,
+   "in_play": true,
+   "pnl_per_contract": 0.373,
+   "cluster": "s1-32",
+   "bug": false
+  },
+  {
+   "at": "2026-11-30T06:39:36.058633+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "Nemiga",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS3-NEMI",
+   "paid": 0.85,
+   "unit_cost": 0.859,
+   "in_play": true,
+   "pnl_per_contract": 0.141,
+   "close_at": "2026-12-01 06:00",
+   "close_match": "s2-30",
+   "cluster": "s2-30",
+   "poly_same_minute": 0.79,
+   "poly_close": 0.555,
+   "kalshi_last_trade_before_close": 0.85,
+   "clv_same_minute": -0.06,
+   "clv_same_minute_net": -0.069,
+   "clv_close": -0.295,
+   "clv_close_net": -0.304
+  },
+  {
+   "at": "2026-11-30T14:46:27.780856+00:00",
+   "venue": "kalshi",
+   "family": "qualify",
+   "team": "100 Thieves",
+   "side": "yes",
+   "market": "KXCS2QUALIFIERS-26PGLSGS3-100T",
+   "paid": 0.499,
+   "unit_cost": 0.517,
+   "in_play": false,
+   "pnl_per_contract": 0.483,
+   "close_at": "2026-12-01 08:25",
+   "close_match": "s2-31",
+   "cluster": "s2-31",
+   "poly_same_minute": 0.265,
+   "poly_close": 0.705,
+   "kalshi_last_trade_before_close": 0.65,
+   "clv_same_minute": -0.234,
+   "clv_same_minute_net": -0.252,
+   "clv_close": 0.206,
+   "clv_close_net": 0.188
+  }
+ ],
+ "summary": {
+  "kalshi_qualify_all": {
+   "clv_same_minute": {
+    "n": 15,
+    "clusters": 13,
+    "mean_cents": -1.2,
+    "ci95_cents": [
+     -7.4,
+     4.1
+    ]
+   },
+   "clv_same_minute_net": {
+    "n": 15,
+    "clusters": 13,
+    "mean_cents": -2.5,
+    "ci95_cents": [
+     -8.7,
+     2.7
+    ]
+   },
+   "clv_close": {
+    "n": 11,
+    "clusters": 9,
+    "mean_cents": -3.1,
+    "ci95_cents": [
+     -11.3,
+     4.7
+    ]
+   },
+   "clv_close_net": {
+    "n": 11,
+    "clusters": 9,
+    "mean_cents": -4.5,
+    "ci95_cents": [
+     -12.6,
+     3.3
+    ]
+   },
+   "pnl_per_contract": {
+    "n": 15,
+    "clusters": 13,
+    "mean_cents": 14.3,
+    "ci95_cents": [
+     1.3,
+     30.5
+    ]
+   }
+  },
+  "kalshi_qualify_in_play": {
+   "clv_same_minute": {
+    "n": 5,
+    "clusters": 5,
+    "mean_cents": -4.2,
+    "ci95_cents": [
+     -16.2,
+     9.7
+    ]
+   },
+   "clv_same_minute_net": {
+    "n": 5,
+    "clusters": 5,
+    "mean_cents": -5.2,
+    "ci95_cents": [
+     -17.3,
+     8.5
+    ]
+   },
+   "clv_close": {
+    "n": 1
+   },
+   "clv_close_net": {
+    "n": 1
+   },
+   "pnl_per_contract": {
+    "n": 5,
+    "clusters": 5,
+    "mean_cents": 24.1,
+    "ci95_cents": [
+     8.2,
+     47.2
+    ]
+   }
+  },
+  "kalshi_qualify_control": {
+   "clv_same_minute": {
+    "n": 10,
+    "clusters": 8,
+    "mean_cents": 0.4,
+    "ci95_cents": [
+     -6.4,
+     4.5
+    ]
+   },
+   "clv_same_minute_net": {
+    "n": 10,
+    "clusters": 8,
+    "mean_cents": -1.1,
+    "ci95_cents": [
+     -7.9,
+     3.1
+    ]
+   },
+   "clv_close": {
+    "n": 10,
+    "clusters": 8,
+    "mean_cents": -0.5,
+    "ci95_cents": [
+     -6.9,
+     6.8
+    ]
+   },
+   "clv_close_net": {
+    "n": 10,
+    "clusters": 8,
+    "mean_cents": -1.9,
+    "ci95_cents": [
+     -8.4,
+     5.4
+    ]
+   },
+   "pnl_per_contract": {
+    "n": 10,
+    "clusters": 8,
+    "mean_cents": 9.4,
+    "ci95_cents": [
+     -5.2,
+     30.4
+    ]
+   }
+  },
+  "polymarket_reference": {
+   "clv_same_minute": {
+    "n": 3,
+    "clusters": 3,
+    "mean_cents": -11.0,
+    "ci95_cents": [
+     -30.5,
+     -0.5
+    ]
+   },
+   "clv_same_minute_net": {
+    "n": 3,
+    "clusters": 3,
+    "mean_cents": -12.2,
+    "ci95_cents": [
+     -31.6,
+     -1.7
+    ]
+   },
+   "clv_close": {
+    "n": 3,
+    "clusters": 3,
+    "mean_cents": -10.0,
+    "ci95_cents": [
+     -26.5,
+     -0.5
+    ]
+   },
+   "clv_close_net": {
+    "n": 3,
+    "clusters": 3,
+    "mean_cents": -11.2,
+    "ci95_cents": [
+     -27.6,
+     -1.7
+    ]
+   },
+   "pnl_per_contract": {
+    "n": 3,
+    "clusters": 3,
+    "mean_cents": 36.5,
+    "ci95_cents": [
+     30.9,
+     40.8
+    ]
+   }
+  }
+ }
+}

@@ -35,6 +35,9 @@ def test_webhook_retries_unacknowledged_events_after_restart(tmp_path, monkeypat
 
     monkeypatch.setattr(httpx.Client, "post", receiver)
     args = ["--once", "--price-on", "", "--post"]
+    # The first poll showing the finish holds it; the next poll that agrees reports it.
+    assert watch.main([*args, URL]) == 0
+    assert watch.load_checkpoint()["fixtures"][FINISHED.key]["status"] == "upcoming" and attempts == []
     assert watch.main([*args, URL]) == 0
     first = watch.load_checkpoint()
     assert first["fixtures"][FINISHED.key]["status"] == "end"
@@ -72,6 +75,9 @@ def test_changed_official_winner_posts_reprices_and_wakes_once(tmp_path, monkeyp
 
     monkeypatch.setattr(httpx.Client, "post", receiver)
     monkeypatch.setattr(watch, "run_pricer", reprice)
+    assert watch.main(["--post", URL, "--once"]) == 0  # the first poll showing the change holds it
+    capsys.readouterr()
+    assert posts == [] and reasons == []
     assert watch.main(["--post", URL, "--max-minutes", "0"]) == 0
     summary = json.loads(capsys.readouterr().out)
     assert summary["exit"] == "event"

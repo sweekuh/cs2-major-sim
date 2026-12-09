@@ -82,3 +82,25 @@ def test_committed_playoff_ratings_reproduce_market_champion_view():
     # The 3-2 seeds (G2/BetBoom/9z) are clear longshots.
     for name in ("G2", "BetBoom", "9z"):
         assert by_name[name] < 0.05
+
+
+def test_fit_jointly_respects_qf_market_overrides():
+    """Joint exact fit holds QF market_overrides fixed while hitting champion targets exactly."""
+    from engine.bracket import exact_bracket_distribution, exact_marginals
+
+    teams = _teams()
+    target = _target()
+    # Pin QF3 (2 vs 7) to 0.52 and QF4 (3 vs 6) to 0.58; fit must respect BOTH overrides AND targets.
+    overrides = {"2-7": 0.52, "3-6": 0.58}
+    fitted, diag = fit_champion_ratings(
+        teams, 40.0, target, market_overrides=overrides, max_iters=160, tol=1e-5
+    )
+    assert diag["converged"], diag
+    assert diag["max_err"] <= 1e-5
+
+    states = exact_bracket_distribution(teams, fitted, 40.0, market_overrides=overrides)
+    p_sf, _, p_ch = exact_marginals(states, [t.id for t in teams])
+    assert p_sf[2] == pytest.approx(0.52, abs=1e-12)
+    assert p_sf[3] == pytest.approx(0.58, abs=1e-12)
+    for tid, t in target.items():
+        assert p_ch[tid] == pytest.approx(t, abs=1e-5)

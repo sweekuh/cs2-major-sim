@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "event": "PGL Major Singapore 2026",
+    "stage_label": "Playoffs (Champions Stage)",
+    "seeds_confirmed": true,
+    "lock_at": "2026-12-10T09:00:00+00:00",
+    "spread": 40.0,
+    "sources": {
+      "pgl_playoffs": "https://news.pglesports.com/api/playoffsEndpoint",
+      "pgl_stage3": "https://news.pglesports.com/api/groupStageEndpoint?stage=3",
+      "polymarket_tag": "https://gamma-api.polymarket.com/events?tag_id=106580&closed=false"
+    },
+    "note": "Official Stage 3 Swiss seeding verified from PGL API (1v8+4v5 half vs 2v7+3v6 half). Ratings jointly calibrated via exact 128-state fit to live Polymarket Winner futures + open QF moneylines."
+  },
+  "seeds_confirmed": true,
+  "stage": {
+    "size": 8,
+    "number": 4,
+    "name": "Playoffs",
+    "format": "single_elim",
+    "qf_bo": 3,
+    "sf_bo": 3,
+    "gf_bo": 5
+  },
+  "schedule": [
+    {
+      "engine_label": "QF4",
+      "pgl_round": "Quarter Final Match 1",
+      "start": "2026-12-10T09:00:00+00:00",
+      "teams": [
+        "G2",
+        "NIP"
+      ],
+      "bo": 3
+    },
+    {
+      "engine_label": "QF3",
+      "pgl_round": "Quarter Final Match 2",
+      "start": "2026-12-10T12:00:00+00:00",
+      "teams": [
+        "FUT Esports",
+        "Natus Vincere"
+      ],
+      "bo": 3
+    },
+    {
+      "engine_label": "QF2",
+      "pgl_round": "Quarter Final Match 3",
+      "start": "2026-12-11T09:00:00+00:00",
+      "teams": [
+        "Vitality",
+        "The One"
+      ],
+      "bo": 3
+    },
+    {
+      "engine_label": "QF1",
+      "pgl_round": "Quarter Final Match 4",
+      "start": "2026-12-11T12:00:00+00:00",
+      "teams": [
+        "FURIA",
+        "Spirit"
+      ],
+      "bo": 3
+    }
+  ],
+  "market_snapshot": {
+    "observed_at": "2026-12-08T06:05:53+00:00",
+    "venue": "polymarket",
+    "champion_futures": {
+      "G2": 0.0455,
+      "FUT Esports": 0.1505,
+      "Spirit": 0.135,
+      "Vitality": 0.345,
+      "The One": 0.0155,
+      "FURIA": 0.205,
+      "NIP": 0.026,
+      "Natus Vincere": 0.1235
+    },
+    "qf_lines": [
+      {
+        "teams": [
+          "FUT Esports",
+          "Natus Vincere"
+        ],
+        "p_a": 0.515,
+        "volume_usd": 18814.4
+      },
+      {
+        "teams": [
+          "G2",
+          "NIP"
+        ],
+        "p_a": 0.575,
+        "volume_usd": 79606.75
+      }
+    ],
+    "reach_final": {
+      "G2": 0.192,
+      "FUT Esports": 0.365,
+      "Spirit": 0.235,
+      "Vitality": 0.495,
+      "The One": 0.037,
+      "FURIA": 0.245,
+      "Natus Vincere": 0.335
+    }
+  },
+  "teams": [
+    {
+      "seed": 1,
+      "name": "FURIA",
+      "rating": 60.0,
+      "stage3_record": "3-0",
+      "stage3_buchholz": 4
+    },
+    {
+      "seed": 2,
+      "name": "FUT Esports",
+      "rating": 56.21,
+      "stage3_record": "3-0",
+      "stage3_buchholz": 2
+    },
+    {
+      "seed": 3,
+      "name": "G2",
+      "rating": 47.95,
+      "stage3_record": "3-1",
+      "stage3_buchholz": 5
+    },
+    {
+      "seed": 4,
+      "name": "Vitality",
+      "rating": 61.93,
+      "stage3_record": "3-1",
+      "stage3_buchholz": 1
+    },
+    {
+      "seed": 5,
+      "name": "The One",
+      "rating": 45.63,
+      "stage3_record": "3-1",
+      "stage3_buchholz": -1
+    },
+    {
+      "seed": 6,
+      "name": "NIP",
+      "rating": 46.2,
+      "stage3_record": "3-2",
+      "stage3_buchholz": 1
+    },
+    {
+      "seed": 7,
+      "name": "Natus Vincere",
+      "rating": 54.73,
+      "stage3_record": "3-2",
+      "stage3_buchholz": 1
+    },
+    {
+      "seed": 8,
+      "name": "Spirit",
+      "rating": 57.46,
+      "stage3_record": "3-2",
+      "stage3_buchholz": -1
+    }
+  ]
+}

@@ -100,3 +100,51 @@ def test_optimizer_is_deterministic():
     b = optimize_playoffs(res, teams)
     assert a.recommended == b.recommended
     assert a.ballot_points == b.ballot_points
+
+
+def test_ballot_coin_breaks_opposite_half_sf_tie_by_challenges():
+    """When Champion is in SF1, both SF2 choices tie identically on P(all 3).
+
+    Seed 1 is the dominant champion; in the opposite half (SF2: QF3=2v7 vs QF4=3v6),
+    seed 3 is much stronger than seed 2. Both SF2=2 and SF2=3 give identical P(all 3),
+    so ballot_coin MUST break the tie in favor of seed 3 (higher E[challenges]), NOT
+    seed 2 (earlier in seed enumeration order).
+    """
+    from engine.bracket import exact_bracket_distribution
+    from engine.playoff_optimizer import optimize_playoffs_exact
+
+    teams = _teams({1: 75, 4: 55, 5: 50, 8: 50, 2: 50, 7: 45, 3: 72, 6: 45})
+    states = exact_bracket_distribution(teams, None, 40.0)
+    exact = optimize_playoffs_exact(states, teams)
+    assert exact.ballot_coin.champion == 1
+    assert exact.ballot_coin.sf[1] == 3  # seed 3 beats seed 2 in SF2
+    assert exact.ballot_challenges.sf[1] == 3
+    assert exact.ballot_gold.sf[1] == 3
+
+    # Verify the tie actually exists on p_coin and that seed 3 strictly wins on e_challenges.
+    tied_alt = PlayoffBallot(exact.ballot_coin.qf, (1, 2), 1)
+    assert exact.scores[exact.ballot_coin].p_coin == pytest.approx(exact.scores[tied_alt].p_coin, abs=1e-12)
+    assert exact.scores[exact.ballot_coin].e_challenges > exact.scores[tied_alt].e_challenges + 0.05
+
+    # MC optimizer must also break the exact tie in favor of seed 3.
+    res = run_playoff_mc(teams, None, 40.0, 8000, seed=5)
+    mc_opt = optimize_playoffs(res, teams)
+    assert mc_opt.ballot_coin.champion == 1
+    assert mc_opt.ballot_coin.sf[1] == 3
+
+
+def test_exact_optimizer_scores_sum_to_valid_probabilities():
+    from engine.bracket import exact_bracket_distribution
+    from engine.playoff_optimizer import optimize_playoffs_exact
+
+    teams = _teams({1: 75, 2: 65, 3: 60, 4: 80, 5: 45, 6: 48, 7: 62, 8: 70})
+    states = exact_bracket_distribution(teams, None, 40.0)
+    assert sum(p for p, _ in states) == pytest.approx(1.0, abs=1e-12)
+    out = optimize_playoffs_exact(states, teams)
+    assert len(out.scores) == 128
+    assert sum(out.p_sf.values()) == pytest.approx(4.0, abs=1e-12)
+    assert sum(out.p_gf.values()) == pytest.approx(2.0, abs=1e-12)
+    assert sum(out.p_champ.values()) == pytest.approx(1.0, abs=1e-12)
+    sc = out.scores[out.ballot_challenges]
+    assert sc.p_coin <= sc.p_ge2_challenges <= 1.0
+    assert 0.0 <= sc.e_challenges <= 3.0

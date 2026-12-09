@@ -38,7 +38,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from engine.bracket import QF_LABELS, QF_SEEDS, SF_LABELS
+from engine.bracket import QF_LABELS, QF_SEEDS, SF_LABELS, exact_marginals
 from engine.teams import Team
 
 # Round weights (later rounds weigh more) — [INFERRED] editable defaults (PLAY-02).
@@ -196,6 +196,35 @@ def p_coin(
     return float(np.mean(coin)) if coin.size else 0.0
 
 
+def _challenge_metrics(
+    ballot: PlayoffBallot,
+    matrices: dict[str, dict[int, np.ndarray]],
+    *,
+    tier_qf: int = TIER_QF,
+    tier_sf: int = TIER_SF,
+    tier_gf: int = TIER_GF,
+) -> tuple[float, float, float]:
+    """Return ``(p_coin, e_challenges, p_ge2_challenges)`` for ``ballot`` over the MC sample.
+
+    CS2 Major Playoff Pick'Em awards 3 separate binary challenges:
+      c1 = (>=2 QF correct), c2 = (>=1 SF correct), c3 = (champion correct).
+    ``p_coin`` is P(c1 & c2 & c3), ``e_challenges`` is E[c1 + c2 + c3] in [0, 3],
+    and ``p_ge2_challenges`` is P(c1 + c2 + c3 >= 2).
+    """
+    qf_c, sf_c, gf_c = _per_sim_correct(ballot, matrices)
+    if not qf_c.size:
+        return 0.0, 0.0, 0.0
+    c1 = (qf_c >= tier_qf).astype(np.int64)
+    c2 = (sf_c >= tier_sf).astype(np.int64)
+    c3 = (gf_c >= tier_gf).astype(np.int64)
+    total = c1 + c2 + c3
+    return (
+        float(np.mean(total == 3)),
+        float(np.mean(total)),
+        float(np.mean(total >= 2)),
+    )
+
+
 def _tier_probs(
     ballot: PlayoffBallot, matrices: dict[str, dict[int, np.ndarray]]
 ) -> tuple[float, float, float]:
@@ -206,6 +235,154 @@ def _tier_probs(
         float(np.mean(qf_c >= TIER_QF)),
         float(np.mean(sf_c >= TIER_SF)),
         float(np.sum(gf_c) / n),
+    )
+
+
+_TIE_EPS = 1e-12
+
+
+@dataclass(frozen=True)
+class ExactBallotScore:
+    """Exact 128-state analytical metrics for one 7-pick playoff ballot."""
+
+    ballot: PlayoffBallot
+    e_points: float
+    p_coin: float
+    e_challenges: float
+    p_ge2_challenges: float
+    tier_qf: float
+    tier_sf: float
+    tier_gf: float
+
+
+def score_ballot_exact(
+    ballot: PlayoffBallot,
+    states: list[tuple[float, dict[str, int]]],
+    *,
+    w_qf: float = W_QF,
+    w_sf: float = W_SF,
+    w_gf: float = W_GF,
+    tier_qf: int = TIER_QF,
+    tier_sf: int = TIER_SF,
+    tier_gf: int = TIER_GF,
+) -> ExactBallotScore:
+    """Score one 7-pick ballot analytically over the exact 128-state bracket distribution."""
+    b_qf = ballot.qf
+    b_sf = ballot.sf
+    b_gf = ballot.champion
+    ep = 0.0
+    t_qf = 0.0
+    t_sf = 0.0
+    t_gf = 0.0
+    p_all3 = 0.0
+    p_ge2 = 0.0
+    for prob, winners in states:
+        if prob == 0.0:
+            continue
+        q_hits = (
+            (b_qf[0] == winners["QF1"])
+            + (b_qf[1] == winners["QF2"])
+            + (b_qf[2] == winners["QF3"])
+            + (b_qf[3] == winners["QF4"])
+        )
+        s_hits = (b_sf[0] == winners["SF1"]) + (b_sf[1] == winners["SF2"])
+        g_hit = int(b_gf == winners["GF"])
+        ep += prob * (w_qf * q_hits + w_sf * s_hits + w_gf * g_hit)
+        c1 = int(q_hits >= tier_qf)
+        c2 = int(s_hits >= tier_sf)
+        c3 = int(g_hit >= tier_gf)
+        t_qf += prob * c1
+        t_sf += prob * c2
+        t_gf += prob * c3
+        tot = c1 + c2 + c3
+        if tot == 3:
+            p_all3 += prob
+        if tot >= 2:
+            p_ge2 += prob
+    return ExactBallotScore(
+        ballot=ballot,
+        e_points=ep,
+        p_coin=p_all3,
+        e_challenges=t_qf + t_sf + t_gf,
+        p_ge2_challenges=p_ge2,
+        tier_qf=t_qf,
+        tier_sf=t_sf,
+        tier_gf=t_gf,
+    )
+
+
+@dataclass(frozen=True)
+class ExactPlayoffOptimizerOutput:
+    """Exact 128-state optimal ballots across all four playoff Pick'Em objectives."""
+
+    ballot_points: PlayoffBallot
+    ballot_coin: PlayoffBallot
+    ballot_challenges: PlayoffBallot
+    ballot_gold: PlayoffBallot
+    scores: dict[PlayoffBallot, ExactBallotScore]
+    max_points: float
+    p_sf: dict[int, float]
+    p_gf: dict[int, float]
+    p_champ: dict[int, float]
+
+    def top(self, objective: str = "e_challenges", k: int = 5) -> list[ExactBallotScore]:
+        """Return the top ``k`` ballots sorted by ``objective`` with deterministic tie-breakers."""
+        return sorted(
+            self.scores.values(),
+            key=lambda s: (
+                getattr(s, objective),
+                s.e_challenges,
+                s.p_ge2_challenges,
+                s.e_points,
+                s.p_coin,
+            ),
+            reverse=True,
+        )[:k]
+
+
+def optimize_playoffs_exact(
+    states: list[tuple[float, dict[str, int]]],
+    teams: list[Team],
+    *,
+    w_qf: float = W_QF,
+    w_sf: float = W_SF,
+    w_gf: float = W_GF,
+) -> ExactPlayoffOptimizerOutput:
+    """Enumerate all 128 consistent brackets and find exact optima for all four objectives.
+
+    Breaks exact ties on ``p_coin`` (which ALWAYS occur across the opposite-half SF pick whenever
+    the champion is in the other half) by ``(e_challenges, p_ge2_challenges, e_points)`` instead
+    of arbitrary seed order.
+    """
+    ids = [t.id for t in teams]
+    p_sf, p_gf, p_ch = exact_marginals(states, ids)
+    ballots = enumerate_ballots(teams)
+    scored = [score_ballot_exact(b, states, w_qf=w_qf, w_sf=w_sf, w_gf=w_gf) for b in ballots]
+    scores = {s.ballot: s for s in scored}
+
+    def _pick(primary: str) -> PlayoffBallot:
+        best = scored[0]
+        best_val = getattr(best, primary)
+        best_tie = (best.e_challenges, best.p_ge2_challenges, best.e_points, best.p_coin)
+        for s in scored[1:]:
+            v = getattr(s, primary)
+            tie = (s.e_challenges, s.p_ge2_challenges, s.e_points, s.p_coin)
+            if v > best_val + _TIE_EPS or (abs(v - best_val) <= _TIE_EPS and tie > best_tie):
+                best = s
+                best_val = v
+                best_tie = tie
+        return best.ballot
+
+    return ExactPlayoffOptimizerOutput(
+        ballot_points=_pick("e_points"),
+        ballot_coin=_pick("p_coin"),
+        ballot_challenges=_pick("e_challenges"),
+        ballot_gold=_pick("p_ge2_challenges"),
+        scores=scores,
+        max_points=4 * w_qf + 2 * w_sf + w_gf,
+        p_sf=p_sf,
+        p_gf=p_gf,
+        p_champ=p_ch,
     )
 
 
@@ -268,13 +445,19 @@ def optimize_playoffs(
 
     best_points, best_points_val = None, float("-inf")
     best_coin, best_coin_val = None, float("-inf")
+    best_coin_tie = (float("-inf"), float("-inf"), float("-inf"))
     for b in ballots:
         ep = e_points(b, marginals, w_qf=w_qf, w_sf=w_sf, w_gf=w_gf)
-        if ep > best_points_val:
+        if ep > best_points_val + _TIE_EPS:
             best_points, best_points_val = b, ep
-        pc = p_coin(b, matrices)
-        if pc > best_coin_val:
-            best_coin, best_coin_val = b, pc
+        pc, ec, p2 = _challenge_metrics(b, matrices)
+        tie = (ec, p2, ep)
+        # P(coin) is blind to the opposite-half SF pick (if champion wins, >=1 SF is already met),
+        # so ties on P(coin) MUST break by E[challenges], then P(>=2 challenges), then E[points].
+        if pc > best_coin_val + _TIE_EPS or (
+            abs(pc - best_coin_val) <= _TIE_EPS and tie > best_coin_tie
+        ):
+            best_coin, best_coin_val, best_coin_tie = b, pc, tie
 
     assert best_points is not None and best_coin is not None  # 128 ballots — always non-empty
     # The RECOMMENDED ballot is the E[points]-optimal one; report ITS coin/tier odds + champion.

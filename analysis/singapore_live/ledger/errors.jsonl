@@ -1,2 +1,7 @@
 {"at": "2026-11-25T08:05:57.881167+00:00", "where": "repeat_start", "key": "s1-21"}
 {"at": "2026-11-25T08:25:12.925343+00:00", "where": "repeat_start", "key": "s1-20"}
+{"at": "2026-12-01T08:12:50.132952+00:00", "where": "overlay", "error": "bo3.gg overlay failed: ReadTimeout"}
+{"at": "2026-12-01T11:10:59.722498+00:00", "where": "overlay", "error": "bo3.gg overlay failed: ReadTimeout"}
+{"at": "2026-12-01T11:12:45.348155+00:00", "where": "overlay", "error": "bo3.gg overlay failed: ReadTimeout"}
+{"at": "2026-12-01T12:37:08.941497+00:00", "where": "overlay", "error": "bo3.gg overlay failed: ReadTimeout"}
+{"at": "2026-12-01T14:12:20.269389+00:00", "where": "overlay", "error": "bo3.gg overlay failed: ReadTimeout"}
