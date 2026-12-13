@@ -4,6 +4,9 @@ The app opens on the **PGL Singapore 2026 Stage 1** forecast. The first match st
 **Monday, November 23 at 8:00 p.m. Pacific** (November 24 at noon in Singapore).
 The [standalone card](public/index.html) opens directly in a browser.
 
+The [Singapore FACEIT study](analysis/singapore_kalshi/review/faceit/README.md)
+checks whether recent public play and shared lobbies predicted map wins or the opening veto.
+
 ## Quickstart
 
 ```bash

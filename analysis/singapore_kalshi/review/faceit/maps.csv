@@ -1,0 +1,202 @@
+day,stage,team_a,team_b,number,map,winner
+2026-11-24,1,HEROIC,Imperial,1,mirage,Imperial
+2026-11-24,1,9z,Lynn Vision,1,inferno,Lynn Vision
+2026-11-24,1,M80,Ninjas in Pyjamas,1,mirage,Ninjas in Pyjamas
+2026-11-24,1,100 Thieves,Chinggis Warriors,1,dust2,100 Thieves
+2026-11-24,1,BC.Game,Liquid,1,nuke,Liquid
+2026-11-24,1,DENDELE,PARIVISION,1,ancient,PARIVISION
+2026-11-24,1,FaZe,Wildcard,1,nuke,Wildcard
+2026-11-24,1,Eternal Fire,FlyQuest,1,dust2,FlyQuest
+2026-11-24,1,Lynn Vision,Ninjas in Pyjamas,1,ancient,Ninjas in Pyjamas
+2026-11-24,1,Chinggis Warriors,HEROIC,1,nuke,HEROIC
+2026-11-24,1,100 Thieves,Imperial,1,nuke,Imperial
+2026-11-24,1,9z,M80,1,mirage,M80
+2026-11-24,1,FlyQuest,PARIVISION,1,dust2,FlyQuest
+2026-11-24,1,DENDELE,Eternal Fire,1,anubis,Eternal Fire
+2026-11-24,1,BC.Game,FaZe,1,mirage,FaZe
+2026-11-24,1,Liquid,Wildcard,1,mirage,Liquid
+2026-11-25,1,HEROIC,M80,1,inferno,M80
+2026-11-25,1,100 Thieves,Eternal Fire,1,mirage,Eternal Fire
+2026-11-25,1,FaZe,PARIVISION,1,anubis,PARIVISION
+2026-11-25,1,Lynn Vision,Wildcard,1,dust2,Lynn Vision
+2026-11-25,1,FlyQuest,Imperial,1,dust2,FlyQuest
+2026-11-25,1,FlyQuest,Imperial,2,cache,FlyQuest
+2026-11-25,1,9z,DENDELE,1,mirage,9z
+2026-11-25,1,9z,DENDELE,2,cache,9z
+2026-11-25,1,Liquid,Ninjas in Pyjamas,1,inferno,Ninjas in Pyjamas
+2026-11-25,1,Liquid,Ninjas in Pyjamas,2,ancient,Ninjas in Pyjamas
+2026-11-25,1,BC.Game,Chinggis Warriors,1,ancient,Chinggis Warriors
+2026-11-25,1,BC.Game,Chinggis Warriors,2,dust2,BC.Game
+2026-11-25,1,BC.Game,Chinggis Warriors,3,nuke,Chinggis Warriors
+2026-11-26,1,Eternal Fire,M80,1,dust2,M80
+2026-11-26,1,Eternal Fire,M80,2,anubis,Eternal Fire
+2026-11-26,1,Eternal Fire,M80,3,cache,Eternal Fire
+2026-11-26,1,FaZe,HEROIC,1,mirage,HEROIC
+2026-11-26,1,FaZe,HEROIC,2,ancient,FaZe
+2026-11-26,1,FaZe,HEROIC,3,nuke,HEROIC
+2026-11-26,1,Lynn Vision,PARIVISION,1,ancient,PARIVISION
+2026-11-26,1,Lynn Vision,PARIVISION,2,dust2,PARIVISION
+2026-11-26,1,100 Thieves,9z,1,nuke,9z
+2026-11-26,1,100 Thieves,9z,2,dust2,100 Thieves
+2026-11-26,1,100 Thieves,9z,3,ancient,100 Thieves
+2026-11-26,1,Imperial,Liquid,1,anubis,Liquid
+2026-11-26,1,Imperial,Liquid,2,cache,Liquid
+2026-11-26,1,Chinggis Warriors,Wildcard,1,dust2,Wildcard
+2026-11-26,1,Chinggis Warriors,Wildcard,2,cache,Chinggis Warriors
+2026-11-26,1,Chinggis Warriors,Wildcard,3,nuke,Wildcard
+2026-11-27,1,HEROIC,Lynn Vision,1,nuke,Lynn Vision
+2026-11-27,1,HEROIC,Lynn Vision,2,dust2,Lynn Vision
+2026-11-27,1,Imperial,Wildcard,1,dust2,Imperial
+2026-11-27,1,Imperial,Wildcard,2,mirage,Wildcard
+2026-11-27,1,Imperial,Wildcard,3,cache,Imperial
+2026-11-27,1,100 Thieves,M80,1,dust2,100 Thieves
+2026-11-27,1,100 Thieves,M80,2,inferno,M80
+2026-11-27,1,100 Thieves,M80,3,mirage,100 Thieves
+2026-11-28,2,FUT,FlyQuest,1,cache,FUT
+2026-11-28,2,Lynn Vision,The MongolZ,1,inferno,The MongolZ
+2026-11-28,2,Astralis,Imperial,1,inferno,Astralis
+2026-11-28,2,Nemiga,Ninjas in Pyjamas,1,mirage,Ninjas in Pyjamas
+2026-11-28,2,G2,Liquid,1,mirage,G2
+2026-11-28,2,1win,Eternal Fire,1,cache,1win
+2026-11-28,2,Natus Vincere,PARIVISION,1,ancient,Natus Vincere
+2026-11-28,2,100 Thieves,MIBR,1,cache,100 Thieves
+2026-11-28,2,G2,Ninjas in Pyjamas,1,ancient,G2
+2026-11-28,2,Lynn Vision,Nemiga,1,ancient,Nemiga
+2026-11-28,2,1win,The MongolZ,1,mirage,1win
+2026-11-28,2,Eternal Fire,Liquid,1,anubis,Liquid
+2026-11-28,2,100 Thieves,FUT,1,cache,FUT
+2026-11-28,2,Imperial,MIBR,1,mirage,MIBR
+2026-11-28,2,Astralis,Natus Vincere,1,ancient,Astralis
+2026-11-28,2,FlyQuest,PARIVISION,1,inferno,FlyQuest
+2026-11-29,2,100 Thieves,Nemiga,1,nuke,Nemiga
+2026-11-29,2,MIBR,Ninjas in Pyjamas,1,nuke,Ninjas in Pyjamas
+2026-11-29,2,Liquid,Natus Vincere,1,mirage,Natus Vincere
+2026-11-29,2,FlyQuest,The MongolZ,1,inferno,The MongolZ
+2026-11-29,2,1win,G2,1,dust2,G2
+2026-11-29,2,1win,G2,2,inferno,G2
+2026-11-29,2,Eternal Fire,Lynn Vision,1,ancient,Eternal Fire
+2026-11-29,2,Eternal Fire,Lynn Vision,2,dust2,Eternal Fire
+2026-11-29,2,Astralis,FUT,1,dust2,FUT
+2026-11-29,2,Astralis,FUT,2,mirage,FUT
+2026-11-29,2,Imperial,PARIVISION,1,dust2,Imperial
+2026-11-29,2,Imperial,PARIVISION,2,cache,PARIVISION
+2026-11-29,2,Imperial,PARIVISION,3,inferno,PARIVISION
+2026-11-30,2,1win,Nemiga,1,ancient,Nemiga
+2026-11-30,2,1win,Nemiga,2,cache,1win
+2026-11-30,2,1win,Nemiga,3,dust2,1win
+2026-11-30,2,Liquid,MIBR,1,cache,MIBR
+2026-11-30,2,Liquid,MIBR,2,anubis,MIBR
+2026-11-30,2,Astralis,The MongolZ,1,inferno,Astralis
+2026-11-30,2,Astralis,The MongolZ,2,ancient,The MongolZ
+2026-11-30,2,Astralis,The MongolZ,3,cache,Astralis
+2026-11-30,2,Eternal Fire,FlyQuest,1,ancient,FlyQuest
+2026-11-30,2,Eternal Fire,FlyQuest,2,inferno,Eternal Fire
+2026-11-30,2,Eternal Fire,FlyQuest,3,anubis,FlyQuest
+2026-11-30,2,Natus Vincere,Ninjas in Pyjamas,1,inferno,Natus Vincere
+2026-11-30,2,Natus Vincere,Ninjas in Pyjamas,2,mirage,Ninjas in Pyjamas
+2026-11-30,2,Natus Vincere,Ninjas in Pyjamas,3,ancient,Ninjas in Pyjamas
+2026-11-30,2,100 Thieves,PARIVISION,1,inferno,100 Thieves
+2026-11-30,2,100 Thieves,PARIVISION,2,dust2,100 Thieves
+2026-12-01,2,MIBR,Nemiga,1,anubis,Nemiga
+2026-12-01,2,MIBR,Nemiga,2,ancient,Nemiga
+2026-12-01,2,100 Thieves,FlyQuest,1,cache,100 Thieves
+2026-12-01,2,100 Thieves,FlyQuest,2,dust2,FlyQuest
+2026-12-01,2,100 Thieves,FlyQuest,3,ancient,100 Thieves
+2026-12-01,2,Natus Vincere,The MongolZ,1,cache,The MongolZ
+2026-12-01,2,Natus Vincere,The MongolZ,2,nuke,Natus Vincere
+2026-12-01,2,Natus Vincere,The MongolZ,3,inferno,Natus Vincere
+2026-12-02,3,100 Thieves,Falcons,1,cache,Falcons
+2026-12-02,3,100 Thieves,Falcons,2,mirage,100 Thieves
+2026-12-02,3,100 Thieves,Falcons,3,nuke,Falcons
+2026-12-02,3,BETBOOM,Nemiga,1,inferno,BETBOOM
+2026-12-02,3,BETBOOM,Nemiga,2,nuke,Nemiga
+2026-12-02,3,BETBOOM,Nemiga,3,dust2,Nemiga
+2026-12-02,3,Astralis,Spirit,1,ancient,Spirit
+2026-12-02,3,Astralis,Spirit,2,mirage,Spirit
+2026-12-02,3,FUT,MOUZ,1,ancient,FUT
+2026-12-02,3,FUT,MOUZ,2,mirage,FUT
+2026-12-02,3,G2,Vitality,1,mirage,Vitality
+2026-12-02,3,G2,Vitality,2,dust2,G2
+2026-12-02,3,G2,Vitality,3,inferno,G2
+2026-12-02,3,Legacy,Natus Vincere,1,ancient,Natus Vincere
+2026-12-02,3,Legacy,Natus Vincere,2,mirage,Natus Vincere
+2026-12-02,3,FURIA,Ninjas in Pyjamas,1,ancient,FURIA
+2026-12-02,3,FURIA,Ninjas in Pyjamas,2,inferno,FURIA
+2026-12-02,3,1win,Aurora,1,cache,1win
+2026-12-02,3,1win,Aurora,2,anubis,1win
+2026-12-03,3,Nemiga,Spirit,1,cache,Spirit
+2026-12-03,3,Nemiga,Spirit,2,nuke,Spirit
+2026-12-03,3,100 Thieves,MOUZ,1,dust2,MOUZ
+2026-12-03,3,100 Thieves,MOUZ,2,mirage,100 Thieves
+2026-12-03,3,100 Thieves,MOUZ,3,inferno,MOUZ
+2026-12-03,3,FUT,G2,1,dust2,FUT
+2026-12-03,3,FUT,G2,2,mirage,FUT
+2026-12-03,3,BETBOOM,Legacy,1,cache,Legacy
+2026-12-03,3,BETBOOM,Legacy,2,nuke,BETBOOM
+2026-12-03,3,BETBOOM,Legacy,3,ancient,Legacy
+2026-12-03,3,1win,Falcons,1,mirage,1win
+2026-12-03,3,1win,Falcons,2,anubis,1win
+2026-12-03,3,Astralis,Vitality,1,cache,Vitality
+2026-12-03,3,Astralis,Vitality,2,dust2,Vitality
+2026-12-03,3,FURIA,Natus Vincere,1,ancient,Natus Vincere
+2026-12-03,3,FURIA,Natus Vincere,2,inferno,FURIA
+2026-12-03,3,FURIA,Natus Vincere,3,mirage,FURIA
+2026-12-03,3,Aurora,Ninjas in Pyjamas,1,mirage,Ninjas in Pyjamas
+2026-12-03,3,Aurora,Ninjas in Pyjamas,2,dust2,Aurora
+2026-12-03,3,Aurora,Ninjas in Pyjamas,3,nuke,Ninjas in Pyjamas
+2026-12-04,3,MOUZ,Nemiga,1,ancient,MOUZ
+2026-12-04,3,MOUZ,Nemiga,2,nuke,Nemiga
+2026-12-04,3,MOUZ,Nemiga,3,dust2,MOUZ
+2026-12-04,3,G2,Legacy,1,mirage,Legacy
+2026-12-04,3,G2,Legacy,2,inferno,G2
+2026-12-04,3,G2,Legacy,3,dust2,G2
+2026-12-04,3,Natus Vincere,Vitality,1,inferno,Vitality
+2026-12-04,3,Natus Vincere,Vitality,2,anubis,Natus Vincere
+2026-12-04,3,Natus Vincere,Vitality,3,cache,Vitality
+2026-12-04,3,Falcons,Ninjas in Pyjamas,1,ancient,Ninjas in Pyjamas
+2026-12-04,3,Falcons,Ninjas in Pyjamas,2,dust2,Ninjas in Pyjamas
+2026-12-04,3,FUT,Spirit,1,dust2,FUT
+2026-12-04,3,FUT,Spirit,2,cache,Spirit
+2026-12-04,3,FUT,Spirit,3,anubis,FUT
+2026-12-04,3,Astralis,BETBOOM,1,mirage,Astralis
+2026-12-04,3,Astralis,BETBOOM,2,cache,BETBOOM
+2026-12-04,3,Astralis,BETBOOM,3,dust2,BETBOOM
+2026-12-04,3,1win,FURIA,1,cache,FURIA
+2026-12-04,3,1win,FURIA,2,dust2,FURIA
+2026-12-04,3,100 Thieves,Aurora,1,nuke,Aurora
+2026-12-04,3,100 Thieves,Aurora,2,dust2,Aurora
+2026-12-05,3,Ninjas in Pyjamas,Vitality,1,dust2,Vitality
+2026-12-05,3,Ninjas in Pyjamas,Vitality,2,nuke,Vitality
+2026-12-05,3,Legacy,Nemiga,1,mirage,Legacy
+2026-12-05,3,Legacy,Nemiga,2,ancient,Legacy
+2026-12-05,3,1win,MOUZ,1,inferno,MOUZ
+2026-12-05,3,1win,MOUZ,2,cache,1win
+2026-12-05,3,1win,MOUZ,3,dust2,1win
+2026-12-05,3,BETBOOM,Natus Vincere,1,mirage,Natus Vincere
+2026-12-05,3,BETBOOM,Natus Vincere,2,ancient,Natus Vincere
+2026-12-05,3,G2,Spirit,1,nuke,G2
+2026-12-05,3,G2,Spirit,2,ancient,G2
+2026-12-05,3,Aurora,Falcons,1,dust2,Aurora
+2026-12-05,3,Aurora,Falcons,2,inferno,Falcons
+2026-12-05,3,Aurora,Falcons,3,cache,Aurora
+2026-12-06,3,Legacy,Ninjas in Pyjamas,1,inferno,Legacy
+2026-12-06,3,Legacy,Ninjas in Pyjamas,2,ancient,Ninjas in Pyjamas
+2026-12-06,3,Legacy,Ninjas in Pyjamas,3,mirage,Ninjas in Pyjamas
+2026-12-06,3,Aurora,Natus Vincere,1,dust2,Natus Vincere
+2026-12-06,3,Aurora,Natus Vincere,2,mirage,Natus Vincere
+2026-12-06,3,MOUZ,Spirit,1,ancient,MOUZ
+2026-12-06,3,MOUZ,Spirit,2,mirage,Spirit
+2026-12-06,3,MOUZ,Spirit,3,dust2,Spirit
+2026-12-10,4,G2,Ninjas in Pyjamas,1,nuke,G2
+2026-12-10,4,G2,Ninjas in Pyjamas,2,anubis,G2
+2026-12-10,4,FUT,Natus Vincere,1,ancient,Natus Vincere
+2026-12-10,4,FUT,Natus Vincere,2,dust2,Natus Vincere
+2026-12-11,4,1win,Vitality,1,cache,1win
+2026-12-11,4,1win,Vitality,2,inferno,1win
+2026-12-11,4,FURIA,Spirit,1,ancient,Spirit
+2026-12-11,4,FURIA,Spirit,2,dust2,FURIA
+2026-12-11,4,FURIA,Spirit,3,mirage,FURIA
+2026-12-12,4,G2,Natus Vincere,1,mirage,Natus Vincere
+2026-12-12,4,G2,Natus Vincere,2,dust2,Natus Vincere
+2026-12-12,4,1win,FURIA,1,cache,FURIA
+2026-12-12,4,1win,FURIA,2,dust2,FURIA
