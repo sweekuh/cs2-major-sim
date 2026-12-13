@@ -7,6 +7,7 @@ import re
 import sqlite3
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
+from time import time_ns
 
 import httpx
 import numpy as np
@@ -14,10 +15,12 @@ import numpy as np
 from .model import HERE, SIZE, D, ceiling, fit, forecast, name, walk
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
+PGL = "https://news.pglesports.com/api/"
 MATCHES = "https://api.bo3.gg/api/v1/matches"
 SERIES = ("KXCS2GAME", "KXCS2GAMES", "KXCSGOGAME")
 TOURNAMENTS = (6269, 6268, 4226)
 LEDGER = HERE / "paper.sqlite3"
+PLAYOFF_FEED_MAX_AGE = timedelta(seconds=75)
 
 
 def now():
@@ -30,22 +33,86 @@ def get(client, url, **params):
     return r.json()
 
 
+def pgl_stage(client, stage):
+    if stage == 4:
+        return get(client, PGL + "playoffsEndpoint")
+    return get(client, PGL + "groupStageEndpoint", stage=stage)
+
+
+def pgl_start(match):
+    if match["timeZone"] != "SGT":
+        raise ValueError("Review PGL fixture time zone")
+    start = datetime.strptime(f"{match['date']} {match['time']}", "%d.%m.%Y %H:%M")
+    return start.replace(tzinfo=timezone(timedelta(hours=8)))
+
+
+def official_matches(client, rows):
+    """Join within the same tournament stage and time window, including playoff rematches."""
+    result = {}
+    for stage, event in enumerate((*TOURNAMENTS, TOURNAMENTS[-1]), 1):
+        candidates = [(mid, row) for mid, row in rows.items() if row["event"] == event]
+        if not candidates:
+            continue
+        for match in pgl_stage(client, stage):
+            if not match["leftTeam"] or not match["rightTeam"]:
+                continue
+            pair = {name(match["leftTeam"]), name(match["rightTeam"])}
+            start = pgl_start(match)
+            for mid, row in candidates:
+                if pair != set(row["teams"]) or abs(
+                    start - datetime.fromisoformat(row["start"])
+                ) > timedelta(minutes=90):
+                    continue
+                if mid in result:
+                    raise ValueError(f"Ambiguous PGL fixture for match {mid}")
+                played = any(m["leftScore"] or m["rightScore"] for m in match["maps"])
+                result[mid] = {
+                    "start": start.isoformat(),
+                    "status": match["status"],
+                    "has_score": bool(match["leftScore"] or match["rightScore"] or played),
+                }
+                if stage == 4:
+                    result[mid]["playoff_id"] = playoff_match_id(match)
+    return result
+
+
+def reconcile_stage2_openers(client, games):
+    # Bo3 round 41871 is the Singapore Stage 2 opening round. PGL reordered its streams.
+    opening = [g for g in games.values() if g["event"] == TOURNAMENTS[1] and g.get("round") == 41871]
+    if len(opening) != 8:
+        return
+    official = {
+        frozenset((name(m["leftTeam"]), name(m["rightTeam"]))): pgl_start(m).astimezone(UTC)
+        for m in pgl_stage(client, 2)
+        if m["round"].lower().startswith("opening round") and m["leftTeam"] and m["rightTeam"]
+        and m["format"] == "BO1"
+    }
+    pairs = {frozenset(g["teams"]) for g in opening if g["bo"] == 1}
+    if len(pairs) != 8 or pairs != official.keys():
+        return
+    for g in opening:
+        kickoff = official[frozenset(g["teams"])]
+        if datetime.fromisoformat(g["start"]) != kickoff:
+            g["bo3_start"] = g["start"]
+            g["start"] = kickoff.isoformat()
+
+
 def schedule(client):
     games = {}
     for event in TOURNAMENTS:
         offset = 0
         while True:
-            d = get(
-                client,
-                MATCHES,
-                **{
-                    "filter[matches.tournament_id][eq]": event,
-                    "with": "teams",
-                    "sort": "start_date",
-                    "page[limit]": 100,
-                    "page[offset]": offset,
-                },
-            )
+            params = {
+                "filter[matches.tournament_id][eq]": event,
+                "with": "teams",
+                "sort": "start_date",
+                "page[limit]": 100,
+                "page[offset]": offset,
+            }
+            try:
+                d = get(client, MATCHES, **params)
+            except httpx.ReadTimeout:
+                d = get(client, MATCHES, **params, _=time_ns())
             for m in d["results"]:
                 if m["tournament_id"] != event:
                     raise ValueError("Unexpected tournament in fixture feed")
@@ -77,6 +144,96 @@ def schedule(client):
             if not d["results"]:
                 raise ValueError("Incomplete schedule page")
     return games
+
+
+def playoff_match_id(match):
+    return "pgl-playoff-" + "-".join(match["round"].casefold().split())
+
+
+def official_game(match):
+    status, score = match["status"], match["score"]
+    if not match["consistent"]:
+        raise ValueError(f"Review inconsistent PGL result for {match['round']}")
+    if status == "end":
+        status = "finished"
+    elif match["next_rounds"]:
+        status = "live"
+    return {
+        "teams": match["teams"],
+        "start": match["start"],
+        "bo": match["bo"],
+        "status": status,
+        "score": score,
+        "winner": match["teams"][score.index(max(score))] if status == "finished" else None,
+        "round": match["round"],
+    }
+
+
+def playoff_schedule(client):
+    from .events import stage_rows
+
+    matches, published = stage_rows(client, 4)
+    age = now() - datetime.fromisoformat(published) if published else None
+    if age is None or not timedelta(seconds=-2) <= age <= PLAYOFF_FEED_MAX_AGE:
+        raise ValueError("PGL playoff schedule is stale")
+    games = {}
+    for match in matches:
+        mid = playoff_match_id(match)
+        if mid in games:
+            raise ValueError(f"Ambiguous PGL playoff slot {match['round']}")
+        games[mid] = dict(official_game(match), pgl_playoff=True, pgl_published=published)
+    return games
+
+
+def completed_swiss(client, previous):
+    from .events import stage_rows
+
+    games = {}
+    for stage, event in enumerate(TOURNAMENTS, 1):
+        official, _ = stage_rows(client, stage)
+        if len(official) != 33 or any(match["status"] != "end" for match in official):
+            raise ValueError("PGL-only scheduling requires all Swiss matches to be final")
+        archived = {}
+        for mid, game in previous.items():
+            if game.get("event") != event:
+                continue
+            date = datetime.fromisoformat(game["start"]).astimezone(UTC).date()
+            key = (frozenset(game["teams"]), game["bo"], date)
+            if key in archived:
+                raise ValueError("Ambiguous archived Swiss match")
+            archived[key] = mid, game
+        for match in official:
+            row = official_game(match)
+            date = datetime.fromisoformat(row["start"]).astimezone(UTC).date()
+            key = (frozenset(row["teams"]), row["bo"], date)
+            old = archived.get(key)
+            if old is None:
+                mid = f"pgl-stage-{stage}/{'/'.join(row['teams'])}"
+                row["event"] = event
+            else:
+                mid, original = old
+                scores = dict(zip(row["teams"], row["score"]))
+                row = {
+                    **original,
+                    "status": row["status"],
+                    "winner": row["winner"],
+                    "score": [scores[team] for team in original["teams"]],
+                }
+            games[mid] = row
+    return games
+
+
+def schedule_for_scan(db, client):
+    archived = db.execute("SELECT payload FROM scans ORDER BY at DESC LIMIT 1").fetchone()
+    previous = json.loads(gzip.decompress(archived[0])) if archived else {}
+    if previous.get("schedule_source") != "pgl_playoffs":
+        try:
+            return schedule(client), None
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code != 403 or exc.request.url.host != "api.bo3.gg":
+                raise
+    swiss = completed_swiss(client, previous.get("games", {}))
+    return {**swiss, **playoff_schedule(client)}, swiss
 
 
 def catalog(client):
@@ -133,6 +290,19 @@ def belongs(m, g):
     time = scheduled_time(m)
     if time is None or abs(time - datetime.fromisoformat(g["start"])) > timedelta(minutes=90):
         return False
+    if g.get("pgl_playoff"):
+        kickoff = re.search(
+            r" originally scheduled for ([A-Z][a-z]{2} \d{1,2}, \d{4} at \d{1,2}:\d{2} [AP]M) EST,",
+            m["rules_primary"],
+        )
+        if not kickoff or time != datetime.fromisoformat(g["start"]):
+            return False
+        try:
+            original = datetime.strptime(kickoff[1], "%b %d, %Y at %I:%M %p")
+        except ValueError:
+            return False
+        if original.replace(tzinfo=time.tzinfo) != time:
+            return False
     # The two contract competitors must be independently identifiable in the event wording.
     match = re.search(r":\s*(.+?)\s+vs\.?\s+(.+?)\s+CS2 match", m["rules_primary"], re.IGNORECASE)
     if not match:
@@ -234,6 +404,7 @@ def initialize(db):
         CREATE TABLE IF NOT EXISTS entries(match TEXT PRIMARY KEY, at TEXT, row TEXT);
         CREATE TABLE IF NOT EXISTS closes(match TEXT, ticker TEXT, side TEXT, at TEXT, mid REAL,
                                           PRIMARY KEY(match,ticker,side));
+        CREATE TABLE IF NOT EXISTS excluded_close_scans(at TEXT PRIMARY KEY, reason TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS grades(match TEXT PRIMARY KEY, at TEXT, raw TEXT);
     """)
 
@@ -251,9 +422,29 @@ def roster_check(client):
     return roster_hash, roster_hash != roster_file["content_hash"]
 
 
+def trading_open(client):
+    try:
+        status = get(client, BASE + "/exchange/status", t=int(now().timestamp()))
+    except httpx.TransportError:
+        return None
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code < 500 and exc.response.status_code != 429:
+            raise
+        return None
+    return status["exchange_active"] is True and status["trading_active"] is True
+
+
 def scan(db, client):
-    games = schedule(client)
-    listings, infos, markets = catalog(client)
+    games, swiss = schedule_for_scan(db, client)
+    if swiss is None:
+        reconcile_stage2_openers(client, games)
+    exchange_open = trading_open(client)
+    if exchange_open:
+        listings, infos, markets = catalog(client)
+    else:
+        series = SERIES[0]
+        infos = {series: get(client, BASE + "/series/" + series)["series"]}
+        listings, markets = {}, []
     model = fit()
     books = {}
     rows = {}
@@ -262,7 +453,7 @@ def scan(db, client):
         if (
             g["status"] != "upcoming"
             or any(g["score"])
-            or now() >= datetime.fromisoformat(g["start"])
+            or now() >= min(datetime.fromisoformat(g[k]) for k in ("start", "bo3_start") if k in g)
         ):
             continue
         matched = [(series, m) for series, m in markets if belongs(m, g)]
@@ -280,9 +471,13 @@ def scan(db, client):
             rows[mid].update(decision="PASS", reason="original Kalshi kickoff passed")
     roster_hash, roster_changed = roster_check(client)
     # Refuse to record an entry from a long scan, a late book or a game that has begun.
+    recent = games
     if books:
-        recent = schedule(client)
-        at = now()
+        if swiss is None:
+            recent = schedule(client)
+            reconcile_stage2_openers(client, recent)
+        else:
+            recent = {**swiss, **playoff_schedule(client)}
         for mid, row in list(rows.items()):
             g = recent.get(mid)
             if (
@@ -290,41 +485,70 @@ def scan(db, client):
                 or g["status"] != "upcoming"
                 or any(g["score"])
                 or g["start"] != row["start"]
+                or g.get("bo3_start") != row.get("bo3_start")
                 or g["teams"] != row["teams"]
+                or g["bo"] != row["bo"]
             ):
                 del rows[mid]
-            elif any(
-                (at - datetime.fromisoformat(books[o["ticker"]]["at"])).total_seconds() > 30
-                for o in row["options"]
-            ):
-                row.update(decision="PASS", reason="book snapshot older than 30 seconds")
+    if swiss is None:
+        official = official_matches(client, rows)
+    else:
+        official = {
+            mid: {"start": recent[mid]["start"], "status": recent[mid]["status"], "has_score": any(recent[mid]["score"])}
+            for mid in rows
+        }
+    if books:
+        exchange_open = trading_open(client)
     at = now()
-    rows = {i: r for i, r in rows.items() if at < datetime.fromisoformat(r["start"])}
+    rows = {
+        mid: row
+        for mid, row in rows.items()
+        if mid in official
+        and official[mid]["status"] == "upcoming"
+        and not official[mid]["has_score"]
+        and at < datetime.fromisoformat(row["start"])
+        and at < datetime.fromisoformat(row.get("bo3_start", row["start"]))
+        and at < datetime.fromisoformat(official[mid]["start"])
+    }
     cutoffs = {m["ticker"]: scheduled_time(m) for _, m in markets}
-    for row in rows.values():
+    for mid, row in rows.items():
+        if row.get("pgl_playoff") or "playoff_id" in official[mid]:
+            row["playoff_id"] = official[mid].get("playoff_id", mid)
+        stale = any(
+            (at - datetime.fromisoformat(books[o["ticker"]]["at"])).total_seconds() > 30
+            for o in row["options"]
+        )
+        if stale:
+            row.update(decision="PASS", reason="book snapshot older than 30 seconds")
         if any(at >= cutoffs[o["ticker"]] for o in row["options"]):
             row.update(decision="PASS", reason="original Kalshi kickoff passed")
         if roster_changed:
             row.update(decision="PASS", reason="updated PGL roster sheet requires review")
-        row["usable_close"] = not any(
-            at >= cutoffs[o["ticker"]] or (at - datetime.fromisoformat(books[o["ticker"]]["at"])).total_seconds() > 30
-            for o in row["options"]
+        if not exchange_open:
+            reason = "Kalshi trading is closed" if exchange_open is False else "Kalshi trading status unavailable"
+            row.update(decision="PASS", reason=reason, best=None)
+        row["usable_close"] = exchange_open is True and not stale and all(
+            at < cutoffs[o["ticker"]] for o in row["options"]
         )
     timestamp = at.isoformat()
     unmatched = [m["ticker"] for _, m in markets if m["ticker"] not in linked]
     payload = {
         "at": timestamp,
+        "exchange_open": exchange_open,
         "model": model,
         "listed": listings,
         "series": infos,
         "contracts": [m for _, m in markets],
         "books": books,
-        "games": games,
+        "games": games if swiss is None else recent,
         "rows": rows,
+        "pgl_matches": official,
         "unmatched": unmatched,
         "roster_changed": roster_changed,
         "roster_hash": roster_hash,
     }
+    if swiss is not None:
+        payload["schedule_source"] = "pgl_playoffs"
     with db:
         db.execute("BEGIN IMMEDIATE")
         for mid, row in rows.items():
@@ -412,7 +636,8 @@ def report(db, snap):
     for mid, row in entries.items():
         opt = row["best"]
         close = db.execute(
-            "SELECT at,mid FROM closes WHERE match=? AND ticker=? AND side=?",
+            """SELECT at,mid FROM closes WHERE match=? AND ticker=? AND side=?
+               AND at NOT IN (SELECT at FROM excluded_close_scans)""",
             (mid, opt["ticker"], opt["side"]),
         ).fetchone()
         # A pre-start mark is final only once that match has begun.
@@ -509,6 +734,8 @@ def sheet(snap, stats):
         "| Match | Fair win probability and stress range, first team | Whole-cent buy ceilings, first / second | Paper decision |",
         "|---|---:|---:|---|",
     ]
+    if snap.get("schedule_source") == "pgl_playoffs":
+        lines[4:4] = ["Fixtures are verified against PGL’s playoff feed.", ""]
     for row in sorted(snap["rows"].values(), key=lambda r: (r["start"], r["teams"][0])):
         a, b = row["teams"]
         f = row["fair"][a]
@@ -517,8 +744,12 @@ def sheet(snap, stats):
         action = f"{row['decision']} · {row['reason']}"
         if opt:
             cost = opt["execution"]
-            action += f" · {opt['ticker']}, {display(opt['team'])} {opt['side'].upper()} at {cost['ask_c']:.2f}¢ × {cost['qty']}, fee ${cost['fee_usd']:.3f}, net EV {opt['net_c']:+.2f}¢/contract"
-        elif row["options"]:
+            action += (
+                f" · {display(opt['team'])} to win ({opt['side'].upper()} on {opt['ticker']})"
+                f" at {cost['ask_c']:.2f}¢ × {cost['qty']}, fee ${cost['fee_usd']:.3f},"
+                f" net EV {opt['net_c']:+.2f}¢/contract"
+            )
+        elif row["options"] and snap.get("exchange_open", True):
             depth = max(o["available"] for o in row["options"])
             action += f" · up to {depth:g} contracts displayed on one side"
         lines.append(

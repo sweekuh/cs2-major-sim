@@ -1,0 +1,75 @@
+{
+  "match_id": 134425,
+  "teams": [
+    "FlyQuest",
+    "Eternal Fire"
+  ],
+  "kickoff": "2026-11-30T08:30:00.000+00:00",
+  "points": [
+    1402,
+    1455
+  ],
+  "spread": 1410,
+  "cutoff": "2026-11-29T20:15:26+00:00",
+  "map_count": 4847,
+  "rankings": "https://www.hltv.org/valve-ranking/teams/2026/november/29",
+  "map_source": "https://api.bo3.gg/api/v1/matches",
+  "maps": {
+    "de_ancient": {
+      "half": 0.4143080724435953,
+      "full": 0.3530139581070704,
+      "counts": [
+        5,
+        16
+      ]
+    },
+    "de_anubis": {
+      "half": 0.5087584503585784,
+      "full": 0.5390766085591118,
+      "counts": [
+        4,
+        10
+      ]
+    },
+    "de_cache": {
+      "half": 0.4373518236418857,
+      "full": 0.3971673123722086,
+      "counts": [
+        3,
+        15
+      ]
+    },
+    "de_dust2": {
+      "half": 0.559147452931379,
+      "full": 0.6369051362436933,
+      "counts": [
+        11,
+        14
+      ]
+    },
+    "de_inferno": {
+      "half": 0.4940873368722147,
+      "full": 0.5098106309027199,
+      "counts": [
+        15,
+        6
+      ]
+    },
+    "de_mirage": {
+      "half": 0.5020375710871856,
+      "full": 0.5256902894284728,
+      "counts": [
+        0,
+        10
+      ]
+    },
+    "de_nuke": {
+      "half": 0.48821383726729195,
+      "full": 0.49806108449208086,
+      "counts": [
+        1,
+        0
+      ]
+    }
+  }
+}

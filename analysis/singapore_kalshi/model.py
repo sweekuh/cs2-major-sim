@@ -110,6 +110,7 @@ ALIASES = {
     "fut esports": "FUT",
     "nemiga gaming": "Nemiga",
     "the mongolz": "The MongolZ",
+    "themongolz": "The MongolZ",
 }
 POINTS = read(HERE / "nov19.json")["points"]
 EARLIER = read(HERE / "ratings.json")["teams"]

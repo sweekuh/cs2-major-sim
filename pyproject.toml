@@ -25,6 +25,9 @@ dependencies = [
 dev = [
     "pytest>=9,<10",
 ]
+trading = [
+    "cryptography>=50.0.2",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

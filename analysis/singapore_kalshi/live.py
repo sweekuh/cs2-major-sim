@@ -6,7 +6,6 @@ import re
 import sqlite3
 import time
 from collections import Counter
-from datetime import datetime, timedelta, timezone
 from math import comb, log
 from typing import NamedTuple
 
@@ -20,10 +19,10 @@ from engine.seeding import InvitedTeam, seed_next_stage, seed_playoffs
 from engine.swiss import simulate_stage
 from engine.teams import Team, load_stage
 
+from .events import normalize
 from .model import EARLIER, HERE, POINTS, ROOT, D, fit, name, walk
-from .paper import BASE, get, now, pack, roster_check
+from .paper import BASE, get, now, pack, pgl_stage, pgl_start, roster_check, trading_open
 
-PGL = "https://news.pglesports.com/api/"
 # Invitation seed order published on PGL's Singapore tournament page.
 INVITES = (
     ("FUT", "Nemiga", "G2", "1win", "Natus Vincere", "Astralis", "The MongolZ", "MIBR"),
@@ -37,6 +36,9 @@ EVENTS = {
 }
 RUNS = 10_000
 SEED = 20261124
+# PGL schedules the bottom bracket half first, then the top half.
+PGL_QUARTERFINAL_ORDER = ("QF4", "QF3", "QF2", "QF1")
+PGL_SEMIFINAL_ORDER = ("SF2", "SF1")
 
 
 class Game(NamedTuple):
@@ -53,11 +55,7 @@ class Game(NamedTuple):
 def fixtures(client):
     stages, live = [], set()
     for stage in range(1, 5):
-        rows = (
-            get(client, PGL + "playoffsEndpoint")
-            if stage == 4
-            else get(client, PGL + "groupStageEndpoint", stage=stage)
-        )
+        rows = pgl_stage(client, stage)
         if len(rows) != (8 if stage == 4 else 33):
             raise ValueError(f"PGL stage {stage} fixture count changed")
         games = []
@@ -86,23 +84,21 @@ def fixtures(client):
                 )
             if expected != m["format"]:
                 raise ValueError(f"PGL format changed for {label}: {m['format']}")
-            start = datetime.strptime(f"{m['date']} {m['time']}", "%d.%m.%Y %H:%M")
-            if m["timeZone"] != "SGT":
-                raise ValueError("Review PGL fixture time zone")
-            start = start.replace(tzinfo=timezone(timedelta(hours=8)))
+            start = pgl_start(m)
             winner = None
             left, right = m["leftScore"], m["rightScore"]
             target = int(expected[-1]) // 2 + 1
             if m["status"] == "end":
-                if max(left, right) != target or left == right:
+                if max(left, right) != target or left == right or not normalize(stage, m)["consistent"]:
                     raise ValueError(f"Confirm the official result for {a} vs {b}")
                 winner = a if left > right else b
             elif m["status"] not in ("upcoming", "live"):
                 raise ValueError(f"Review PGL status {m['status']}")
-            elif m["status"] == "live" or now() >= start:
-                live.update((a, b))
-                if max(left, right) >= target:
+            else:
+                if max(left, right) and not normalize(stage, m)["consistent"]:
                     raise ValueError(f"Waiting for PGL to confirm {a} vs {b}")
+                if m["status"] == "live" or now() >= start:
+                    live.update((a, b))
             games.append(
                 Game(
                     slot,
@@ -119,6 +115,18 @@ def fixtures(client):
     return stages, live
 
 
+def remaining_series(p, bo, left, right):
+    """P(left wins) given certified completed maps and an iid remaining-map prior."""
+    target = bo // 2 + 1
+    if bo not in (1, 3, 5) or not (0 <= left <= target and 0 <= right <= target) or min(left, right) == target:
+        raise ValueError("Invalid series score")
+    if max(left, right) == target:
+        return float(left == target)
+    remaining = bo - left - right
+    return sum(comb(remaining, k) * p**k * (1 - p)**(remaining-k)
+               for k in range(target-left, remaining+1))
+
+
 def series_inputs(teams, games, spread):
     ids = {t.name: t.id for t in teams}
     ratings = {t.name: t.rating for t in teams}
@@ -128,13 +136,8 @@ def series_inputs(teams, games, spread):
             locks[frozenset((ids[g.a], ids[g.b]))] = ids[g.winner]
         elif g.left or g.right:
             # First to a majority. Count completions of the remaining maps at the same map prior.
-            need = g.bo // 2 + 1 - g.left
-            remaining = g.bo - g.left - g.right
             p = p_map(ratings[g.a], ratings[g.b], spread)
-            win = sum(
-                comb(remaining, k) * p**k * (1 - p) ** (remaining - k)
-                for k in range(need, remaining + 1)
-            )
+            win = remaining_series(p, g.bo, g.left, g.right)
             a, b = ids[g.a], ids[g.b]
             overrides[f"{min(a, b)}-{max(a, b)}"] = win if a < b else 1 - win
     return locks, overrides
@@ -188,13 +191,15 @@ def simulate(stages, points, spread, n, seed=SEED):
         )
         if games:
             pairs = {
-                f"quarter final match {i}": [QF_SEEDS[f"QF{i}"]] for i in range(1, 5)
+                f"quarter final match {i}": [QF_SEEDS[slot]]
+                for i, slot in enumerate(PGL_QUARTERFINAL_ORDER, 1)
             }
             losers = []
-            for i, (a, b) in enumerate(SF_FEEDERS.values(), 1):
+            for i, slot in enumerate(PGL_SEMIFINAL_ORDER, 1):
+                a, b = SF_FEEDERS[slot]
                 pair = (winners[a], winners[b])
                 pairs[f"semi-final match {i}"] = [pair]
-                losers.append(next(t for t in pair if t != winners[f"SF{i}"]))
+                losers.append(next(t for t in pair if t != winners[slot]))
             pairs["final"] = [[winners[label] for label in GF_FEEDERS]]
             pairs["third place decider"] = [losers]
             check_pairs(teams, games, pairs)
@@ -234,7 +239,7 @@ def forecast(db, stages, roster, model):
         ],
         "n": RUNS,
         "seed": SEED,
-        "version": 2,
+        "version": 3 if stages[3] else 2,
     }
     signature = hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()
     cached = db.execute(
@@ -359,7 +364,8 @@ def main():
         stages, live = fixtures(client)
         roster, changed = roster_check(client)
         key, estimates, refreshed = forecast(db, stages, roster, fit())
-        books = futures(client, estimates, live, not changed)
+        exchange_open = trading_open(client)
+        books = futures(client, estimates, live, not changed) if exchange_open else []
         latest, latest_live = fixtures(client)
         if (
             latest != stages
@@ -369,6 +375,10 @@ def main():
             raise RuntimeError(
                 "Tournament state changed during the scan. Run again for current prices."
             )
+        if books:
+            exchange_open = trading_open(client)
+            if not exchange_open:
+                books = []
         at = now().isoformat()
         with db:
             db.execute(
@@ -379,6 +389,7 @@ def main():
                     pack(
                         {
                             "books": books,
+                            "exchange_open": exchange_open,
                             "live": sorted(live),
                             "roster_reviewed": not changed,
                         }
@@ -401,6 +412,7 @@ def main():
                     "live": sorted(live),
                     "roster_reviewed": not changed,
                     "markets": len(books),
+                    "exchange_open": exchange_open,
                     "candidates": [
                         [b["ticker"], s["side"], s["net_c"], s["low_net_c"]]
                         for b in books
