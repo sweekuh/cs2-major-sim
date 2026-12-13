@@ -1,7 +1,9 @@
 # swiss-mc — CS2 Major Pick’Em simulator
 
-The app opens on the **PGL Singapore 2026 Stage 1** forecast. The first match starts
-**Monday, November 23 at 8:00 p.m. Pacific** (November 24 at noon in Singapore).
+Read the [Singapore Major retrospective](analysis/singapore_kalshi/review/singapore-retrospective.md)
+for the final results, Pick’Em grades, market comparison and next Major priorities.
+
+The app opens on the archived **PGL Singapore 2026 Stage 1** forecast.
 The [standalone card](public/index.html) opens directly in a browser.
 
 ## Quickstart
